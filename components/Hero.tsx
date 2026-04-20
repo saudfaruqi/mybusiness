@@ -57,7 +57,7 @@ export default function Hero() {
     <section className="relative w-full min-h-[92vh] flex items-center px-4 sm:px-10 overflow-hidden">
       {/* Background Image */}
       <img
-        src="/hero.jpg"
+        src="/branding.jpg"
         alt="hero"
         className="absolute inset-0 w-full h-full object-cover"
       />
@@ -75,7 +75,7 @@ export default function Hero() {
       <div className="relative z-20 max-w-6xl mx-auto w-full pl-2 lg:pl-0">
         <h1
           ref={headingRef}
-          className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white lg:text-black leading-[0.95] mb-5 tracking-tighter"
+          className="text-4xl lg:text-6xl font-black text-white lg:text-black leading-[0.95] mb-5 tracking-tighter"
         >
           WE CUT THROUGH THE <br />
           NOISE
@@ -90,13 +90,13 @@ export default function Hero() {
 
         <button
           ref={btnRef}
-          className="group relative bg-[#F6F439] text-black px-6 sm:px-8 py-3 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider overflow-hidden hover:scale-105 active:scale-95 transition-transform duration-200"
+          className="group relative bg-[#eeb5e7] text-black px-6 sm:px-8 py-3 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider overflow-hidden hover:scale-105 active:scale-95 transition-transform duration-200"
         >
           <span className="relative z-10">Get Your Free Quote</span>
 
           <span className="absolute inset-0 bg-black translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-full" />
 
-          <span className="absolute inset-0 flex items-center justify-center text-[#F6F439] font-black text-xs sm:text-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+          <span className="absolute inset-0 flex items-center justify-center text-[#eeb5e7] font-black text-xs sm:text-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
             Get Your Free Quote
           </span>
         </button>
