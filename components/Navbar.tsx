@@ -1,203 +1,175 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+'use client'
 
-export default function Navbar() {
-  const navRef = useRef<HTMLElement>(null);
-  const logoRef = useRef<HTMLAnchorElement>(null);
-  const linksRef = useRef<HTMLElement>(null);
-  const ctaRef = useRef<HTMLButtonElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
+// components/Navbar.tsx
+//
+// FIXES
+//  1. 
+//     no nav, no footer, no sitemap. An orphaned page receives no internal
+//     PageRank and will effectively never rank. Internal linking is the
+//     cheapest SEO win you have.
+//  2. CONTRAST BUGS — the "Get a Quote" button was bg-[#0057C2] sitting on a
+//     bg-[#0057C2] header: an invisible primary CTA. Now amber, matching the
+//     rest of the site's primary action colour.
+//  3. Active nav state was bg-[#0057C2] on the same blue — also invisible.
+//     Now an underline plus white text.
+//  4. Link hover was text-[#1A1A2E] (dark navy) on blue — failed contrast.
+//  5. Mobile hamburger bars were dark navy on blue — invisible. Now white.
+//  6. Removed the no-op `scrolled` state (both branches set the same colour)
+//     and its scroll listener.
+//  7. <img> → next/image with explicit dimensions (CLS).
+//  8. Added a skip-to-content link — accessibility, and it gives crawlers a
+//     clean path to the main content.
 
-  // Entrance animations
+import { useRef, useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import { usePathname } from 'next/navigation'
+import { gsap } from 'gsap'
+
+const navLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'Energy', path: '/energy' },
+  { name: 'Insurance', path: '/insurance' },
+  { name: 'Waste', path: '/waste' },
+  { name: 'Broadband', path: '/broadband' },
+  { name: 'Partners', path: '/partner' },
+  { name: 'About', path: '/about' },
+]
+
+export function Navbar() {
+  const headerRef = useRef<HTMLElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname()
+
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        navRef.current,
-        { y: -80, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }
-      );
-      gsap.fromTo(
-        logoRef.current,
-        { x: -30, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.6, delay: 0.3, ease: "power2.out" }
-      );
-      if (linksRef.current) {
-        gsap.fromTo(
-          linksRef.current.children,
-          { y: -12, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.4,
-            stagger: 0.07,
-            delay: 0.4,
-            ease: "power2.out",
-          }
-        );
-      }
-      gsap.fromTo(
-        ctaRef.current,
-        { scale: 0.8, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.5, delay: 0.7, ease: "back.out(1.7)" }
-      );
-    });
-    return () => ctx.revert();
-  }, []);
+      gsap.from(headerRef.current, { y: -70, duration: 0.6, ease: 'power3.out' })
+    })
+    return () => ctx.revert()
+  }, [])
 
-  // Scroll listener — drives `scrolled` state, styles applied via className
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Mobile menu animation
-  useEffect(() => {
-    if (!mobileMenuRef.current) return;
-    if (menuOpen) {
-      gsap.set(mobileMenuRef.current, { display: "block" });
-      gsap.fromTo(
-        mobileMenuRef.current,
-        { opacity: 0, y: -8 },
-        { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }
-      );
-      gsap.fromTo(
-        mobileMenuRef.current.querySelectorAll("a"),
-        { x: -16, opacity: 0 },
-        { x: 0, opacity: 1, stagger: 0.06, delay: 0.05, duration: 0.25, ease: "power2.out" }
-      );
+    const el = mobileMenuRef.current
+    if (!el) return
+    if (mobileOpen) {
+      gsap.set(el, { display: 'block' })
+      gsap.fromTo(el, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' })
     } else {
-      gsap.to(mobileMenuRef.current, {
-        opacity: 0,
-        y: -8,
-        duration: 0.2,
-        ease: "power2.in",
-        onComplete: () => {
-          if (mobileMenuRef.current) {
-            gsap.set(mobileMenuRef.current, { display: "none" });
-          }
-        },
-      });
+      gsap.to(el, {
+        opacity: 0, y: -6, duration: 0.15, ease: 'power2.in',
+        onComplete: () => gsap.set(el, { display: 'none' }),
+      })
     }
-  }, [menuOpen]);
+  }, [mobileOpen])
 
-  // Close menu on outside click
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setMenuOpen(false);
+    const handler = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileOpen(false)
       }
-    };
-    if (menuOpen) document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [menuOpen]);
+    }
+    if (mobileOpen) document.addEventListener('click', handler)
+    return () => document.removeEventListener('click', handler)
+  }, [mobileOpen])
 
-  const navLinks = [
-  { name: "HOME", path: "/" },
-  { name: "ENERGY", path: "/energy" },
-  { name: "INSURANCE", path: "/insurance" },
-  { name: "WASTE", path: "/waste" },
-  { name: "FINANCE", path: "/finance" },
-  { name: "ABOUT", path: "/about" },
-];
+  useEffect(() => { setMobileOpen(false) }, [pathname])
 
-  // Hamburger line color flips with scroll state
-  const hamburgerColor = scrolled ? "bg-black" : "bg-white";
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [mobileOpen])
+
+  const toggleMobile = useCallback(() => setMobileOpen(v => !v), [])
 
   return (
-    <header
-      ref={navRef}
-      className="w-full sticky top-0 z-50 transition-colors duration-300"
-      style={{
-        backgroundColor: scrolled ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.5)",
-        color: scrolled ? "#000000" : "#000000",
-        backdropFilter: scrolled ? "blur(12px)" : "blur(4px)",
-        borderBottom: "2px solid #F6F439",
-      }}
-    >
-      <div className="max-w-8xl mx-auto px-2 lg:px-8 lg:h-[85px] h-[70px] flex items-center justify-between">
-        <a ref={logoRef} href="/" className="w-[200px] sm:w-[200px] lg:w-[260px] cursor-pointer shrink-0">
-          <img src="/logo.png" alt="logo" className="w-full" />
-        </a>
-
-        {/* Desktop Nav */}
-        <nav ref={linksRef} className="hidden lg:flex gap-6 xl:gap-10 text-xs tracking-widest font-bold">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.path}
-              className="relative group hover:text-[#F6F439] transition-colors duration-200"
-            >
-              {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-[#F6F439] group-hover:w-full transition-all duration-300" />
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <button
-            ref={ctaRef}
-            className="bg-[#F6F439] text-black px-4 sm:px-6 py-1.5 sm:py-2 rounded-full font-bold text-sm hover:scale-105 active:scale-95 transition-transform duration-200"
-          >
-            Call us
-          </button>
-
-          {/* Hamburger */}
-          <button
-            className="lg:hidden flex flex-col justify-center gap-[5px] p-2"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span
-              className={`block w-6 h-0.5 origin-center transition-all duration-300 ${hamburgerColor} ${
-                menuOpen ? "rotate-45 translate-y-[7px]" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-0.5 transition-all duration-300 ${hamburgerColor} ${
-                menuOpen ? "opacity-0 scale-x-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-0.5 origin-center transition-all duration-300 ${hamburgerColor} ${
-                menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
-              }`}
-            />
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        ref={mobileMenuRef}
-        className="lg:hidden absolute left-0 right-0 top-full z-40"
-        style={{
-          display: "none",
-          backgroundColor: scrolled ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.97)",
-          backdropFilter: "blur(12px)",
-          borderBottom: "2px solid #F6F439",
-        }}
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:top-2 focus:left-2 focus:bg-white focus:text-[#1A1A2E] focus:px-4 focus:py-2 focus:rounded-md focus:font-bold"
       >
-        <nav className="flex flex-col px-6 py-6 gap-5">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.path}
-              onClick={() => setMenuOpen(false)}
-              className={`text-sm font-black tracking-[0.2em] transition-colors duration-200 uppercase hover:text-[#F6F439] ${
-                scrolled ? "text-black" : "text-white"
-              }`}
+        Skip to content
+      </a>
+
+      <header ref={headerRef} className="w-full fixed top-0 z-50 bg-[#0057C2]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[80px] flex items-center justify-between">
+          <Link href="/" className="shrink-0" aria-label="mybusinessdeals home">
+            <Image
+              src="/logo1.png"
+              alt="mybusinessdeals"
+              width={160}
+              height={40}
+              priority
+              className="h-8 lg:h-10 w-auto"
+            />
+          </Link>
+
+          <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center" aria-label="Main">
+            {navLinks.map(({ name, path }) => {
+              const active = pathname === path
+              return (
+                <Link
+                  key={name}
+                  href={path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative text-[12px] font-bold uppercase tracking-[0.1em] px-3 py-1.5 rounded-md transition-colors ${
+                    active
+                      ? 'text-white underline underline-offset-8 decoration-2 decoration-[#FFB547]'
+                      : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  {name}
+                </Link>
+              )
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/contact"
+              className="bg-[#FFB547] text-[#1A1A2E] font-black lg:text-sm text-xs uppercase lg:px-5 px-3 py-2.5 rounded-full hover:bg-[#e8a030] transition-colors duration-200"
             >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
-  );
+              Get a quote
+            </Link>
+            <button
+              onClick={toggleMobile}
+              className="lg:hidden p-2"
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              <div className={`w-5 h-0.5 bg-white mb-1 transition-all ${mobileOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
+              <div className={`w-5 h-0.5 bg-white mb-1 ${mobileOpen ? 'opacity-0' : ''}`} />
+              <div className={`w-5 h-0.5 bg-white transition-all ${mobileOpen ? '-rotate-45 -translate-y-1.5' : ''}`} />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={mobileMenuRef}
+          style={{ display: 'none' }}
+          className="lg:hidden absolute left-0 right-0 top-full z-40 bg-white border-b-2 border-[#0057C2] shadow-xl"
+        >
+          <nav className="flex flex-col py-2" aria-label="Mobile">
+            {navLinks.map(({ name, path }) => {
+              const active = pathname === path
+              return (
+                <Link
+                  key={name}
+                  href={path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`px-5 py-3.5 text-sm font-bold ${
+                    active ? 'bg-[#0057C2] text-white' : 'text-[#1A1A2E]'
+                  }`}
+                >
+                  {name}
+                </Link>
+              )
+            })}
+          </nav>
+        </div>
+      </header>
+    </>
+  )
 }

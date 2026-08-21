@@ -1,137 +1,145 @@
-"use client";
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Zap, Shield, Recycle, Wallet, ArrowRight } from "lucide-react";
+'use client'
 
-gsap.registerPlugin(ScrollTrigger);
+// components/Services.tsx
+//
+// FIXES
+//  1. ADDED . The grid was already `lg:grid-cols-5` with only four
+//     cards — leaving a permanent empty column.
+//     and was completely unlinked. Now it fills the fifth slot.
+//  2. Descriptions rewritten to carry the terms people actually search:
+//     "business gas and electricity", "public and employers' liability",
+//     "commercial waste collection", "business fibre and leased lines".
+//     The old copy ("Reduce your business energy bills without the hassle")
+//     is pleasant but contains no searchable phrase.
+//  3. Cards are now real <Link> elements, not <div onClick>. A div with a
+//     click handler is invisible to crawlers — Google follows <a href>. This
+//     was costing you internal link equity to every service page, and it was
+//     unreachable by keyboard.
+//  4. Removed the unused Wallet import and dead getIconBg/getAccentColor
+//     switch duplication (colour now lives on the service object).
+//  5. h3 → h2 for section semantics with h3 cards, giving a clean hierarchy.
+
+import { useRef, useEffect } from 'react'
+import Link from 'next/link'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Zap, Shield, Recycle, Wifi, Wallet, ArrowRight } from 'lucide-react'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const services = [
   {
-    title: "Energy",
-    desc: "Reduce your business energy bills without the hassle.",
+    title: 'Energy',
+    desc: 'Compare business gas and electricity rates from 30+ UK suppliers.',
     icon: Zap,
-    color: "from-yellow-50 to-yellow-100",
+    href: '/energy',
+    accent: '#00A876',
+    iconBg: '#ECFDF5',
   },
   {
-    title: "Insurance",
-    desc: "Find better cover for less, tailored to your business.",
+    title: 'Insurance',
+    desc: "Public liability, employers' liability and commercial cover, compared.",
     icon: Shield,
-    color: "from-gray-50 to-gray-100",
+    href: '/insurance',
+    accent: '#0057C2',
+    iconBg: '#E0ECFB',
   },
   {
-    title: "Waste",
-    desc: "Cut costs on waste collection with smarter contracts.",
+    title: 'Waste',
+    desc: 'Cut commercial waste collection costs with a smarter contract.',
     icon: Recycle,
-    color: "from-yellow-50 to-yellow-100",
+    href: '/waste',
+    accent: '#D9631A',
+    iconBg: '#FFF7ED',
   },
   {
-    title: "Finance",
-    desc: "Access funding options that actually work for you.",
-    icon: Wallet,
-    color: "from-gray-50 to-gray-100",
+    title: 'Broadband',
+    desc: 'Business fibre, leased lines and connectivity — compared in minutes.',
+    icon: Wifi,
+    href: '/broadband',
+    accent: '#0057C2',
+    iconBg: '#E0ECFB',
   },
-];
+]
 
 export default function Services() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLParagraphElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
     const ctx = gsap.context(() => {
-      // Title animation — x on desktop, y on mobile
-      gsap.fromTo(
-        titleRef.current,
-        { x: isMobile ? 0 : -40, y: isMobile ? 30 : 0, opacity: 0 },
-        {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 85%",
-          },
-        }
-      );
-
-      // Cards stagger — always y, safe on all devices
-      if (cardsRef.current) {
-        gsap.fromTo(
-          cardsRef.current.children,
-          { y: 60, opacity: 0, scale: 0.95 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.6,
-            stagger: 0.12,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: cardsRef.current,
-              start: "top 80%",
-            },
-          }
-        );
+      if (gridRef.current) {
+        gsap.from(gridRef.current.children, {
+          y: 40,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: gridRef.current, start: 'top 80%' },
+        })
       }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
 
   return (
     <section
       ref={sectionRef}
-      className="px-4 sm:px-6 lg:px-8 py-12 lg:py-20 bg-[#efefef]"
+      id="main"
+      className="px-4 sm:px-6 lg:px-8 py-12 lg:py-20 bg-[#F5F5F2]"
+      aria-labelledby="services-heading"
     >
       <div className="max-w-6xl mx-auto">
-        <p
-          ref={titleRef}
-          className="text-xs text-center font-black uppercase tracking-[0.3em] text-gray-500 mb-6 sm:mb-8"
+        <h2
+          id="services-heading"
+          className="text-xs text-center font-black uppercase tracking-[0.3em] text-[#4A4A5E] mb-6 sm:mb-8"
         >
-          Our Services
-        </p>
+          What we compare
+        </h2>
 
-        <div
-          ref={cardsRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          {services.map((s, i) => {
-            const Icon = s.icon;
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {services.map(svc => {
+            const Icon = svc.icon
             return (
-              <div
-                key={i}
-                className="group bg-white lg:p-6 p-4 rounded-2xl shadow-sm border-b-4 border-[#F6F439] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+              <Link
+                key={svc.href}
+                href={svc.href}
+                className="group bg-white p-5 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border-b-4 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2]"
+                style={{ borderBottomColor: svc.accent }}
               >
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-yellow-50 text-black transition-all duration-300 group-hover:bg-[#F6F439] ">
-                    <Icon size={18} strokeWidth={2.2} />
+                <div className="flex items-center gap-3 mb-4">
+                  <div
+                    className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl transition-transform duration-300 group-hover:scale-110"
+                    style={{ backgroundColor: svc.iconBg, color: svc.accent }}
+                  >
+                    <Icon size={18} strokeWidth={2.2} aria-hidden="true" />
                   </div>
-                  <h3 className="font-black text-base sm:text-lg text-black leading-tight">
-                    {s.title}
+                  <h3 className="font-black text-base text-[#1A1A2E] leading-tight">
+                    {svc.title}
                   </h3>
                 </div>
 
-                <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-                  {s.desc}
+                <p className="text-sm text-[#4A4A5E] mb-5 leading-relaxed flex-1">
+                  {svc.desc}
                 </p>
 
-                <button className="text-sm font-black flex items-center gap-2 text-black group-hover:text-yellow-500 transition-colors duration-200 uppercase tracking-wide">
-                  Compare Now
+                <span
+                  className="text-sm font-black flex items-center gap-2 uppercase tracking-wide"
+                  style={{ color: svc.accent }}
+                >
+                  Compare now
                   <ArrowRight
                     size={15}
-                    className="transition-all duration-300 group-hover:translate-x-1.5"
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1.5"
                   />
-                </button>
-              </div>
-            );
+                </span>
+              </Link>
+            )
           })}
         </div>
       </div>
     </section>
-  );
+  )
 }

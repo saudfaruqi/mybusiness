@@ -1,0 +1,30 @@
+// app/robots.ts
+//
+// DELETE app/robots.txt when you add this file — two sources of truth
+// is how the host drifted out of sync in the first place.
+//
+// CRITICAL FIX: the old file had `Disallow: /_next/`, which blocked every
+// JavaScript and CSS bundle Next.js serves. Googlebot could not render the
+// site — on a fully client-rendered, GSAP-animated site that is close to
+// fatal for indexing. Never block /_next/.
+//
+// Also removed:
+//   Host:        → Yandex-only directive, ignored by Google.
+//   Crawl-delay  → ignored by Google; obeyed by Bing, which only slows you down.
+//   Allow: list  → redundant under `Allow: /`.
+
+import type { MetadataRoute } from "next";
+import { SITE } from "../lib/site";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/admin/"],
+      },
+    ],
+    sitemap: `${SITE.url}/sitemap.xml`,
+  };
+}
