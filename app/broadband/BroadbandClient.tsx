@@ -3,6 +3,7 @@
 
 'use client'
 
+import Image from 'next/image'
 import { useRef, useEffect, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -19,6 +20,9 @@ import {
   restrictPhoneInput, restrictNumberInput,
   type ValidationErrors 
 } from '../lib/validation'
+import { BROADBAND_FAQS } from '../lib/faqs'
+import CrossSell from '../../components/CrossSell'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -46,24 +50,29 @@ const benefits = [
 ]
 
 // ─── Pricing Tiers ────────────────────────────────────────────────────────────
+// Indicative market bands only — mybusinessdeals is a broker/introducer, not
+// an ISP, so these are not our own fixed prices or a guaranteed quote. Every
+// figure below is prefixed "From" and the section carries a visible
+// disclaimer, consistent with Terms §4 ("Quotes we provide are indicative
+// until confirmed by the supplier"). Do not present these as fixed prices.
 const pricingTiers = [
   { 
     name: 'Standard', 
-    price: '£25',
+    price: 'From £25',
     speed: 'Up to 100Mbps',
     features: ['Unlimited data', 'Free installation', 'UK support', '24/7 monitoring'],
     popular: false,
   },
   { 
     name: 'Business', 
-    price: '£45',
+    price: 'From £45',
     speed: 'Up to 500Mbps',
     features: ['Priority support', 'Free installation', 'Static IP included', 'SLA backed'],
     popular: true,
   },
   { 
     name: 'Enterprise', 
-    price: '£89',
+    price: 'From £89',
     speed: 'Up to 1Gbps',
     features: ['Dedicated account manager', '24/7 priority support', 'Custom solutions', 'Multi-site options'],
     popular: false,
@@ -71,13 +80,9 @@ const pricingTiers = [
 ]
 
 // ─── FAQ ──────────────────────────────────────────────────────────────────────
-const faqs = [
-  { q: 'How long does switching take?', a: 'Most switches complete within 2-4 weeks. We handle everything for you.' },
-  { q: 'Will my internet be interrupted?', a: 'No — we coordinate a seamless switch with zero downtime.' },
-  { q: 'Can I keep my phone number?', a: 'Yes, we\'ll port your existing number at no extra cost.' },
-  { q: 'What speeds do I need?', a: 'We\'ll assess your usage and recommend the perfect speed for your business.' },
-  { q: 'Is there a contract?', a: 'We offer flexible terms. Most providers have 12-24 month contracts.' },
-]
+// Sourced from lib/faqs.ts so this visible accordion always matches the
+// faqSchema(BROADBAND_FAQS) JSON-LD emitted by app/broadband/page.tsx.
+const faqs = BROADBAND_FAQS
 
 // ─── Broadband Form Types ─────────────────────────────────────────────────────
 type BroadbandForm = {
@@ -313,12 +318,20 @@ export default function BroadbandPage() {
 
       {/* ─── Hero Section ────────────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[100vh] flex items-center px-4 sm:px-10 overflow-hidden">
-        <img src="/hero.png" alt="Business broadband hero" className="absolute inset-0 w-full h-full object-cover" />
+        <Image
+          src="/hero.png"
+          alt="UK business owner reviewing a business broadband bill"
+          fill
+          priority
+          sizes="100vw"
+          className="absolute inset-0 object-cover"
+        />
         <div ref={heroImgRef}  />
         <div className="absolute bottom-0 left-0 w-full h-[5px] bg-[#0057C2] z-20" />
         <div className="relative z-20 max-w-6xl mx-auto w-full pl-2 lg:pl-0">
+          <p className="mb-3 text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] text-[#FFB547]">Supercharge your connection.</p>
           <h1 ref={h1Ref} className="text-4xl lg:text-[5.5rem] font-black text-[#F0EDD5] leading-[0.95] mb-5 tracking-tighter py-2">
-            Supercharge Your<br />Business Broadband
+            Compare Business Broadband<br />&amp; Leased Lines
           </h1>
           <p ref={subRef} className="text-sm sm:text-base font-bold mb-8 text-[#dcdcdc] max-w-3xl tracking-wide leading-relaxed">
             From fibre to leased lines — we compare 30+ providers to find you faster, more reliable broadband for less.
@@ -370,6 +383,9 @@ export default function BroadbandPage() {
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">
               Plans That Fit<br />Your Business
             </h2>
+            <p className="text-xs text-[#4A4A5E] mt-4 max-w-md mx-auto">
+              Indicative market bands, not a fixed quote — your actual price depends on location, provider and requirements. We compare live options across 30+ providers for your exact address.
+            </p>
           </div>
           <div ref={pricingRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {pricingTiers.map((tier, i) => (
@@ -418,6 +434,41 @@ export default function BroadbandPage() {
       </section>
 
       {/* ─── FAQs ───────────────────────────────────────────────────────────── */}
+      <section className="py-16 sm:py-20 px-6 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-10 sm:mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3 text-center">Guide</p>
+            <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">Understanding Business Broadband</h2>
+          </div>
+          <div className="space-y-8 text-[#4A4A5E] text-sm leading-relaxed">
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Contended vs. uncontended connections</h3>
+              <p>Standard business broadband is contended, meaning the connection is shared with other users in your area &mdash; the advertised speed is an &ldquo;up to&rdquo; figure, and real-world speed can dip at peak times. A leased line is uncontended and dedicated entirely to your business, so the speed you&rsquo;re sold is the speed you get, at any time of day.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Service level agreements and fix times</h3>
+              <p>A standard broadband contract is usually sold on a best-efforts basis, with no contractual guarantee on fix time if it goes down. Leased lines come with a service level agreement (SLA) specifying a guaranteed response and repair time, often with financial compensation if the provider misses it. If downtime would cost your business real money, the SLA is often worth more than a marginally cheaper price.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Installation timelines</h3>
+              <p>Switching between providers on the same existing infrastructure typically takes two to four weeks. A new standard fibre installation is usually four to eight weeks. Leased lines take considerably longer — often 30 to 90 working days — because they frequently require new civil works to bring a dedicated line to your premises. If you have a hard deadline (an office move, a contract renewal), starting early matters more for broadband than almost any other utility.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">How much speed you actually need</h3>
+              <p>Basic email, web browsing and card payments need relatively little bandwidth. Video conferencing, cloud backups, VoIP phone systems and hosting your own servers need considerably more — and upload speed, which is often overlooked, tends to matter more than download speed for these use cases. Sizing your connection to how the business actually works, rather than buying the fastest available package, is usually the better way to control cost.</p>
+            </div>
+          </div>
+          <div className="mt-10 pt-8 border-t border-[#E5E5E0]">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">Related reading</p>
+            <div className="flex flex-col gap-3">
+              <Link href="/blog/business-broadband-vs-leased-line" className="text-sm font-bold text-[#0057C2] hover:underline">
+                Business Broadband vs Leased Line: Cost, Speed and Which You Need →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#E0ECFB] py-16 sm:py-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
@@ -443,6 +494,8 @@ export default function BroadbandPage() {
           </div>
         </div>
       </section>
+
+      <CrossSell exclude="/broadband" />
 
       {/* ─── Quote Form ────────────────────────────────────────────────────── */}
       <section ref={formSectionRef} className="py-16 lg:py-20 bg-[#F5F5F2]">

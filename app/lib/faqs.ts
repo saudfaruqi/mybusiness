@@ -92,7 +92,7 @@ export const INSURANCE_FAQS: Faq[] = [
   },
   {
     q: 'Is your insurance comparison service free?',
-    a: 'Yes. We are paid a commission by the insurer or provider when you take out a policy, never by you, and we disclose that commission before you commit.',
+    a: 'Yes. We are paid a commission by the insurer or provider when you take out a policy, never by you.',
   },
 ]
 
@@ -121,6 +121,10 @@ export const WASTE_FAQS: Faq[] = [
     q: 'Can I change collection frequency later?',
     a: 'Usually yes. Many businesses find volumes change seasonally. We can build flexibility into the contract so you are not paying for collections you do not need.',
   },
+  {
+    q: "What's the best price for business waste management?",
+    a: 'There is no single best price \u2014 the best deal is the cheapest quote for a bin size and collection frequency that matches your actual volumes, from a registered carrier, with no hidden container-rental or admin fees. Comparing quotes from multiple providers against your postcode, bin size and waste type is the only reliable way to find the best business waste management price for your business, rather than accepting the first quote you are offered.',
+  },
 ]
 
 export const BROADBAND_FAQS: Faq[] = [
@@ -147,5 +151,40 @@ export const BROADBAND_FAQS: Faq[] = [
   {
     q: 'How long are business broadband contracts?',
     a: 'Most business broadband contracts run for 12 to 36 months, and leased lines are commonly 36 to 60 months. Longer terms usually mean lower monthly costs. We tell you the term alongside the price so you can weigh the trade-off.',
+  },
+]
+
+export const PARTNER_FAQS: Faq[] = [
+  {
+    q: 'How much do I actually earn as a referral partner?',
+    a: 'You earn 50% of the value of every deal we close from your referral. On a typical £1,200 energy deal that\u2019s around £600, with no cap on how many clients you refer.',
+  },
+  {
+    q: 'Is there any cost to join the partner programme?',
+    a: 'No. Joining is free and there is no minimum commitment.',
+  },
+  {
+    q: 'Do I have to sell anything as a partner?',
+    a: 'No. Your only job is the introduction. We handle every conversation, quote and negotiation with the client.',
+  },
+  {
+    q: 'How do I track the status of leads I refer?',
+    a: 'You get your own CRM login and can see each lead\u2019s status from first contact through to completion.',
+  },
+  {
+    q: 'When do referral partners get paid?',
+    a: 'You are paid your 50% share once the deal completes and commission clears. We confirm the exact schedule when you join.',
+  },
+  {
+    q: 'What kind of clients should I refer?',
+    a: 'Any UK business — especially those out of contract, on rollover rates, or that have recently moved premises. If they get a business energy bill, they\u2019re a fit.',
+  },
+  {
+    q: 'Is my client relationship protected?',
+    a: 'Yes. We work in the background and to your standards. You stay the trusted adviser; we just deliver the saving.',
+  },
+  {
+    q: 'How can you afford to pay 50%?',
+    a: 'Suppliers pay us to place business. We\u2019d rather share that generously with partners who send us quality clients than spend it chasing cold leads.',
   },
 ]

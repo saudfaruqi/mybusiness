@@ -22,6 +22,7 @@ import { useRef, useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ShieldCheck, FileText, UserCheck } from 'lucide-react'
+import { HOMEPAGE_FAQS } from '../app/lib/faqs'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -42,16 +43,16 @@ const steps = [
   },
   {
     number: '03',
-    title: 'You see our commission, then decide',
-    desc: 'You get the rate and what we earn on it, in writing, before anything is signed. Switch or stay — your call.',
+    title: 'You get your benchmark, then decide',
+    desc: 'We show you exactly what the market is paying and how your current deal compares. Switch or stay — your call, no pressure.',
   },
 ]
 
 // Claims below are all evidenceable. Do not add any you cannot prove.
 const whyUs = [
   {
-    title: 'Commission in writing, before you sign',
-    desc: 'You see exactly what we earn on your contract before you commit to anything. Ask any other broker to do the same.',
+    title: 'Paid by suppliers, never by you',
+    desc: "We're independent brokers, not a supplier. We only get paid when you switch, so our advice is about your best rate, not our commission.",
     icon: FileText,
   },
   {
@@ -66,29 +67,8 @@ const whyUs = [
   },
 ]
 
-// Visible on the page AND passed to faqSchema() — the two must always match.
-export const HOMEPAGE_FAQS = [
-  {
-    q: 'Is business energy covered by the Ofgem price cap?',
-    a: 'No. The Ofgem price cap applies to domestic customers only. Business energy contracts have no cap, which is why businesses that roll onto deemed or out-of-contract rates can pay significantly more than the negotiated market rate.',
-  },
-  {
-    q: 'What are deemed or out-of-contract rates?',
-    a: 'When a fixed business energy contract ends without a new one agreed, your supplier moves you onto deemed or out-of-contract rates. These are typically the most expensive rates a supplier offers. Check your bill for the words "deemed", "variable", "rollover" or "out of contract".',
-  },
-  {
-    q: 'How is mybusinessdeals paid?',
-    a: 'We are paid a commission by the supplier when you take out a contract, never by you.',
-  },
-  {
-    q: 'Do I have to switch supplier?',
-    a: 'No. A benchmark review shows you what your rate should be against the current market. If your existing deal is competitive we will tell you so. Many of our best outcomes are renegotiated with a customer\u2019s existing supplier.',
-  },
-  {
-    q: 'How long does a business energy switch take?',
-    a: 'Most business energy switches complete within two to four weeks of the contract being signed, though timing depends on your supplier and your current contract end date.',
-  },
-]
+// FAQ content lives in lib/faqs.ts and is shared with app/page.tsx's
+// faqSchema(HOMEPAGE_FAQS) JSON-LD — imported above, not redeclared here.
 
 const scrollTo = (id: string) => {
   const el = document.getElementById(id)

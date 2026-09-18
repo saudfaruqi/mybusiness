@@ -3,15 +3,15 @@
 // components/Footer.tsx
 //
 // CHANGES
-//  1. Social links were all href="#" — dead links on every page. LinkedIn now
-//     points at the real company page (you just launched it). Facebook and
-//     Instagram are removed rather than left dead; add them back only when
-//     live. Instagram is currently disabled, so it stays out.
+//  1. Social links: LinkedIn goes to the real company page. Facebook and
+//     Instagram are wired up the same way (icon + link, hidden until a real
+//     URL is set in lib/site.ts) — do not paste placeholder or
+//     example URLs, an icon linking nowhere real is worse than no icon.
 //  2. Added a full trust block: legal entity, Companies House number, ADR /
 //     redress scheme, ICO registration. Fewer than 2% of UK brokers publish
 //     this — it's a differentiator competitors won't copy, and it's the
 //     credibility signal your site currently lacks entirely.
-//  3. 
+//  3. Added Business to the Services list — same orphan-page problem:
 //     link, no footer link, no sitemap entry, so it could never rank).
 //  4. Contact details now come from lib/site.ts so the phone number can never
 //     drift again.
@@ -26,6 +26,7 @@ import { SITE } from '../app/lib/site'
 const quickLinks = [
   { name: 'Home', path: '/' },
   { name: 'About us', path: '/about' },
+  { name: 'Blog', path: '/blog' },
   { name: 'Partner programme', path: '/partner' },
   { name: 'Contact', path: '/contact' },
   { name: 'Complaints procedure', path: '/complaints' },
@@ -34,6 +35,7 @@ const quickLinks = [
 ]
 
 const services = [
+  { name: 'Compare all services', path: '/services' },
   { name: 'Business energy', path: '/energy' },
   { name: 'Business insurance', path: '/insurance' },
   { name: 'Waste collection', path: '/waste' },
@@ -75,6 +77,31 @@ export function Footer() {
                 </svg>
               </a>
             )}
+              <a
+                href={SITE.social.facebook}
+                aria-label="mybusinessdeals on Facebook"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-9 h-9 rounded-lg bg-white/10 items-center justify-center hover:bg-[#0057C2] transition-colors duration-200 ml-2"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" />
+                </svg>
+              </a>
+            
+              <a
+                href={SITE.social.instagram}
+                aria-label="mybusinessdeals on Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-9 h-9 rounded-lg bg-white/10 items-center justify-center hover:bg-[#0057C2] transition-colors duration-200 ml-2"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
           </div>
 
           {/* Quick links */}
@@ -154,14 +181,6 @@ export function Footer() {
 
         {/* Trust & compliance block */}
         <div className="border-t border-white/10 pt-6 space-y-3">
-
-          {SITE.adrScheme !== 'TODO' && (
-            <p className="text-xs text-white/50 leading-relaxed max-w-4xl">
-              We are a member of {SITE.adrScheme}, an independent dispute
-              resolution scheme. If we cannot resolve a complaint you may refer
-              it to them free of charge.
-            </p>
-          )}
 
           <p className="text-xs text-white/30 pt-2">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.

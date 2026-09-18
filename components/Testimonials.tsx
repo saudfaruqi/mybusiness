@@ -37,7 +37,20 @@ type Testimonial = {
   consent: boolean // written permission on file
 }
 
-// TODO: replace with real, permissioned customer quotes.
+// Real, permissioned customer quotes only.
+//
+// The array is intentionally empty and the component renders nothing while it
+// is. Do NOT populate it with illustrative or example quotes: fabricated
+// testimonials on a live site are misleading advertising under the CPRs, and
+// for a broker whose whole pitch is transparency they are the worst possible
+// thing to be caught with.
+//
+// To publish one: get written permission from the customer for the quote,
+// their name, business and location, set consent: true, and keep the
+// permission on file. The consent flag is enforced below — a testimonial
+// without it is filtered out and never renders.
+//
+// The commented entry below is the shape, not a draft to publish.
 const TESTIMONIALS: Testimonial[] = [
   // {
   //   quote: 'Switched our energy in under a week and knocked nearly £3,000 off our annual bills.',

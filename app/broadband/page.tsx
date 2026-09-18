@@ -28,15 +28,15 @@ import { BROADBAND_FAQS } from './../lib/faqs'
 const PATH = '/broadband'
 
 export const metadata: Metadata = {
-  title: 'Business Broadband Comparison | Fibre \u0026 Leased Lines',
+  title: 'Compare Business Broadband',
   description:
     'Compare business broadband, full fibre and leased lines from UK providers. Independent advice on speed, contention and service levels \u2014 free to use.',
-  alternates: { canonical: `${SITE.url}${PATH}` },
+  alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     title: 'Compare Business Broadband | mybusinessdeals',
     description:
       'Compare business broadband, full fibre and leased lines from UK providers. Independent advice on speed, contention and service levels \u2014 free to use.',
-    url: `${SITE.url}${PATH}`,
+    url: `${SITE.url}${PATH}/`,
     type: 'website',
   },
 }

@@ -1,38 +1,92 @@
 // app/sitemap.ts
 
-
 import type { MetadataRoute } from "next";
-import { SITE } from "../app/lib/site";
+import { SITE } from "./lib/site";
+import { blogSitemapEntries } from "./lib/posts";
+import { tradeSitemapEntries } from "./lib/trades";
+import { locationSitemapEntries } from "./lib/locations";
+import { supplierSitemapEntries } from "./lib/suppliers";
+import { binSitemapEntries } from "./lib/bins";
+import { coverSitemapEntries } from "./lib/covers";
+import { caseStudySitemapEntries } from "./lib/case-studies";
 
 // Update these when the page content actually changes.
+//
+// A stale lastmod is worse than none: Google learns the date is unreliable
+// and stops using it as a recrawl signal — exactly the signal you want when
+// you refresh a rate table. /insurance and /broadband had been left at
+// 2026-07-23 through subsequent content changes.
+//
+// The blog already does this correctly — its dates come from each post's
+// `updatedAt`, so a refreshed post is recrawled automatically. Do the same
+// here: change the date in the same commit as the content.
 const LAST_UPDATED: Record<string, string> = {
-  "/": "2026-07-23",
-  "/energy": "2026-07-23",
-  "/insurance": "2026-07-23",
-  "/waste": "2026-07-23",
-  "/broadband": "2026-07-23",
+  "/": "2026-09-02",
+  "/services": "2026-08-30",
+  "/energy": "2026-09-02",
+  "/insurance": "2026-09-02",
+  "/waste": "2026-09-02",
+  "/broadband": "2026-09-02",
   "/partner": "2026-07-23",
   "/about": "2026-07-23",
   "/contact": "2026-07-23",
   "/complaints": "2026-07-23",
   "/privacy": "2026-07-23",
   "/terms": "2026-07-23",
+  "/waste/bin-cost-calculator": "2026-09-03",
+  "/broadband/leased-line-cost-calculator": "2026-09-03",
+  "/energy/contract-end-date-checker": "2026-09-03",
 };
+
+/**
+ * next.config.js sets `trailingSlash: true`, so every page is served at
+ * /path/ and /path issues a 301 to it. The sitemap was emitting URLs WITHOUT
+ * the trailing slash — 79 of 80 — which meant we were submitting a list of
+ * redirects. Google follows them, but it wastes crawl budget on a new site
+ * that needs every crawl it gets, and it puts the sitemap URL at odds with
+ * the canonical tag on the page (which Next generates correctly, with the
+ * slash).
+ *
+ * withSlash() normalises every entry, whatever module produced it.
+ */
+function withSlash(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return entries.map((e) => ({
+    ...e,
+    url: e.url.endsWith("/") ? e.url : `${e.url}/`,
+  }));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (
     path: string,
     changeFrequency: "weekly" | "monthly" | "yearly",
     priority: number
-  ) => ({
-    url: `${SITE.url}${path === "/" ? "" : path}`,
-    lastModified: new Date(LAST_UPDATED[path]),
-    changeFrequency,
-    priority,
-  });
+  ) => {
+    const stamp = LAST_UPDATED[path];
 
-  return [
+    // Fail the build rather than shipping "Invalid Date" into the XML.
+    // Previously a missing or typo'd path here silently emitted a broken
+    // <lastmod>, which Google discards for that URL entirely.
+    if (!stamp || Number.isNaN(new Date(stamp).getTime())) {
+      throw new Error(
+        `[sitemap] Missing or invalid LAST_UPDATED entry for "${path}". ` +
+          `Add it to app/sitemap.ts before deploying.`
+      );
+    }
+
+    return {
+      url: `${SITE.url}${path === "/" ? "" : path}`,
+      lastModified: new Date(stamp),
+      changeFrequency,
+      priority,
+    };
+  };
+
+  return withSlash([
     entry("/", "weekly", 1.0),
+
+    // Services hub
+    entry("/services", "monthly", 0.9),
 
     // Money pages
     entry("/energy", "weekly", 0.9),
@@ -50,6 +104,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/privacy", "yearly", 0.3),
     entry("/terms", "yearly", 0.3),
 
-    // When the blog ships, append generated post entries here.
-  ];
+    // Blog index, posts and author pages — generated from lib/posts.ts so
+    // every new post is automatically indexable the moment it's added.
+    //
+    // Blog CATEGORY pages are deliberately excluded: they are now
+    // `noindex, follow` because they render 163–211 words each. Submitting a
+    // noindex URL in a sitemap is a contradictory signal. See lib/posts.ts
+    // for the conditions to reverse that.
+    ...blogSitemapEntries(SITE.url),
+
+    // Trade pages — the cluster no single-service competitor can produce.
+    ...tradeSitemapEntries(SITE.url),
+
+    // Supplier pages, nested under /energy so they reinforce the money page.
+    ...supplierSitemapEntries(SITE.url),
+
+    // Bin/spec pages, nested under /waste for the same reason.
+    ...binSitemapEntries(SITE.url),
+
+    // Location pages — Greater Manchester, Lancashire and Merseyside.
+    ...locationSitemapEntries(SITE.url),
+
+    // Insurance cover-type pages, nested under /insurance.
+    ...coverSitemapEntries(SITE.url),
+
+    // Tools. These are the assets other sites link to — prose does not get
+    // linked, calculators do.
+    entry("/waste/bin-cost-calculator", "monthly", 0.8),
+    entry("/broadband/leased-line-cost-calculator", "monthly", 0.8),
+    entry("/energy/contract-end-date-checker", "monthly", 0.8),
+
+    // Customer stories. Returns nothing at all while no consented story
+    // exists, so an empty hub is never submitted. See lib/case-studies.ts.
+    ...caseStudySitemapEntries(SITE.url),
+  ]);
 }

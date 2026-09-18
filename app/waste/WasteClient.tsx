@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useRef, useEffect, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -11,8 +12,15 @@ import {
   restrictPhoneInput, restrictNumberInput,
   type ValidationErrors 
 } from '../lib/validation'
+import { WASTE_FAQS } from '../lib/faqs'
+import Link from 'next/link'
+import CrossSell from '../../components/CrossSell'
 
 gsap.registerPlugin(ScrollTrigger)
+
+// Rendered in the FAQ accordion below AND passed to
+// faqSchema(WASTE_FAQS) in page.tsx — must always match.
+const faqs = WASTE_FAQS
 
 const wasteTypes = [
   {
@@ -105,7 +113,10 @@ export default function WastePage() {
   const schedulesGridRef = useRef<HTMLDivElement>(null)
   const formSectionRef = useRef<HTMLElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
+  const faqsTitleRef = useRef<HTMLHeadingElement>(null)
+  const faqsListRef = useRef<HTMLDivElement>(null)
 
+  const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [billFile, setBillFile] = useState<File | null>(null)
@@ -277,19 +288,27 @@ export default function WastePage() {
   return (
     <main className="min-h-screen bg-[#F5F5F2] overflow-hidden">
       <section className="relative w-full min-h-[100vh] flex items-center px-4 sm:px-10 overflow-hidden">
-        <img src="/hero.png" alt="Waste collection hero" className="absolute inset-0 w-full h-full object-cover" />
+        <Image
+          src="/hero.png"
+          alt="UK business owner reviewing a commercial waste collection bill"
+          fill
+          priority
+          sizes="100vw"
+          className="absolute inset-0 object-cover"
+        />
         <div ref={heroImgRef}  />
         <div className="absolute bottom-0 left-0 w-full h-[5px] bg-[#0057C2] z-20" />
         <div className="relative z-20 max-w-6xl mx-auto w-full pt-24 pb-12">
+          <p className="mb-3 text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] text-[#FFB547]">Reliable collections. Right price.</p>
           <h1 ref={h1Ref} className="text-4xl lg:text-[5.5rem] py-3 font-black text-[#F0EDD5] leading-[0.9] mb-8 tracking-tighter">
-            Reliable Waste<br />Collection<br />
+            Compare Commercial<br />Waste Collection<br />
             <span className="relative">
-              At The Right Price.
+              Prices
               <span className="absolute -bottom-1 left-0 w-full h-[4px] bg-[#FFB547]" />
             </span>
           </h1>
           <p ref={subRef} className="text-sm sm:text-base font-bold mb-8 text-[#dcdcdc] max-w-3xl tracking-wide leading-relaxed">
-            Compare commercial waste, recycling, and skip hire across the UK. Find the right service, at the right price, for your business.
+            Compare the best business waste management prices and deals — general, recycling, hazardous and skip hire — across the UK. Find the right service, at the right price, for your business.
           </p>
           <button 
             ref={btnRef} 
@@ -366,6 +385,153 @@ export default function WastePage() {
           </div>
         </div>
       </section>
+
+      {/* ─── FAQs ───────────────────────────────────────────────────────────── */}
+      <section className="bg-[#F5F5F2] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-10 sm:mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3 text-center">Guide</p>
+            <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">Understanding Commercial Waste Contracts</h2>
+          </div>
+          <div className="space-y-8 text-[#4A4A5E] text-sm leading-relaxed">
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Your Duty of Care obligation</h3>
+              <p>Under the Environmental Protection Act 1990, every UK business has a legal Duty of Care to ensure its waste is stored safely, handled only by a registered waste carrier, and disposed of properly — this responsibility does not end when a bin is collected. Using an unregistered carrier, even unknowingly, can leave your business liable if the waste is later fly-tipped or mishandled.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Waste transfer notes</h3>
+              <p>Every time waste changes hands — from you to your carrier, and from your carrier to the disposal or recycling site — a waste transfer note should be raised, describing the waste and confirming both parties are authorised to handle it. You should keep copies for at least two years; they are the paper trail that demonstrates you met your Duty of Care if it is ever queried.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">General, recycling, and hazardous waste</h3>
+              <p>General commercial waste covers everyday non-hazardous material and is usually the cheapest stream. Recycling streams (cardboard, glass, mixed dry recyclables) often cost less per collection and can reduce your overall bill if volumes justify a dedicated bin. Hazardous and clinical waste — including certain chemicals, batteries, oils, and medical waste — has stricter handling, documentation (consignment notes) and disposal rules, and must go to a specifically licensed facility.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Right-sizing your collections</h3>
+              <p>Bin size and collection frequency are the two levers that most affect your bill. Businesses often overpay by keeping a collection schedule set when they moved in, long after their actual waste volumes changed. A quick audit of what is really going into each bin, and how full it typically is on collection day, is usually enough to spot easy savings.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── How much does it cost? (answer-first) ──────────────────────────── */}
+      <section className="bg-[#E0ECFB] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10 sm:mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">Costs</p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#1A1A2E]">
+              How much does commercial waste collection cost?
+            </h2>
+          </div>
+
+          <p className="text-sm sm:text-base text-[#4A4A5E] leading-relaxed mb-8">
+            As a rough guide for 2026, commercial waste collection typically costs
+            around <strong>£5&ndash;£30 per bin, per collection</strong>, driven mainly
+            by bin size, how often it&rsquo;s emptied and the type of waste. A small
+            business on a fortnightly 240-litre general-waste bin might pay roughly
+            £8&ndash;£15 a lift, while a larger 1,100-litre bin collected weekly runs
+            closer to £20&ndash;£35. The figures below are indicative market ranges to
+            benchmark against &mdash; not a quote.
+          </p>
+
+          <div className="overflow-x-auto rounded-2xl border border-white bg-white mb-8">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Indicative commercial waste collection cost per lift by bin size, 2026</caption>
+              <thead>
+                <tr className="bg-[#0057C2] text-white">
+                  <th className="px-4 py-3 font-bold">Bin size</th>
+                  <th className="px-4 py-3 font-bold">Typical use</th>
+                  <th className="px-4 py-3 font-bold">Indicative cost per lift</th>
+                </tr>
+              </thead>
+              <tbody className="text-[#4A4A5E]">
+                {[
+                  ['240 litre', 'Small shop, office, café', '£5–£12'],
+                  ['660 litre', 'Busy café, small restaurant', '£10–£20'],
+                  ['1,100 litre', 'Restaurant, larger premises', '£15–£35'],
+                  ['Recycling (mixed dry)', 'Cardboard, paper, cans', 'Often less than general waste'],
+                ].map(([size, use, cost]) => (
+                  <tr key={size} className="border-t border-[#E5E5E0]">
+                    <td className="px-4 py-3 font-bold text-[#1A1A2E]">{size}</td>
+                    <td className="px-4 py-3">{use}</td>
+                    <td className="px-4 py-3">{cost}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="bg-white rounded-2xl border-l-4 border-[#FFB547] p-5 sm:p-6 mb-8">
+            <h3 className="font-bold text-base text-[#1A1A2E] mb-2">What actually moves the price</h3>
+            <p className="text-sm text-[#4A4A5E] leading-relaxed">
+              Four things decide your bill more than anything else: <strong>bin size</strong>,{' '}
+              <strong>collection frequency</strong>, <strong>waste type</strong> (general vs
+              recycling vs hazardous), and your <strong>location and access</strong>. Landfill
+              tax also pushes up the cost of general waste that could have been recycled &mdash;
+              which is why segregating recycling is often the quickest way to bring a waste bill
+              down. A good rate isn&rsquo;t the lowest headline price; it&rsquo;s the right bin
+              size and frequency for what you actually throw away.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-5 sm:p-6 mb-8">
+            <h3 className="font-bold text-base text-[#1A1A2E] mb-2">
+              What&rsquo;s the best price for business waste management?
+            </h3>
+            <p className="text-sm text-[#4A4A5E] leading-relaxed">
+              There&rsquo;s no single &ldquo;best&rdquo; price &mdash; the best deal is the
+              cheapest quote for a bin size and collection frequency that actually matches your
+              volumes, from a registered carrier, with no hidden container-rental or admin fees.
+              We compare quotes from multiple UK commercial waste providers against your postcode,
+              bin size and waste type, so you can see the best business waste management prices
+              available to you rather than accepting the first quote a single provider offers.
+            </p>
+          </div>
+
+          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+            <Link
+              href="/blog/commercial-waste-collection-cost"
+              className="text-sm font-bold text-[#0057C2] hover:underline"
+            >
+              Read the full guide: what does commercial waste collection cost? &rarr;
+            </Link>
+            <a
+              href="#quoteform"
+              className="text-sm font-bold text-white bg-[#0057C2] px-6 py-3 rounded-full hover:bg-[#003E8A] transition-colors text-center"
+            >
+              Benchmark my waste bill
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">FAQs</p>
+            <h2 ref={faqsTitleRef} className="text-3xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">
+              Commercial Waste, Answered
+            </h2>
+          </div>
+          <div ref={faqsListRef} className="space-y-3">
+            {faqs.map((faq, i) => (
+              <div key={i} className={`bg-[#F5F5F2] rounded-2xl border-l-4 border-[#0057C2] overflow-hidden transition-all duration-300 ${openFaq === i ? 'shadow-md' : ''}`}>
+                <button className="w-full text-left px-6 py-5 flex items-center justify-between gap-4" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                  <h4 className="font-bold text-sm text-[#1A1A2E]">{faq.q}</h4>
+                  <span className={`text-2xl font-black text-[#0057C2] leading-none transition-transform duration-300 shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
+                </button>
+                {openFaq === i && (
+                  <div className="px-6 pb-5">
+                    <p className="text-sm text-[#4A4A5E] leading-relaxed">{faq.a}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CrossSell exclude="/waste" />
 
       <section id="quoteform" ref={formSectionRef} className="bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8" style={{ borderTop: '4px solid #0057C2' }}>
         <div className="max-w-2xl mx-auto">

@@ -28,15 +28,15 @@ import { WASTE_FAQS } from './../lib/faqs'
 const PATH = '/waste'
 
 export const metadata: Metadata = {
-  title: 'Commercial Waste Collection Quotes | Compare UK Prices',
+  title: 'Compare Commercial Waste Prices',
   description:
-    'Compare commercial waste collection, recycling, hazardous and clinical waste and skip hire across the UK. Duty of Care compliant, registered carriers only.',
-  alternates: { canonical: `${SITE.url}${PATH}` },
+    'Compare the best business and commercial waste management prices and deals across the UK — general, recycling, hazardous and clinical waste, and skip hire.',
+  alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
-    title: 'Compare Commercial Waste Collection | mybusinessdeals',
+    title: 'Best Business Waste Management Prices & Deals | mybusinessdeals',
     description:
-      'Compare commercial waste collection, recycling, hazardous and clinical waste and skip hire across the UK. Duty of Care compliant, registered carriers only.',
-    url: `${SITE.url}${PATH}`,
+      'Compare the best business and commercial waste management prices and deals across the UK — general, recycling, hazardous and clinical waste, and skip hire. Duty of Care compliant, registered carriers only.',
+    url: `${SITE.url}${PATH}/`,
     type: 'website',
   },
 }

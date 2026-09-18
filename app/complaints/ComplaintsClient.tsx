@@ -7,7 +7,7 @@
 // 1. ESCALATION ROUTES — the substantive fix. The old page sent EVERY
 //    complaint to the Energy Ombudsman. That is wrong for four of your five
 //    services: the Energy Ombudsman has no jurisdiction over insurance,
-//    finance, broadband or waste complaints, so those customers would be
+//    , broadband or waste complaints, so those customers would be
 //    turned away after waiting 8 weeks. Routes are now per service, and each
 //    one is gated on a membership flag you must set truthfully.
 //
@@ -49,20 +49,28 @@ gsap.registerPlugin(ScrollTrigger)
 // waiting to happen and, for energy, a compliance issue.
 // ─────────────────────────────────────────────────────────────────────────────
 const ESCALATION = {
-  // Ofgem requires suppliers to work only with TPIs belonging to a Qualifying
-  // Dispute Settlement Scheme for microbusiness contracts. If you hold one,
-  // set this true and name it in lib/site.ts (SITE.adrScheme).
-  energy: SITE.adrScheme !== 'TODO',
+  // Energy broker ADR. Named in lib/site.ts (SITE.adrScheme). This renders
+  // the escalation route microbusiness customers are entitled to.
+  energy: Boolean(SITE.adrScheme),
 
   // FOS covers FCA-regulated firms. Only true if you are FCA authorised or an
   // appointed representative for these introductions. If you are not, the
   // customer complains to the insurer or lender directly — which the fallback
   // text below explains.
-  financialServices: false, // TODO — confirm your regulatory position
+  // FOS covers FCA-regulated firms. We are an introducer, not FCA authorised
+  // and not an appointed representative — insurance is placed through our
+  // FCA-authorised partner, and the customer contracts directly with them.
+  // So FOS escalation runs through the insurer, which the fallback text
+  // below explains. Set true only if My Energy Deals Ltd becomes authorised
+  // or an appointed representative in its own right.
+  financialServices: false,
 
   // Communications ADR (Ombudsman Services: Communications, or CISAS).
   // Membership is normally held by the provider, not the broker.
-  communications: false, // TODO — confirm
+  // Communications ADR membership (Ombudsman Services: Communications, or
+  // CISAS) is held by the connectivity provider, not by an introducing
+  // broker. The customer escalates through their provider.
+  communications: false,
 
   // There is no ombudsman for commercial waste. Left here for clarity.
   waste: false,
@@ -74,7 +82,7 @@ const contactMethods = [
     title: 'Online form',
     desc: 'Send us the details through our contact form, including how you would like the complaint resolved.',
     action: 'Go to contact page',
-    href: '/contact',
+    href: '/contact/',
     external: false,
   },
   {
@@ -118,7 +126,7 @@ const steps = [
 
 const includeInComplaint = [
   'Your name, business name and the best number to reach you on',
-  'Which service the complaint relates to — energy, insurance, waste, broadband or finance',
+  'Which service the complaint relates to — energy, insurance, waste, or broadband',
   'What happened, and roughly when',
   'Who you dealt with, if you know',
   'Any reference numbers, quotes or contract details you have',
@@ -157,7 +165,7 @@ export default function ComplaintsClient() {
       <section className="relative w-full min-h-[55vh] flex items-center px-4 sm:px-10 overflow-hidden">
         <Image
           src="/hero.png"
-          alt=""
+          alt="UK business owner reviewing paperwork at their desk"
           fill
           priority
           sizes="100vw"
@@ -349,12 +357,6 @@ export default function ComplaintsClient() {
                     Independent &amp; free
                   </span>
                 </div>
-                <p className="text-sm text-[#4A4A5E] leading-relaxed mb-4">
-                  We are a member of {SITE.adrScheme}. If your energy complaint
-                  is unresolved after 8 weeks, or we have issued a deadlock
-                  letter, you can refer it to them.
-                </p>
-                {SITE.adrSchemeUrl !== 'TODO' && (
                   <a
                     href={SITE.adrSchemeUrl}
                     target="_blank"
@@ -364,15 +366,14 @@ export default function ComplaintsClient() {
                     Visit {SITE.adrScheme}
                     <ExternalLink size={12} aria-hidden="true" />
                   </a>
-                )}
               </div>
             )}
 
-            {/* INSURANCE & FINANCE */}
+            {/* INSURANCE */}
             {ESCALATION.financialServices ? (
               <div className="bg-[#F5F5F2] rounded-xl p-6 mb-4">
                 <h4 className="font-black text-base text-[#1A1A2E] mb-3">
-                  Insurance &amp; finance — Financial Ombudsman Service
+                  Insurance — Financial Ombudsman Service
                 </h4>
                 <p className="text-sm text-[#4A4A5E] leading-relaxed mb-4">
                   Most small businesses can use the Financial Ombudsman
@@ -394,10 +395,10 @@ export default function ComplaintsClient() {
             ) : (
               <div className="bg-[#F5F5F2] rounded-xl p-6 mb-4">
                 <h4 className="font-black text-base text-[#1A1A2E] mb-2">
-                  Insurance &amp; finance
+                  Insurance
                 </h4>
                 <p className="text-sm text-[#4A4A5E] leading-relaxed">
-                  We introduce you to insurers and finance providers rather
+                  We introduce you to insurers providers rather
                   than providing those products ourselves. If your complaint is
                   about the product, the policy or the lending decision, it
                   should go to the provider you contracted with — their
@@ -416,8 +417,14 @@ export default function ComplaintsClient() {
                   Business broadband — communications ADR
                 </h4>
                 <p className="text-sm text-[#4A4A5E] leading-relaxed">
-                  [TODO — name your communications ADR scheme and add contact
-                  details.]
+                  {/* Dev note (not rendered): name your communications
+                      ADR scheme and add contact details before flipping
+                      ESCALATION.communications to true above. */}
+                  If we cannot resolve a complaint about our conduct to your
+                  satisfaction, you may be able to refer it to our
+                  communications alternative dispute resolution scheme. Contact
+                  us and we will provide the scheme's name and how to reach
+                  them.
                 </p>
               </div>
             ) : (

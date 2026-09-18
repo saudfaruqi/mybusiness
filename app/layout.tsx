@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: {
     template: "%s | mybusinessdeals",
     default:
-      "Compare Business Energy, Insurance, Waste & Broadband | mybusinessdeals",
+      "Compare Business Energy, Waste & Insurance",
   },
   description:
     "Independent UK broker for business energy, insurance, waste and broadband. Free benchmark review.",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Compare Business Energy, Insurance, Waste & Broadband",
     description:
-      "Independent UK utility broker. We compare the market and tell you exactly what we earn — in writing, before you sign.",
+      "Independent UK utility broker. Whole-of-market comparison across 30+ suppliers, with one named advisor for every renewal.",
     url: SITE.url,
     siteName: SITE.name,
     locale: "en_GB",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Compare Business Energy, Insurance, Waste & Broadband",
     description:
-      "Independent UK utility broker. Commission in writing, before you sign.",
+      "Independent UK utility broker. Whole-of-market comparison, one named advisor, no call centre.",
     images: ["/og-image.png"],
     creator: "@mybusinessdeals",
     site: "@mybusinessdeals",

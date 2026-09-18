@@ -18,6 +18,15 @@ import { SITE, SUPPLIER_COUNT } from "./site";
 
 const ORG_ID = `${SITE.url}/#organization`;
 
+// Guards against empty or placeholder values leaking into live JSON-LD.
+// Kept as a safety net for any future field that is added before
+// real details are filled in — never let those render as structured data,
+// since publishing a fake postal address is worse than omitting one.
+const isFilled = (v: string) => Boolean(v) && v.trim().length > 0;
+
+const hasCompleteAddress =
+  isFilled(SITE.address.street) && isFilled(SITE.address.postcode);
+
 export const organisationSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -35,16 +44,53 @@ export const organisationSchema = {
       telephone: SITE.phoneE164,
       email: SITE.email,
       identifier: SITE.companiesHouseNumber,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: SITE.address.street,
-        addressLocality: SITE.address.locality,
-        addressRegion: SITE.address.region,
-        postalCode: SITE.address.postcode,
-        addressCountry: SITE.address.country,
+      ...(hasCompleteAddress
+        ? {
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: SITE.address.street,
+              addressLocality: SITE.address.locality,
+              addressRegion: SITE.address.region,
+              postalCode: SITE.address.postcode,
+              addressCountry: SITE.address.country,
+            },
+          }
+        : {}),
+      ...(SITE.geo
+        ? {
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: SITE.geo.latitude,
+              longitude: SITE.geo.longitude,
+            },
+          }
+        : {}),
+      // A single "Country" areaServed tells Google nothing about local
+      // relevance. Naming the actual towns is what lets the location pages
+      // and the Google Business Profile reinforce each other.
+      areaServed: [
+        { "@type": "Country", name: "United Kingdom" },
+        ...SITE.serviceAreas.map((name) => ({ "@type": "City", name })),
+      ],
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [...SITE.openingHours.days],
+        opens: SITE.openingHours.opens,
+        closes: SITE.openingHours.closes,
       },
-      areaServed: { "@type": "Country", name: "United Kingdom" },
-      sameAs: Object.values(SITE.social).filter(Boolean),
+      // Free to the client, paid by supplier commission. Stating this
+      // explicitly matches the on-page copy and the Ofgem disclosure position.
+      isAcceptingNewCustomers: true,
+      priceRange: "Free to compare",
+      knowsAbout: [
+        "Business energy comparison",
+        "Business gas and electricity contracts",
+        "Deemed and out-of-contract energy rates",
+        "Commercial waste collection and Duty of Care",
+        "Business insurance",
+        "Business broadband and leased lines",
+      ],
+      sameAs: Object.values(SITE.social).filter(isFilled),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Business utility comparison",
@@ -71,19 +117,51 @@ export const organisationSchema = {
 };
 
 /** Per-service-page schema. Call from each service page's server component. */
+/**
+ * Absolute canonical URL for structured data.
+ *
+ * next.config.js sets `trailingSlash: true`, so every page is served at
+ * /path/ and /path issues a 301. Schema was emitting the slashless form in
+ * `url`, `item` and `@id` — 260 of them across the site — which meant every
+ * BreadcrumbList, Service, Article and Person entity pointed at a redirect.
+ *
+ * Google expects a breadcrumb `item` to be the canonical URL. When it is a
+ * redirect the trail is discounted, which is why breadcrumbs were not
+ * rendering in results. The same mismatch weakens every other entity that
+ * references a page by URL.
+ *
+ * Everything that builds a schema URL goes through here.
+ */
+export function absUrl(path: string): string {
+  if (!path || path === "/") return `${SITE.url}/`;
+  const [bare, hash] = path.split("#");
+  // Leave real files alone — /og-image.png must not become /og-image.png/
+  const last = bare.split("/").pop() ?? "";
+  const isFile = last.includes(".");
+  const withSlash = isFile || bare.endsWith("/") ? bare : `${bare}/`;
+  return `${SITE.url}${withSlash}${hash ? `#${hash}` : ""}`;
+}
+
 export function serviceSchema(opts: {
   name: string;
   description: string;
   path: string;
+  /** Pass a town name on location pages so the Service is locally scoped. */
+  areaServed?: string;
+  /** Service type — helps Google classify the page beyond the name string. */
+  serviceType?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: opts.name,
     description: opts.description,
-    url: `${SITE.url}${opts.path}`,
+    url: absUrl(opts.path),
     provider: { "@id": ORG_ID },
-    areaServed: { "@type": "Country", name: "United Kingdom" },
+    ...(opts.serviceType ? { serviceType: opts.serviceType } : {}),
+    areaServed: opts.areaServed
+      ? { "@type": "City", name: opts.areaServed }
+      : { "@type": "Country", name: "United Kingdom" },
   };
 }
 
@@ -98,7 +176,7 @@ export function breadcrumbSchema(
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${SITE.url}${item.path}`,
+      item: absUrl(item.path),
     })),
   };
 }
@@ -119,27 +197,114 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
   };
 }
 
-/** Blog post schema for when the blog ships. */
+/**
+ * Article schema.
+ *
+ * `author` is a Person, not an Organization. On money topics — insurance,
+ * energy pricing — Google explicitly weights a named, accountable author.
+ * An Organization author is the weakest possible signal here.
+ *
+ * `reviewedBy` is optional and should be used on regulated content
+ * (insurance) to name the FCA-authorised reviewer.
+ */
 export function articleSchema(opts: {
   title: string;
   description: string;
   path: string;
   publishedAt: string;
   updatedAt: string;
-  author: string;
+  author: { name: string; role?: string; url?: string };
+  reviewedBy?: { name: string; identifier?: string };
   image?: string;
+  wordCount?: number;
 }) {
+  const url = absUrl(opts.path);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: opts.title,
     description: opts.description,
-    url: `${SITE.url}${opts.path}`,
+    url,
     datePublished: opts.publishedAt,
     dateModified: opts.updatedAt,
-    author: { "@type": "Person", name: opts.author },
+    inLanguage: "en-GB",
+    author: {
+      "@type": "Person",
+      name: opts.author.name,
+      ...(opts.author.role ? { jobTitle: opts.author.role } : {}),
+      ...(opts.author.url ? { url: absUrl(opts.author.url) } : {}),
+      worksFor: { "@id": ORG_ID },
+    },
+    ...(opts.reviewedBy
+      ? {
+          reviewedBy: {
+            "@type": "Organization",
+            name: opts.reviewedBy.name,
+            ...(opts.reviewedBy.identifier
+              ? { identifier: opts.reviewedBy.identifier }
+              : {}),
+          },
+        }
+      : {}),
+    ...(opts.wordCount ? { wordCount: opts.wordCount } : {}),
     publisher: { "@id": ORG_ID },
-    image: opts.image ? `${SITE.url}${opts.image}` : `${SITE.url}/og-image.png`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}${opts.path}` },
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    image: opts.image ? absUrl(opts.image) : `${SITE.url}/og-image.png`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  };
+}
+
+/**
+ * HowTo schema for step-by-step guides.
+ *
+ * Only use where the page visibly renders the same numbered steps. The
+ * switching guides are procedural and were being marked up as plain
+ * Articles, which forfeits the step-list treatment in results.
+ */
+export function howToSchema(opts: {
+  name: string;
+  description: string;
+  path: string;
+  totalTime?: string; // ISO 8601 duration, e.g. "PT20M"
+  /** `anchor` must match an id that is actually rendered on the page. */
+  steps: { name: string; text: string; anchor?: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: opts.name,
+    description: opts.description,
+    ...(opts.totalTime ? { totalTime: opts.totalTime } : {}),
+    step: opts.steps.map((st, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: st.name,
+      text: st.text,
+      ...(st.anchor ? { url: absUrl(`${opts.path}#${st.anchor}`) } : {}),
+    })),
+  };
+}
+
+/**
+ * Person schema for author pages. A named author with a real, crawlable
+ * bio page is what turns `author: Person` from a string into an entity.
+ */
+export function personSchema(opts: {
+  name: string;
+  role: string;
+  bio: string;
+  path: string;
+  sameAs?: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": absUrl(`${opts.path}#person`),
+    name: opts.name,
+    jobTitle: opts.role,
+    description: opts.bio,
+    url: absUrl(opts.path),
+    worksFor: { "@id": ORG_ID },
+    ...(opts.sameAs && opts.sameAs.length ? { sameAs: opts.sameAs } : {}),
   };
 }

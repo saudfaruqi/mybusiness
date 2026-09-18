@@ -7,7 +7,7 @@
 // to stand behind contractually as well as in marketing.
 //
 // THE CLAUSES THAT NEED PROFESSIONAL INPUT
-//   • Section 3 (finance and insurance) — whether you are FCA authorised, an
+//   • Section 3 ( and insurance) — whether you are FCA authorised, an
 //     appointed representative, or relying on an exclusion, changes what you
 //     may lawfully say and do. Get this checked. Getting it wrong is a
 //     regulatory matter, not a drafting one.
@@ -17,7 +17,7 @@
 //   • Section 11 (liability) — limitation clauses must be reasonable under
 //     the Unfair Contract Terms Act 1977 to be enforceable.
 //
-// TODOs: SITE.adrScheme and SITE.address in lib/site.ts
+// Depends on SITE.adrScheme and SITE.address in lib/site.ts
 
 import type { Metadata } from 'next'
 import { LegalPage } from '../../components/LegalPage'
@@ -33,11 +33,10 @@ export const metadata: Metadata = {
 const UPDATED = '23 July 2026'
 
 export default function TermsPage() {
-  const addr =
-    SITE.address.street !== 'TODO'
-      ? `${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region}, ${SITE.address.postcode}`
-      : null
-  const adr = SITE.adrScheme !== 'TODO' ? SITE.adrScheme : null
+  const addr = SITE.address.street
+    ? `${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region}, ${SITE.address.postcode}`
+    : null
+  const adr = SITE.adrScheme || null
 
   return (
     <LegalPage
@@ -88,13 +87,18 @@ export default function TermsPage() {
         their performance.
       </p>
       <p>
-        [TODO — REGULATORY STATUS. If you introduce insurance or finance, state
-        your position accurately here: whether you are FCA authorised (with
-        your firm reference number), an appointed representative of an
-        authorised firm (naming them), or relying on an exclusion. Do not
-        publish a claim you cannot evidence. Implying FCA authorisation you do
-        not hold is a criminal offence under the Financial Services and Markets
-        Act 2000.]
+        {/* REGULATORY STATUS — confirm before publishing. State plainly whether
+            you are FCA authorised (with your firm reference number), an
+            appointed representative of an authorised firm (name them), or
+            relying on an exclusion for insurance introductions. Do
+            not publish a claim you cannot evidence — implying FCA
+            authorisation you do not hold is a criminal offence under the
+            Financial Services and Markets Act 2000. The paragraph below is
+            deliberately non-committal until that status is confirmed. */}
+        Where we introduce you to insurance products as part of
+        our service, we do so only within the scope permitted by law. Full
+        details of our regulatory position, including any relevant
+        authorisation or exclusion, are available from us on request.
       </p>
 
       <h2>4. Quotes and comparisons</h2>
@@ -145,11 +149,10 @@ export default function TermsPage() {
         interest in which supplier you choose. We tell you what we earn
         precisely so you can weigh our recommendation with that in mind.
       </p>
-      <p>
-        [TODO — confirm this section reflects your actual practice and Ofgem&apos;s
-        microbusiness commission disclosure requirements. A published promise
-        you do not keep is worse than no promise.]
-      </p>
+      {/* Dev note (not rendered): confirm this section reflects your
+          actual practice and Ofgem's microbusiness commission disclosure
+          requirements. A published promise you do not keep is worse than no
+          promise. */}
 
       <h2>6. Letter of Authority</h2>
       <p>
@@ -256,16 +259,15 @@ export default function TermsPage() {
           contract to which the claim relates.
         </li>
       </ul>
-      <p>
-        [TODO — a limitation clause is only enforceable if it is reasonable
-        under the Unfair Contract Terms Act 1977. Have this reviewed.]
-      </p>
+      {/* Dev note (not rendered): a limitation clause is only
+          enforceable if reasonable under the Unfair Contract Terms Act 1977.
+          Have this reviewed by a solicitor before relying on it. */}
 
       <h2>12. Complaints</h2>
       <p>
         If something goes wrong, tell us. Email{' '}
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call {SITE.phone}.
-        Our <a href="/complaints">complaints procedure</a> sets out how we
+        Our <a href="/complaints/">complaints procedure</a> sets out how we
         handle complaints and how long we take.
       </p>
       {adr ? (
@@ -282,7 +284,7 @@ export default function TermsPage() {
       <h2>13. Data protection</h2>
       <p>
         We handle personal data in line with our{' '}
-        <a href="/privacy">privacy policy</a>, which explains what we collect,
+        <a href="/privacy/">privacy policy</a>, which explains what we collect,
         why, who we share it with, and your rights.
       </p>
 

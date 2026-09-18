@@ -8,6 +8,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import PostBody from '../../../components/blog/PostBody'
+import RelatedLinks from '../../../components/RelatedLinks'
+import { relatedFor } from '../../lib/internal-links'
 import {
   SITE_URL,
   getAllPostSlugs,
@@ -17,6 +19,8 @@ import {
   getRelatedPosts,
   readingTime,
   formatDate,
+  countWords,
+  slugify,
 } from '../../lib/posts'
 
 type Params = Promise<{ slug: string }>
@@ -32,7 +36,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
   const url = `${SITE_URL}/blog/${post.slug}/`
   return {
-    title: `${post.title} | mybusinessdeals`,
+    // Plain title strings run through the root layout's "%s | mybusinessdeals"
+    // template — do not append the suffix here or it renders twice.
+    title: post.title,
     description: post.description,
     alternates: { canonical: url },
     openGraph: {
@@ -60,31 +66,72 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   const category = getCategory(post.category)
   const headings = getHeadings(post)
   const related = getRelatedPosts(post)
+  // Cross-type links: guarantees every post reaches a money page and connects
+  // the flat blog into the new trade cluster. See lib/internal-links.ts.
+  const crossLinks = relatedFor('post', post.slug)
   const url = `${SITE_URL}/blog/${post.slug}/`
 
+  // Article schema.
+  //
+  // Authorship is attributed to the organisation rather than a named person.
+  // `@id` points at the Organization entity defined in schema.ts, so the
+  // author and publisher resolve to the same node instead of duplicating it.
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.description,
+    url,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: { '@type': 'Organization', name: post.author.name, url: SITE_URL },
-    publisher: {
-      '@type': 'Organization',
-      name: 'mybusinessdeals',
-      url: SITE_URL,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
-    },
+    inLanguage: 'en-GB',
+    wordCount: countWords(post),
+    author: { '@id': `${SITE_URL}/#organization` },
+    // Regulated content (insurance) names its FCA-authorised reviewer.
+    ...(post.reviewedBy
+      ? {
+          reviewedBy: {
+            '@type': 'Organization',
+            name: post.reviewedBy.name,
+            ...(post.reviewedBy.identifier ? { identifier: post.reviewedBy.identifier } : {}),
+          },
+        }
+      : {}),
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     ...(post.coverImage ? { image: `${SITE_URL}${post.coverImage}` } : {}),
   }
+
+  // HowTo schema for procedural guides. Only emitted where the post declares
+  // steps, and those steps mirror the numbered H2s rendered on the page.
+  const howToSchema = post.howTo
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: post.title,
+        description: post.description,
+        ...(post.howTo.totalTime ? { totalTime: post.howTo.totalTime } : {}),
+        // The anchor must resolve to a heading that actually exists on the
+        // page. PostBody gives every H2 an id of slugify(headingText), and
+        // the rendered headings read "Step 1: Find your contract end date",
+        // so the id is rebuilt the same way here. A HowToStep pointing at a
+        // non-existent fragment is a broken reference in structured data.
+        step: post.howTo.steps.map((st, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: st.name,
+          text: st.text,
+          url: `${url}#${slugify(`Step ${i + 1}: ${st.name}`)}`,
+        })),
+      }
+    : null
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}` },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog/` },
       { '@type': 'ListItem', position: 3, name: post.title, item: url },
     ],
@@ -110,6 +157,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       {faqSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
+      {howToSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      )}
 
       {/* Header */}
       <header className="bg-[#0057C2] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
@@ -118,13 +168,13 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
             <Link href="/" className="hover:text-white">Home</Link>
             <ChevronRight size={12} />
-            <Link href="/blog/" className="hover:text-white">Blog</Link>
+            <Link href="/blog" className="hover:text-white">Blog</Link>
             <ChevronRight size={12} />
             <span className="text-white/80">{category?.name}</span>
           </nav>
 
           <Link
-            href={`/blog/category/${post.category}/`}
+            href={`/blog/category/${post.category}`}
             className="inline-block rounded-full bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-white transition-colors hover:bg-white/20"
           >
             {category?.name}
@@ -136,7 +186,6 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           <p className="mt-5 text-base leading-relaxed text-white/80">{post.description}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-widest text-white/50">
-            <span>{post.author.name}</span>
             <span>·</span>
             <span>Updated {formatDate(post.updatedAt)}</span>
             <span>·</span>
@@ -188,9 +237,19 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
           {/* Author */}
           <div className="mt-14 rounded-2xl border-l-4 border-[#0057C2] bg-white p-6">
-            <p className="text-sm font-black text-[#1A1A2E]">{post.author.name}</p>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#0057C2]">{post.author.role}</p>
-            {post.author.bio && <p className="mt-3 text-sm leading-relaxed text-[#4A4A5E]">{post.author.bio}</p>}
+<p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#4A4A5E]">
+              About this guide
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[#4A4A5E]">{post.author.bio}</p>
+            {/* Visible reviewer statement. Schema must never claim a review
+                that the reader cannot see on the page. */}
+            {post.reviewedBy && (
+              <p className="mt-4 border-t border-[#E8E8E5] pt-4 text-xs leading-relaxed text-[#4A4A5E]">
+                <span className="font-bold text-[#1A1A2E]">Reviewed by {post.reviewedBy.name}</span>
+                {post.reviewedBy.identifier ? ` (${post.reviewedBy.identifier})` : ''}
+                {post.reviewedBy.note ? `. ${post.reviewedBy.note}` : ''}
+              </p>
+            )}
           </div>
         </div>
       </article>
@@ -204,7 +263,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               {related.map((r) => (
                 <Link
                   key={r.slug}
-                  href={`/blog/${r.slug}/`}
+                  href={`/blog/${r.slug}`}
                   className="group flex flex-col rounded-2xl border-b-4 border-[#0057C2] bg-[#F5F5F2] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
                   <span className="mb-3 text-[10px] font-black uppercase tracking-widest text-[#0057C2]">
@@ -220,6 +279,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           </div>
         </section>
       )}
+
+      <RelatedLinks links={crossLinks} heading="Compare your costs" />
     </main>
   )
 }

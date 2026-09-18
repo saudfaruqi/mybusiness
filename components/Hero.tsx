@@ -7,7 +7,7 @@
 //     deals." is good brand copy but contains no term anyone searches for —
 //     it's been demoted to the eyebrow so you keep the voice and gain the
 //     ranking signal.
-//  2. Sub-headline now leads with the differentiator (commission in writing,
+//  2. Sub-headline now leads with the differentiator (whole-of-market,
 //     named advisor) instead of "all in one place", which is parity with
 //     Bionic's offer, not a differentiator.
 //  3. <img> → next/image with priority: this is your LCP element. Raw <img>

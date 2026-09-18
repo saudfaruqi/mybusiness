@@ -1,9 +1,8 @@
-
-
 // app/energy/page.tsx
 
 'use client'
 
+import Image from 'next/image'
 import { useRef, useEffect, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -15,6 +14,9 @@ import {
   restrictPhoneInput, restrictNumberInput, restrictDateInput,
   type ValidationErrors 
 } from '../lib/validation'
+import { ENERGY_FAQS } from '../lib/faqs'
+import CrossSell from '../../components/CrossSell'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -31,14 +33,11 @@ const steps = [
   { number: '04', title: 'Start Saving', desc: "Lower bills, done. We'll even remind you when your contract is up for renewal.", icon: Leaf },
 ]
 
-const faqs = [
-  { q: 'How long does switching take?', a: "Most business energy switches complete within 2–4 weeks. We'll keep you updated every step of the way." },
-  { q: 'Will my energy supply be interrupted?', a: "Absolutely not. Your gas or electricity will keep flowing without a single blip during the switch." },
-  { q: "Can I switch if I'm mid-contract?", a: "It depends on your current deal. Some contracts have exit fees — we'll let you know upfront if that applies to you." },
-  { q: 'Do I need to contact my current supplier?', a: "Nope, we handle all of that for you. One less thing to worry about." },
-  { q: 'What information do I need to get a quote?', a: "Your business postcode, rough monthly energy spend, and your contract end date (if you know it) — that's it." },
-  { q: 'Is this service free?', a: "Yes, completely free to use. We're paid by the suppliers — not by you." },
-]
+// FAQ content lives in lib/faqs.ts and is shared with app/energy/page.tsx's
+// faqSchema(ENERGY_FAQS) JSON-LD. Do not hardcode a separate array here —
+// Google requires FAQPage markup to match what's visibly rendered, and a
+// local copy will silently drift from the schema the moment either is edited.
+const faqs = ENERGY_FAQS
 
 type EnergyForm = {
   energyType: string
@@ -257,12 +256,20 @@ export default function EnergyPage() {
   return (
     <main className="min-h-screen bg-[#F5F5F2] overflow-hidden">
       <section className="relative w-full min-h-[100vh] flex items-center px-4 sm:px-10 overflow-hidden">
-        <img src="/hero.png" alt="Business energy hero" className="absolute inset-0 w-full h-full object-cover" />
+        <Image
+          src="/hero.png"
+          alt="UK business owner reviewing an energy bill to compare business gas and electricity rates"
+          fill
+          priority
+          sizes="100vw"
+          className="absolute inset-0 object-cover"
+        />
         <div ref={heroImgRef}  />
         <div className="absolute bottom-0 left-0 w-full h-[5px] bg-[#0057C2] z-20" />
         <div className="relative z-20 max-w-6xl mx-auto w-full pl-2 lg:pl-0">
+          <p className="mb-3 text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] text-[#FFB547]">Every Bill. Beaten.</p>
           <h1 ref={h1Ref} className="text-4xl lg:text-[5.5rem] font-black text-[#F0EDD5] leading-[0.95] mb-5 tracking-tighter py-2">
-            Cut Your Business<br />Energy Bills
+            Compare Business<br />Energy Rates
           </h1>
           <p ref={subRef} className="text-sm sm:text-base font-bold mb-8 text-[#dcdcdc] max-w-3xl tracking-wide leading-relaxed">
             We compare 30+ suppliers to find you the best business energy rates — switching is easier than you think.
@@ -328,6 +335,47 @@ export default function EnergyPage() {
         </div>
       </section>
 
+      <section className="bg-white py-16 sm:py-20 px-6 lg:px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-10 sm:mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3 text-center">Guide</p>
+            <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">Understanding Business Energy Contracts</h2>
+          </div>
+          <div className="space-y-8 text-[#4A4A5E] text-sm leading-relaxed">
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Fixed vs. variable rates</h3>
+              <p>A fixed-rate contract locks in your unit price and standing charge for the length of the term, usually one to five years — your bill moves with your usage, not the wholesale market. A variable or deemed rate moves with the market and can rise sharply with little warning. Most businesses on a fixed contract that has lapsed are moved onto a variable or deemed rate automatically, which is usually the most expensive option a supplier offers.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Deemed and out-of-contract rates</h3>
+              <p>If you move into new premises without agreeing a contract, or let an existing one expire without renewing, your supplier will put you on a deemed or out-of-contract rate. These are set by the supplier rather than negotiated, and are typically 30&ndash;80% more expensive than a rate you would get by comparing the market. Checking whether you are on one of these rates is often the single biggest saving available to a business that has not switched recently.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Half-hourly vs. non-half-hourly meters</h3>
+              <p>Businesses with higher consumption (broadly, a maximum demand above 100kW) are usually on a half-hourly (HH) meter, which records usage every 30 minutes and is billed on time-of-use rates. Most smaller businesses are on non-half-hourly (NHH) meters, billed on a single unit rate. Your meter type affects which suppliers and tariffs are available to you, and it is one of the details we check before benchmarking your rate.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">When to start comparing</h3>
+              <p>Ofgem allows business energy contracts to be compared and switched from up to six months before the current contract ends, without triggering early termination charges. Leaving it later than that limits your options, since some suppliers will not quote on a contract with less than a few weeks left to run. We track your renewal date and flag it in good time so you are comparing from a position of choice, not urgency.</p>
+            </div>
+          </div>
+          <div className="mt-10 pt-8 border-t border-[#E5E5E0]">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">Related reading</p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/blog/business-energy-rates" className="text-sm font-bold text-[#0057C2] hover:underline">
+                Business Energy Rates 2026: What UK Businesses Are Paying Per kWh →
+              </Link>
+              <Link href="/blog/when-can-you-switch-business-energy-supplier" className="text-sm font-bold text-[#0057C2] hover:underline">
+                When Can You Switch Business Energy Supplier? →
+              </Link>
+              <Link href="/blog/how-to-switch-business-energy-supplier" className="text-sm font-bold text-[#0057C2] hover:underline">
+                How to Switch Business Energy Supplier: Step-by-Step →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#E0ECFB] py-16 sm:py-20 px-6 lg:px-6">
         <div className="max-w-4xl mx-auto">
           <div className="mb-12 sm:mb-16">
@@ -351,6 +399,8 @@ export default function EnergyPage() {
           </div>
         </div>
       </section>
+
+      <CrossSell exclude="/energy" />
 
       <section ref={formSectionRef} className="py-16 lg:py-20 bg-[#F5F5F2]">
         <div className="max-w-6xl mx-auto px-4 lg:px-6 text-center">

@@ -126,7 +126,7 @@ export default function LeadCaptureBanner() {
   }
 
   return (
-    <section ref={sectionRef} id="quote-form" className="bg-[#F5F5F2] py-16 sm:py-20 px-6">
+    <section ref={sectionRef} id="quote-form" className="py-16 sm:py-20 px-6">
       <div className="max-w-4xl mx-auto text-center">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">
           Free benchmark review

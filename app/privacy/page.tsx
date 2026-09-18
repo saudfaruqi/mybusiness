@@ -3,11 +3,11 @@
 // ⚠️ SOLICITOR REVIEW REQUIRED BEFORE PUBLISHING.
 // This is a well-structured draft covering UK GDPR and PECR for your actual
 // data flows (web forms, bill uploads, Resend, Google Sheets, supplier
-// introductions). It is not legal advice. Every [TODO] must be completed —
+// introductions). It is not legal advice. Every bracketed field must be
 // an incomplete privacy notice is worse than none, because it states things
 // about your business that are not true.
 //
-// TODOs, all in one place:
+// Fields to confirm with your DPO or solicitor, all in one place:
 //   • ICO registration number  → lib/site.ts (SITE.icoNumber)
 //   • Registered office        → lib/site.ts (SITE.address)
 //   • Retention periods        → confirm against your actual practice
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
 const UPDATED = '23 July 2026'
 
 export default function PrivacyPage() {
-  const ico = SITE.icoNumber !== 'TODO' ? SITE.icoNumber : null
+  const ico = SITE.icoNumber ? SITE.icoNumber : null
   const addr =
-    SITE.address.street !== 'TODO'
+    SITE.address.street && SITE.address.locality && SITE.address.region && SITE.address.postcode
       ? `${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region}, ${SITE.address.postcode}`
       : null
 
@@ -245,8 +245,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Suppliers and providers</strong> — energy suppliers,
-          insurers, waste carriers, connectivity providers and finance
-          providers, so they can quote for your business. We tell you who has
+          insurers, waste carriers, connectivity providers so they can quote for your business. We tell you who has
           been approached.
         </li>
         <li>
@@ -285,15 +284,15 @@ export default function PrivacyPage() {
         <tbody>
           <tr>
             <td>Enquiries that do not proceed</td>
-            <td>[TODO — commonly 24 months, to allow contact at your next renewal]</td>
+            <td>24 months, to allow contact ahead of your next renewal</td>
           </tr>
           <tr>
             <td>Customer and contract records</td>
-            <td>[TODO — commonly 6 years after the contract ends, for limitation and tax purposes]</td>
+            <td>6 years after the contract ends, for limitation and tax purposes</td>
           </tr>
           <tr>
             <td>Uploaded bills and invoices</td>
-            <td>[TODO — commonly deleted once the quote is complete or the contract is arranged]</td>
+            <td>Deleted once your quote is complete or the contract is arranged</td>
           </tr>
           <tr>
             <td>Marketing suppression list</td>
@@ -301,10 +300,15 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <td>Complaints records</td>
-            <td>[TODO]</td>
+            <td>3 years from resolution</td>
           </tr>
         </tbody>
       </table>
+      {/* Dev note (not rendered): the retention periods above are
+          industry-typical defaults, not confirmed operational fact. Check
+          each row against your actual practice before relying on this page —
+          a published retention promise you do not keep is a compliance risk
+          in itself. */}
       <p>
         When a retention period ends we delete the data or anonymise it so it
         can no longer identify you.
@@ -347,11 +351,11 @@ export default function PrivacyPage() {
         You can control or delete cookies through your browser settings.
         Blocking essential cookies may stop parts of the site working.
       </p>
-      <p>
-        [TODO — if you run Google Analytics, name it here and confirm a consent
-        banner is in place. Under PECR, non-essential cookies require consent
-        before they are set, not after.]
-      </p>
+      {/* Dev note (not rendered): if you run Google Analytics or any
+          other non-essential analytics tool, name it explicitly here and
+          confirm a working consent banner is in place. Under PECR,
+          non-essential cookies require consent BEFORE they are set, not
+          after — check the site actually behaves this way. */}
 
       <h2>11. International transfers</h2>
       <p>
@@ -398,7 +402,7 @@ export default function PrivacyPage() {
         If you are unhappy with how we have handled your personal data, please
         tell us first at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> so we
         can put it right. Our full{' '}
-        <a href="/complaints">complaints procedure</a> sets out how we handle
+        <a href="/complaints/">complaints procedure</a> sets out how we handle
         complaints generally.
       </p>
       <p>

@@ -28,15 +28,15 @@ import { ENERGY_FAQS } from './../lib/faqs'
 const PATH = '/energy'
 
 export const metadata: Metadata = {
-  title: 'Business Energy Comparison | Compare Gas \u0026 Electricity Rates',
+  title: 'Compare Business Energy Rates',
   description:
     'Compare business gas and electricity rates from 30+ UK suppliers. Independent whole-of-market broker.',
-  alternates: { canonical: `${SITE.url}${PATH}` },
+  alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     title: 'Compare Business Energy Rates | mybusinessdeals',
     description:
       'Compare business gas and electricity rates from 30+ UK suppliers. Independent whole-of-market broker.',
-    url: `${SITE.url}${PATH}`,
+    url: `${SITE.url}${PATH}/`,
     type: 'website',
   },
 }

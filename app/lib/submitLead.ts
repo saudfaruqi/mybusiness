@@ -1,5 +1,8 @@
 // app/lib/submitLead.ts
 //
+// ENDPOINT ORDER: PHP first, Next API route second. See submitLead() below —
+// under `output: 'export'` the Next route does not exist at runtime.
+//
 // FIXED: the type and the API route disagreed on field names, so data was
 // being sent and silently discarded. Every field below is now handled by
 // app/api/submit-lead/route.ts. If you add a field here, add it there too —
@@ -75,32 +78,41 @@ export type LeadPayload = {
   clientsRange?: string
 }
 
+/**
+ * Submit a lead.
+ *
+ * Returns true only when the endpoint confirms the lead was accepted. All
+ * eight forms check this as a boolean, so the signature stays boolean.
+ */
 export async function submitLead(payload: LeadPayload): Promise<boolean> {
-  // Primary: Next.js API route.
-  // NOTE: if next.config.js sets `output: 'export'`, this route does NOT
-  // exist at runtime — every submission wastes a failed request before
-  // falling through to PHP. Either drop `output: 'export'` or delete this
-  // first attempt and post straight to the PHP endpoint.
-  try {
-    const response = await fetch('/api/submit-lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
+  // ORDER MATTERS.
+  //
+  // next.config.js sets `output: 'export'`, so app/api/submit-lead/route.ts is
+  // never emitted — on the live host it 404s. PHP first, because that is what
+  // the host actually serves. The Next route remains as a fallback so moving
+  // to a Node host keeps working with no code change.
+  //
+  // A NON-2xx RESPONSE IS NOT AUTOMATICALLY A TRANSPORT FAILURE. If the PHP
+  // endpoint replies with JSON it is working, and its answer is final: 429
+  // means "slow down", 400 means "that email is malformed". Previously ANY
+  // non-ok status fell through to the Next route, which 301'd to
+  // /api/submit-lead/ and returned 403 — producing confusing console errors
+  // on a request that had actually been handled correctly.
+  //
+  // We now only fall through on a genuine transport failure or a non-JSON
+  // reply, which is what "the endpoint is not there" actually looks like.
 
-    if (response.ok) {
-      const text = await response.text()
-      try {
-        return JSON.parse(text).success === true
-      } catch {
-        return true
-      }
+  const answered = (text: string): boolean | null => {
+    try {
+      const j = JSON.parse(text) as { success?: boolean }
+      if (typeof j.success === 'boolean') return j.success
+    } catch {
+      /* not JSON — endpoint missing or host error page */
     }
-  } catch (error) {
-    console.error('Next.js API error:', error)
+    return null
   }
 
-  // Fallback: PHP endpoint with FormData.
+  // Primary: PHP endpoint (public/api/submit-lead.php), sent as FormData.
   try {
     const formData = new FormData()
     Object.entries(payload).forEach(([key, value]) => {
@@ -114,16 +126,26 @@ export async function submitLead(payload: LeadPayload): Promise<boolean> {
       body: formData,
     })
 
-    if (response.ok) {
-      const text = await response.text()
-      try {
-        return JSON.parse(text).success === true
-      } catch {
-        return true
-      }
-    }
+    const verdict = answered(await response.text())
+    if (verdict !== null) return verdict      // endpoint spoke — trust it
+    if (response.ok) return true
   } catch (error) {
-    console.error('PHP fallback error:', error)
+    console.error('Lead endpoint unreachable:', error)
+  }
+
+  // Fallback: Next.js API route. Only exists on a Node host (no static export).
+  try {
+    const response = await fetch('/api/submit-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+
+    const verdict = answered(await response.text())
+    if (verdict !== null) return verdict
+    if (response.ok) return true
+  } catch (error) {
+    console.error('Fallback route unreachable:', error)
   }
 
   return false

@@ -13,12 +13,16 @@ import {
 } from '../lib/posts'
 
 export const metadata: Metadata = {
-  title: 'Business Energy Insights & Guides | mybusinessdeals',
+  // Plain title strings are run through the root layout's template
+  // ("%s | mybusinessdeals"), so the suffix must NOT be repeated here —
+  // it was previously baked into this string, producing a doubled
+  // "... | mybusinessdeals | mybusinessdeals" title tag on every visit.
+  title: 'Business Energy Insights & Guides',
   description:
-    'Straight-talking guides to UK business energy: current rates, contract renewals, deemed rates and how brokers are paid. From an independent, whole-of-market broker.',
+    'Straight-talking guides to UK business energy: current rates, contract renewals, deemed rates and how brokers are paid.',
   alternates: { canonical: `${SITE_URL}/blog/` },
   openGraph: {
-    title: 'Business Energy Insights & Guides | mybusinessdeals',
+    title: 'Business Cost Guides | mybusinessdeals',
     description:
       'Guides to UK business energy rates, contracts and broker commission — from an independent, whole-of-market broker.',
     url: `${SITE_URL}/blog/`,
@@ -57,7 +61,7 @@ export default function BlogIndexPage() {
           {categories.map((slug) => (
             <Link
               key={slug}
-              href={`/blog/category/${slug}/`}
+              href={`/blog/category/${slug}`}
               className="rounded-full border border-[#E8E8E5] bg-white px-4 py-2 text-xs font-bold tracking-wide text-[#4A4A5E] transition-colors hover:border-[#0057C2] hover:text-[#0057C2]"
             >
               {getCategory(slug)?.name}
@@ -71,7 +75,7 @@ export default function BlogIndexPage() {
         <section className="px-6 pt-12">
           <div className="mx-auto max-w-6xl">
             <Link
-              href={`/blog/${featured.slug}/`}
+              href={`/blog/${featured.slug}`}
               className="group block overflow-hidden rounded-2xl border-l-4 border-[#FFB547] bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10"
             >
               <div className="mb-4 flex items-center gap-3">
@@ -108,7 +112,7 @@ export default function BlogIndexPage() {
               {rest.map((post) => (
                 <Link
                   key={post.slug}
-                  href={`/blog/${post.slug}/`}
+                  href={`/blog/${post.slug}`}
                   className="group flex flex-col rounded-2xl border-b-4 border-[#0057C2] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
                   <span className="mb-3 text-[10px] font-black uppercase tracking-widest text-[#0057C2]">

@@ -3,9 +3,6 @@
 // components/Services.tsx
 //
 // FIXES
-//  1. ADDED . The grid was already `lg:grid-cols-5` with only four
-//     cards — leaving a permanent empty column.
-//     and was completely unlinked. Now it fills the fifth slot.
 //  2. Descriptions rewritten to carry the terms people actually search:
 //     "business gas and electricity", "public and employers' liability",
 //     "commercial waste collection", "business fibre and leased lines".
@@ -15,8 +12,8 @@
 //     click handler is invisible to crawlers — Google follows <a href>. This
 //     was costing you internal link equity to every service page, and it was
 //     unreachable by keyboard.
-//  4. Removed the unused Wallet import and dead getIconBg/getAccentColor
-//     switch duplication (colour now lives on the service object).
+//  4. Wallet icon is used for the card (previously imported but
+//     unused).
 //  5. h3 → h2 for section semantics with h3 cards, giving a clean hierarchy.
 
 import { useRef, useEffect } from 'react'

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useRef, useEffect, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -10,8 +11,16 @@ import {
   restrictNameInput, restrictPhoneInput, restrictNumberInput,
   type ValidationErrors 
 } from '../lib/validation'
+import { INSURANCE_FAQS } from '../lib/faqs'
+import CrossSell from '../../components/CrossSell'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
+
+// Rendered below AND passed to faqSchema(INSURANCE_FAQS) in page.tsx — the
+// two must always match, so this page reads from the shared lib/faqs.ts
+// rather than declaring its own copy.
+const faqs = INSURANCE_FAQS
 
 const covers = [
   { icon: Users, title: 'Public Liability', desc: 'Protect your business if a client or member of the public makes a claim against you. Essential for most businesses.' },
@@ -49,7 +58,10 @@ export default function InsurancePage() {
   const midInnerRef = useRef<HTMLDivElement>(null)
   const formSectionRef = useRef<HTMLElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
+  const faqsTitleRef = useRef<HTMLHeadingElement>(null)
+  const faqsListRef = useRef<HTMLDivElement>(null)
 
+  const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState<ValidationErrors>({})
@@ -178,12 +190,20 @@ export default function InsurancePage() {
   return (
     <main className="min-h-screen bg-[#F5F5F2] overflow-hidden">
       <section className="relative w-full min-h-[100vh] flex items-center px-4 sm:px-10 overflow-hidden">
-        <img src="/hero.png" alt="Business insurance hero" className="absolute inset-0 w-full h-full object-cover" />
+        <Image
+          src="/hero.png"
+          alt="UK business owner reviewing a business insurance policy"
+          fill
+          priority
+          sizes="100vw"
+          className="absolute inset-0 object-cover"
+        />
         <div ref={heroImgRef}  />
         <div className="absolute bottom-0 left-0 w-full h-[5px] bg-[#0057C2] z-20" />
         <div className="relative z-20 max-w-6xl mx-auto w-full pl-2 lg:pl-0">
+          <p className="mb-3 text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] text-[#FFB547]">Simple, sorted, fast.</p>
           <h1 ref={h1Ref} className="text-4xl lg:text-[5.5rem] font-black text-white lg:text-[#F0EDD5] leading-[0.95] mb-8 tracking-tighter">
-            Business Insurance.<br />Simple, Sorted,<br />Fast.
+            Compare Business<br />Insurance<br />Quotes
           </h1>
           <p ref={subRef} className="text-sm sm:text-base font-bold mb-8 text-[#dcdcdc] max-w-3xl tracking-wide leading-relaxed">
             Public liability, employer's liability, professional indemnity and more — all compared for you, so you get the right cover at the right price.
@@ -251,6 +271,73 @@ export default function InsurancePage() {
           </div>
         </div>
       </section>
+
+      {/* ─── FAQs ───────────────────────────────────────────────────────────── */}
+      <section className="bg-white py-16 sm:py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-10 sm:mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3 text-center">Guide</p>
+            <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">Understanding Business Insurance</h2>
+          </div>
+          <div className="space-y-8 text-[#4A4A5E] text-sm leading-relaxed">
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">Which covers are legally required?</h3>
+              <p>Employers&rsquo; liability insurance is a legal requirement for almost any UK business with staff, and you can be fined for each day you operate without it. Public liability is not a legal requirement but is expected by most landlords, clients and contracts, and covers claims from members of the public injured or whose property is damaged because of your business. Professional indemnity is typically required by regulators or clients in advice-giving professions, but is not a general legal requirement.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">How cover limits are set</h3>
+              <p>Public and employers&rsquo; liability policies are sold with a limit per claim — commonly £1 million, £2 million, £5 million or £10 million. The right limit depends on your contracts (many commercial clients specify a minimum limit before they will engage you) and the realistic worst-case cost of a claim in your sector. Buying a limit far above what your contracts require or your risk profile justifies is one of the most common ways businesses overpay.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">What affects your premium</h3>
+              <p>Insurers price on your trade classification, claims history, turnover, number of employees, and the cover limits and excess you choose. A clean claims history and an accurate trade description usually bring the premium down; under-declaring turnover or activities can lead to a claim being reduced or refused later, so accuracy at quote stage matters more than a lower number.</p>
+            </div>
+            <div>
+              <h3 className="font-bold text-base tracking-tight text-[#1A1A2E] mb-2">When to review your policy</h3>
+              <p>Most business insurance runs on a 12-month term with automatic renewal unless you cancel. Renewal is the natural point to re-benchmark, but it is also worth reviewing mid-term if your turnover, headcount, premises or activities have changed significantly, since an outdated policy can leave you under-insured exactly when you need it most.</p>
+            </div>
+          </div>
+          <div className="mt-10 pt-8 border-t border-[#E5E5E0]">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">Related reading</p>
+            <div className="flex flex-col gap-3">
+              <Link href="/blog/business-contents-insurance-cost" className="text-sm font-bold text-[#0057C2] hover:underline">
+                How Much Does Business Contents Insurance Cost? →
+              </Link>
+              <Link href="/blog/business-insurance-guide" className="text-sm font-bold text-[#0057C2] hover:underline">
+                Business Insurance in the UK: Cover, Cost and Claims Explained →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#E0ECFB] py-16 sm:py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">FAQs</p>
+            <h2 ref={faqsTitleRef} className="text-3xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">
+              Business Insurance, Answered
+            </h2>
+          </div>
+          <div ref={faqsListRef} className="space-y-3">
+            {faqs.map((faq, i) => (
+              <div key={i} className={`bg-white rounded-2xl border-l-4 border-[#0057C2] overflow-hidden transition-all duration-300 ${openFaq === i ? 'shadow-md' : ''}`}>
+                <button className="w-full text-left px-6 py-5 flex items-center justify-between gap-4" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                  <h4 className="font-bold text-sm text-[#1A1A2E]">{faq.q}</h4>
+                  <span className={`text-2xl font-black text-[#0057C2] leading-none transition-transform duration-300 shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
+                </button>
+                {openFaq === i && (
+                  <div className="px-6 pb-5">
+                    <p className="text-sm text-[#4A4A5E] leading-relaxed">{faq.a}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CrossSell exclude="/insurance" />
 
       <section ref={formSectionRef} className="py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 lg:px-6 text-center">

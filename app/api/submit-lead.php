@@ -1,452 +1,469 @@
 <?php
 /**
- * submit-lead.php — /public_html/api/submit-lead.php
+ * public/api/submit-lead.php
  *
- * FIXES IN THIS VERSION
+ * ─────────────────────────────────────────────────────────────────────────────
+ * WHY THIS FILE EXISTS
  *
- * 1. CONSENT BUG (compliance). `!empty($input['gdpr'])` returned TRUE for the
- *    STRING 'false', which is what FormData sends for a boolean false. Every
- *    lead through the FormData path was recorded as having given marketing
- *    consent when they had declined. Now parsed explicitly.
+ * next.config.js sets `output: 'export'`. Under a static export Next.js does
+ * NOT emit API routes — app/api/submit-lead/route.ts is compiled during the
+ * build (it shows as `ƒ Dynamic` in the build output) but never lands in
+ * out/. On the live site both of these currently return 404:
  *
- * 2. FIELD ALIASES. The React client now sends the canonical names
- *    `coverNeeded` and `wasteType`; older code sent `coverType` and
- *    `wasteStreams`. This file accepts BOTH so nothing is lost during the
- *    migration. Remove the legacy names once the frontend is fully deployed.
+ *     POST /api/submit-lead        404
+ *     POST /api/submit-lead.php    404
  *
- * 3. HONEYPOT. Bots filling the hidden `website` field are dropped with a
- *    silent 200 so they do not retry, and no email is sent.
+ * Every lead form on the site posts to those two endpoints and then returns
+ * false. Nine forms — the four service pages, contact, partner, the capture
+ * banner and the exit-intent popup — have been failing silently.
  *
- * 4. UPLOAD DIRECTORY MOVED OUT OF THE WEB ROOT. Bills contain meter numbers,
- *    addresses and account numbers. They were being written to
- *    /public_html/uploads/bills/ — publicly reachable over HTTP. See the
- *    UPLOAD_DIR note below; you must create the new directory.
+ * The hosting is Hostinger / LiteSpeed, which runs PHP, so this is the
+ * endpoint that actually works there. Because it lives in public/, the Next
+ * build copies it to out/api/submit-lead.php on every deploy.
  *
- * 5. SECRETS MOVED. The Google Sheets webhook URL was hardcoded here. Move it
- *    to config.php outside the web root (see below).
+ * If you ever move to Vercel or any Node host, drop `output: 'export'` and
+ * the TypeScript route takes over automatically — submitLead.ts tries both.
  *
- * 6. ALLOWED_ORIGIN corrected to the www host the site actually serves.
+ * ─────────────────────────────────────────────────────────────────────────────
+ * SENDING: SMTP over a plain socket. No dependencies.
  *
- * 7. Sheet payload no longer HTML-escaped — you were getting &amp; in your CRM.
- *    Escaping is applied only where output is rendered.
+ * No Composer, no PHPMailer, no third-party API — nothing to install on the
+ * host. Two routes are tried, in order:
+ *
+ *   1. Authenticated SMTP  — your real Hostinger mailbox. Authenticated, so
+ *      it passes SPF/DKIM and lands in inboxes.
+ *   2. PHP mail()          — only if SMTP fails. Unauthenticated and often
+ *      filtered as spam. A safety net, not a plan.
+ *
+ * Hostinger settings (hPanel -> Emails -> Email Accounts -> Configuration):
+ *   host: smtp.hostinger.com
+ *   port: 465 with SMTP_SECURE 'ssl'   (recommended)
+ *      or 587 with SMTP_SECURE 'tls'
+ *   user: the FULL email address, e.g. website@mybusinessdeals.co.uk
+ *   pass: that mailbox's password
+ *
+ * FROM_EMAIL must be the SAME mailbox as SMTP_USER. Sending "from" an address
+ * you have not authenticated as is the most common cause of a rejected send.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * SETUP — three steps, all required
+ *
+ *  1. Copy config.sample.php to config.php in this same folder and fill it in.
+ *     config.php must NEVER be committed: it holds your Resend API key.
+ *
+ *  2. In Hostinger's file manager, confirm PHP is enabled for the domain
+ *     (hPanel → Website → PHP Configuration). PHP 8.0+ recommended.
+ *
+ *  3. Submit the contact form on the live site once and check the email
+ *     arrives. If it does not, set DEBUG_LOG to true in config.php and read
+ *     lead-errors.log in this folder.
+ *
+ * This file mirrors the contract in app/api/submit-lead/route.ts — the same
+ * field list, the same honeypot, the same HTML escaping. If you add a field
+ * to LeadPayload, add it to LEAD_FIELDS in both places.
  */
 
-error_reporting(0);
-ini_set('display_errors', 0);
+declare(strict_types=1);
 
-// ─── CONFIG ───────────────────────────────────────────────────────────────────
-// Create /home/<user>/mbd-config/config.php (OUTSIDE public_html) containing:
-//   <?php return ['SHEET_WEBHOOK' => 'https://script.google.com/...'];
-$configPath = __DIR__ . '/../../mbd-config/config.php';
+// ─── Config ──────────────────────────────────────────────────────────────────
+$configPath = __DIR__ . '/config.php';
 $config = file_exists($configPath) ? require $configPath : [];
 
-define('NOTIFY_EMAIL',   'mybusinessdealsmanagement@gmail.com');
-define('FROM_EMAIL',     'hello@mybusinessdeals.co.uk');
-define('ALLOWED_ORIGIN', 'https://www.mybusinessdeals.co.uk');
-define('SHEET_WEBHOOK',  $config['SHEET_WEBHOOK'] ?? '');
+$SMTP_HOST   = $config['SMTP_HOST']   ?? 'smtp.hostinger.com';
+$SMTP_PORT   = (int)($config['SMTP_PORT'] ?? 465);
+$SMTP_USER   = $config['SMTP_USER']   ?? '';
+$SMTP_PASS   = $config['SMTP_PASS']   ?? '';
+$SMTP_SECURE = $config['SMTP_SECURE'] ?? 'ssl';   // 'ssl' | 'tls' | 'none'
 
-// ─── UPLOADS ──────────────────────────────────────────────────────────────────
-// MUST be outside the web root. Create /home/<user>/mbd-uploads/bills/ and
-// chmod it 0750. If your host will not allow this, at minimum add a
-// .htaccess containing "Deny from all" inside the uploads directory.
-define('UPLOAD_DIR', __DIR__ . '/../../mbd-uploads/bills/');
-define('MAX_FILE_SIZE', 10 * 1024 * 1024);
-define('ALLOWED_MIME_TYPES', ['application/pdf', 'image/jpeg', 'image/png']);
-define('ALLOWED_EXTENSIONS', ['pdf', 'jpg', 'jpeg', 'png']);
+$NOTIFY_EMAIL = $config['NOTIFY_EMAIL'] ?? 'hello@mybusinessdeals.co.uk';
+$FROM_EMAIL   = $config['FROM_EMAIL']   ?? $SMTP_USER;
+$FROM_NAME    = $config['FROM_NAME']    ?? 'mybusinessdeals website';
 
-header('Access-Control-Allow-Origin: ' . ALLOWED_ORIGIN);
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
-header('Content-Type: application/json');
+$GOOGLE_SHEET_WEBHOOK = $config['GOOGLE_SHEET_WEBHOOK'] ?? '';
+$ALLOWED_ORIGIN       = $config['ALLOWED_ORIGIN'] ?? 'https://www.mybusinessdeals.co.uk';
+$DEBUG_LOG            = (bool)($config['DEBUG_LOG'] ?? false);
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['success' => false, 'error' => 'Method not allowed']);
+// ─── Response helpers ────────────────────────────────────────────────────────
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+
+function respond(bool $success, string $message = '', int $code = 200): void
+{
+    http_response_code($code);
+    echo json_encode(['success' => $success, 'message' => $message]);
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true);
-if (!$input) { $input = $_POST; }
-
-// ─── HELPERS ──────────────────────────────────────────────────────────────────
-function raw(string $key, string $fallback = ''): string {
-    global $input;
-    return trim((string)($input[$key] ?? $_POST[$key] ?? $fallback));
-}
-
-/** Raw value, first non-empty of several accepted key names. */
-function rawAny(array $keys, string $fallback = ''): string {
-    foreach ($keys as $k) {
-        $v = raw($k);
-        if ($v !== '') return $v;
+function logError(string $msg): void
+{
+    global $DEBUG_LOG;
+    if ($DEBUG_LOG) {
+        @file_put_contents(
+            __DIR__ . '/lead-errors.log',
+            '[' . gmdate('c') . '] ' . $msg . PHP_EOL,
+            FILE_APPEND | LOCK_EX
+        );
     }
-    return $fallback;
 }
 
-/** Escaped for display in the notification email. */
-function clean(string $value): string {
-    return htmlspecialchars(strip_tags($value), ENT_QUOTES, 'UTF-8');
+// ─── Portability helpers ─────────────────────────────────────────────────────
+// mbstring and cURL are present on almost every host, Hostinger included —
+// but if either is missing, an unguarded call is a FATAL error and the
+// endpoint returns an empty body. The form would then fail silently, which
+// is exactly the failure mode this file exists to fix. So: guard both.
+
+function mbd_cut(string $s, int $len): string
+{
+    return function_exists('mb_substr')
+        ? mb_substr($s, 0, $len)
+        : substr($s, 0, $len);
 }
 
-function field(string $key, string $fallback = ''): string {
-    return clean(raw($key, $fallback));
+/**
+ * Minimal SMTP client. Plain sockets, no dependencies.
+ *
+ * Conversation: greeting -> EHLO -> (STARTTLS -> EHLO) -> AUTH LOGIN ->
+ * MAIL FROM -> RCPT TO -> DATA -> body -> QUIT. Every reply code is checked,
+ * so a failure names the exact command that was refused instead of failing
+ * silently. Returns [bool ok, string errorDetail].
+ */
+function mbd_smtp_send(array $o): array
+{
+    $host = $o['host']; $port = (int)$o['port']; $secure = $o['secure'];
+    $timeout = 20;
+
+    $transport = ($secure === 'ssl') ? "ssl://{$host}" : $host;
+    $ctx = stream_context_create(['ssl' => [
+        'verify_peer' => true, 'verify_peer_name' => true,
+    ]]);
+
+    $fp = @stream_socket_client("{$transport}:{$port}", $errno, $errstr,
+        $timeout, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$fp) return [false, "connect failed: {$errstr} ({$errno})"];
+    stream_set_timeout($fp, $timeout);
+
+    $read = function () use ($fp): string {
+        $data = '';
+        while (($line = fgets($fp, 515)) !== false) {
+            $data .= $line;
+            // Multi-line replies use "250-"; the final line uses "250 ".
+            if (isset($line[3]) && $line[3] === ' ') break;
+        }
+        return $data;
+    };
+    $cmd = function (string $c) use ($fp, $read): string {
+        fwrite($fp, $c . "\r\n");
+        return $read();
+    };
+    $code = function (string $r): int { return (int)substr(trim($r), 0, 3); };
+
+    $g = $read();
+    if ($code($g) !== 220) { fclose($fp); return [false, 'bad greeting: ' . trim($g)]; }
+
+    $ehloHost = $_SERVER['SERVER_NAME'] ?? 'localhost';
+    $r = $cmd("EHLO {$ehloHost}");
+    if ($code($r) !== 250) { fclose($fp); return [false, 'EHLO refused: ' . trim($r)]; }
+
+    if ($secure === 'tls') {
+        $r = $cmd('STARTTLS');
+        if ($code($r) !== 220) { fclose($fp); return [false, 'STARTTLS refused: ' . trim($r)]; }
+        if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+            fclose($fp); return [false, 'TLS negotiation failed'];
+        }
+        $r = $cmd("EHLO {$ehloHost}");
+        if ($code($r) !== 250) { fclose($fp); return [false, 'EHLO after TLS refused: ' . trim($r)]; }
+    }
+
+    if ($o['user'] !== '') {
+        $r = $cmd('AUTH LOGIN');
+        if ($code($r) !== 334) { fclose($fp); return [false, 'AUTH LOGIN refused: ' . trim($r)]; }
+        $r = $cmd(base64_encode($o['user']));
+        if ($code($r) !== 334) { fclose($fp); return [false, 'username refused: ' . trim($r)]; }
+        $r = $cmd(base64_encode($o['pass']));
+        // Never log the password itself; the server reply is enough to diagnose.
+        if ($code($r) !== 235) { fclose($fp); return [false, 'authentication failed: ' . trim($r)]; }
+    }
+
+    $r = $cmd('MAIL FROM:<' . $o['from'] . '>');
+    if ($code($r) !== 250) { fclose($fp); return [false, 'MAIL FROM refused: ' . trim($r)]; }
+
+    foreach ((array)$o['to'] as $rcpt) {
+        $r = $cmd('RCPT TO:<' . $rcpt . '>');
+        if (!in_array($code($r), [250, 251], true)) {
+            fclose($fp); return [false, "RCPT TO <{$rcpt}> refused: " . trim($r)];
+        }
+    }
+
+    $r = $cmd('DATA');
+    if ($code($r) !== 354) { fclose($fp); return [false, 'DATA refused: ' . trim($r)]; }
+
+    // Dot-stuffing: a line consisting of a single "." would end the message early.
+    $body = preg_replace('/^\./m', '..', $o['message']);
+    fwrite($fp, $body . "\r\n.\r\n");
+    $r = $read();
+    if ($code($r) !== 250) { fclose($fp); return [false, 'message rejected: ' . trim($r)]; }
+
+    $cmd('QUIT');
+    fclose($fp);
+    return [true, ''];
 }
 
-function fieldAny(array $keys, string $fallback = ''): string {
-    return clean(rawAny($keys, $fallback));
+/** RFC 2047 so non-ASCII subjects and names survive. */
+function mbd_header_encode(string $s): string
+{
+    return preg_match('/[\x80-\xFF]/', $s)
+        ? '=?UTF-8?B?' . base64_encode($s) . '?='
+        : $s;
 }
 
-/** Robust boolean parse — the string 'false' must not read as true. */
-function truthy(string $v): bool {
-    return in_array(strtolower(trim($v)), ['1', 'true', 'yes', 'on'], true);
-}
-
-// ─── HONEYPOT ─────────────────────────────────────────────────────────────────
-// Hidden field. Humans never see it; bots fill it. Silent success so the bot
-// does not retry, but nothing is emailed or stored.
-if (raw('website') !== '') {
-    echo json_encode(['success' => true, 'message' => 'Lead received']);
+// ─── Method + origin ─────────────────────────────────────────────────────────
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    header('Access-Control-Allow-Origin: ' . $ALLOWED_ORIGIN);
+    header('Access-Control-Allow-Methods: POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type');
+    http_response_code(204);
     exit;
 }
 
-// ─── COMMON FIELDS ────────────────────────────────────────────────────────────
-$source       = field('source', 'Unknown');
-$name         = field('name');
-$fullName     = field('fullName') ?: $name;
-$displayName  = $fullName ?: $name;
-$businessName = field('businessName');
-$businessType = field('businessType');
-$email        = field('email');
-$phone        = field('phone');
-$postcode     = field('postcode');
-$message      = field('message');
-$bestTime     = field('bestTime');
-$gdpr         = truthy(raw('gdpr')) ? 'Yes' : 'No';
-
-// ─── ENERGY ───────────────────────────────────────────────────────────────────
-$energyType      = field('energyType');
-$currentSupplier = field('currentSupplier');
-$contractEndDate = field('contractEndDate');
-$monthlySpend    = field('monthlySpend');
-
-// ─── INSURANCE ────────────────────────────────────────────────────────────────
-// Accepts the canonical 'coverNeeded' and the legacy 'coverType'.
-$coverNeeded = fieldAny(['coverNeeded', 'coverType']);
-$insProvider = field('insProvider');
-$renewalDate = field('renewalDate');
-$employees   = field('employees');
-$turnover    = field('turnover');
-
-// ─── WASTE ────────────────────────────────────────────────────────────────────
-// Accepts the canonical 'wasteType' and the legacy 'wasteStreams'.
-$wasteType      = fieldAny(['wasteType', 'wasteStreams']);
-$wasteFrequency = field('wasteFrequency');
-$wasteProvider  = field('wasteProvider');
-$wasteSpend     = field('wasteSpend');
-$wasteVolume    = field('wasteVolume');
-
-// ─── BROADBAND ────────────────────────────────────────────────────────────────
-$broadbandSupplier     = field('broadbandSupplier');
-$broadbandSpeed        = field('broadbandSpeed');
-$broadbandContractEnd  = field('broadbandContractEnd');
-$broadbandMonthlySpend = field('broadbandMonthlySpend');
-$broadbandNotes        = field('broadbandNotes');
-
-// ─── FINANCE / PARTNERS ───────────────────────────────────────────────────────
-$financeType    = field('financeType');
-$amount         = field('amount');
-$tradingHistory = field('tradingHistory');
-$partnerType    = field('partnerType');
-$clientsRange   = field('clientsRange');
-
-// ─── FILE UPLOAD ──────────────────────────────────────────────────────────────
-$uploadedFileName = null;
-$uploadedFilePath = null;
-
-if (!empty($_FILES['bill']) && $_FILES['bill']['error'] !== UPLOAD_ERR_NO_FILE) {
-    $file = $_FILES['bill'];
-
-    if ($file['error'] !== UPLOAD_ERR_OK) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'File upload error code: ' . $file['error']]);
-        exit;
-    }
-    if ($file['size'] > MAX_FILE_SIZE) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'File exceeds the 10 MB limit']);
-        exit;
-    }
-
-    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-    if (!in_array($ext, ALLOWED_EXTENSIONS, true)) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'Invalid file type. Allowed: PDF, JPG, PNG']);
-        exit;
-    }
-
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $mimeType = $finfo->file($file['tmp_name']);
-    if (!in_array($mimeType, ALLOWED_MIME_TYPES, true)) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'File content does not match allowed types']);
-        exit;
-    }
-
-    if (!is_dir(UPLOAD_DIR)) { @mkdir(UPLOAD_DIR, 0750, true); }
-    if (!is_writable(UPLOAD_DIR)) {
-        http_response_code(500);
-        echo json_encode(['success' => false, 'error' => 'Upload directory is not writable']);
-        exit;
-    }
-
-    $safeOriginal = preg_replace('/[^a-zA-Z0-9._-]/', '_', basename($file['name']));
-    $uploadedFileName = date('Ymd_His') . '_' . bin2hex(random_bytes(8)) . '_' . $safeOriginal;
-    $uploadedFilePath = UPLOAD_DIR . $uploadedFileName;
-
-    if (!move_uploaded_file($file['tmp_name'], $uploadedFilePath)) {
-        http_response_code(500);
-        echo json_encode(['success' => false, 'error' => 'Failed to save uploaded file']);
-        exit;
-    }
-    @chmod($uploadedFilePath, 0640);
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    respond(false, 'Method not allowed', 405);
 }
 
-$billStatus = $uploadedFileName ? 'Yes - ' . $uploadedFileName : 'No';
-
-// ─── VALIDATION ───────────────────────────────────────────────────────────────
-if ($displayName === '' && $phone === '' && $email === '') {
-    http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'A name, phone number or email is required']);
-    exit;
+// Same-origin only. Direct posts from elsewhere are rejected rather than
+// silently accepted — this endpoint sends email, so it is worth protecting.
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '' && rtrim($origin, '/') !== rtrim($ALLOWED_ORIGIN, '/')) {
+    // Allow the apex domain as well as www.
+    $apex = str_replace('://www.', '://', $ALLOWED_ORIGIN);
+    if (rtrim($origin, '/') !== rtrim($apex, '/')) {
+        logError('Blocked origin: ' . $origin);
+        respond(false, 'Forbidden', 403);
+    }
 }
 
-// ─── SHEET TAB ────────────────────────────────────────────────────────────────
-$sourceMap = [
-    'EnergyPage'    => 'Energy',
-    'InsurancePage' => 'Insurance',
-    'WastePage'     => 'Waste',
-    'BroadbandPage' => 'Broadband',
-    'FinancePage'   => 'Finance',
-    'PartnerPage'   => 'Partners',
-    'ContactPage'   => 'General',
+// ─── Input: accepts FormData (the fallback path) or JSON ─────────────────────
+$data = $_POST;
+if (empty($data)) {
+    $raw = file_get_contents('php://input') ?: '';
+    $decoded = json_decode($raw, true);
+    if (is_array($decoded)) {
+        $data = $decoded;
+    }
+}
+
+if (empty($data)) {
+    respond(false, 'No data received', 400);
+}
+
+// ─── Honeypot ────────────────────────────────────────────────────────────────
+// Bots fill the hidden `website` field; real users never see it. Return
+// success so the bot does not retry or probe for the real validation.
+if (!empty($data['website'])) {
+    logError('Honeypot triggered from ' . ($_SERVER['REMOTE_ADDR'] ?? '?'));
+    respond(true, 'Thanks');
+}
+
+// ─── Rate limiting ───────────────────────────────────────────────────────────
+// A public endpoint that sends mail needs a throttle, or it burns your daily
+// send quota and damages sender reputation.
+//
+// The window is only STARTED further down, once a submission has passed
+// validation. It used to be marked here, which meant a visitor who mistyped
+// their email address got a 400 and was then locked out while they corrected
+// it — the form appeared broken to exactly the people trying hardest to use
+// it. Ten seconds is enough to stop a double-click or a bot loop without
+// being noticeable to a real person.
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$throttleFile = sys_get_temp_dir() . '/mbd_lead_' . md5($ip);
+if (file_exists($throttleFile) && (time() - (int)@filemtime($throttleFile)) < 10) {
+    respond(false, 'Please wait a few seconds before submitting again.', 429);
+}
+
+// ─── Field contract — keep in sync with route.ts LEAD_FIELDS ─────────────────
+$LEAD_FIELDS = [
+    'source', 'name', 'fullName', 'businessName', 'email', 'phone', 'postcode',
+    'message', 'service', 'businessType', 'bestTime', 'gdpr',
+    'energyType', 'currentSupplier', 'contractEndDate', 'annualSpend',
+    'meterNumber', 'usage',
+    'wasteType', 'wasteFrequency', 'wasteSpend', 'wasteProvider', 'binSize',
+    'coverNeeded', 'insProvider', 'renewalDate', 'turnover', 'employees',
+    'broadbandType', 'broadbandNotes', 'currentSpeed',
+    'partnerType', 'clientsRange', 'website2',
 ];
-// Homepage/popup sources arrive as e.g. "LeadCaptureBanner_Energy".
-$sheetTab = $sourceMap[$source] ?? 'General';
-if ($sheetTab === 'General') {
-    foreach (['Energy', 'Insurance', 'Waste', 'Broadband', 'Finance'] as $svc) {
-        if (stripos($source, $svc) !== false) { $sheetTab = $svc; break; }
+
+$clean = [];
+foreach ($LEAD_FIELDS as $field) {
+    if (isset($data[$field]) && $data[$field] !== '') {
+        // Trim, cap length, strip control characters.
+        $raw = $data[$field];
+        // Checkboxes arrive as true/"true"/"on"/"1" depending on the form.
+        // "Marketing consent: 1" reads badly in a lead email; make it Yes/No.
+        if (is_bool($raw)) {
+            $v = $raw ? 'Yes' : 'No';
+        } elseif (in_array($field, ['gdpr'], true)
+            && in_array(strtolower((string)$raw), ['1', 'true', 'on', 'yes'], true)) {
+            $v = 'Yes';
+        } else {
+            $v = is_scalar($raw) ? (string)$raw : json_encode($raw);
+        }
+        $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', trim($v));
+        $clean[$field] = mbd_cut($v, 2000);
     }
 }
 
-// ─── SHEET PAYLOAD (unescaped — this is data, not display) ────────────────────
-$sheetPayload = [
-    'sheet'         => $sheetTab,
-    'submittedAt'   => date('c'),
-    'Contact Name'  => rawAny(['fullName', 'name']),
-    'BUSINESS NAME' => raw('businessName'),
-    'PHONE NUMBER'  => raw('phone'),
-    'Email'         => raw('email'),
-    'POST CODE'     => raw('postcode'),
-    'Source'        => raw('source', 'Unknown'),
-    'GDPR'          => $gdpr,
-    'BestTime'      => raw('bestTime'),
-    'Notes'         => raw('message'),
+// ─── Minimum viable lead ─────────────────────────────────────────────────────
+$hasContact = !empty($clean['email']) || !empty($clean['phone']);
+if (!$hasContact) {
+    respond(false, 'Please provide an email address or phone number.', 400);
+}
+
+if (!empty($clean['email']) && !filter_var($clean['email'], FILTER_VALIDATE_EMAIL)) {
+    respond(false, 'That email address does not look right.', 400);
+}
+
+// ─── Build the notification email ────────────────────────────────────────────
+// Every value is escaped. Without this, anyone could submit HTML — including
+// a link — that renders inside an email arriving from your own domain. That
+// is a phishing vector pointed at your own team.
+function esc(string $s): string
+{
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+// Valid submission — start the throttle window now, not before validation.
+@touch($throttleFile);
+
+$LABELS = [
+    'source' => 'Form', 'name' => 'Name', 'fullName' => 'Name',
+    'businessName' => 'Business', 'email' => 'Email', 'phone' => 'Phone',
+    'postcode' => 'Postcode', 'message' => 'Message', 'service' => 'Service',
+    'businessType' => 'Business type', 'bestTime' => 'Best time to call',
+    'gdpr' => 'Marketing consent',
+    'energyType' => 'Fuel', 'currentSupplier' => 'Current supplier',
+    'contractEndDate' => 'Contract end date', 'annualSpend' => 'Annual spend',
+    'meterNumber' => 'Meter number', 'usage' => 'Annual usage',
+    'wasteType' => 'Waste type', 'wasteFrequency' => 'Collection frequency',
+    'wasteSpend' => 'Current waste spend', 'wasteProvider' => 'Current carrier',
+    'binSize' => 'Bin size',
+    'coverNeeded' => 'Cover needed', 'insProvider' => 'Current insurer',
+    'renewalDate' => 'Renewal date', 'turnover' => 'Turnover',
+    'employees' => 'Employees',
+    'broadbandType' => 'Connection type', 'broadbandNotes' => 'Notes',
+    'currentSpeed' => 'Current speed',
+    'partnerType' => 'Partner type', 'clientsRange' => 'Client volume',
 ];
 
-if ($sheetTab === 'Energy') {
-    $sheetPayload += [
-        'EnergyType'                  => raw('energyType'),
-        'SUPPLIER'                    => raw('currentSupplier'),
-        'ContractEndDate'             => raw('contractEndDate'),
-        'EstimatedMonthlyEnergySpend' => raw('monthlySpend'),
-        'BusinessType'                => raw('businessType'),
-        'BillUploaded'                => $billStatus,
-    ];
-} elseif ($sheetTab === 'Insurance') {
-    $sheetPayload += [
-        'BusinessType'          => raw('businessType'),
-        'INSURANCE_CoverType'   => rawAny(['coverNeeded', 'coverType']),
-        'INSURANCE_Provider'    => raw('insProvider'),
-        'INSURANCE_RenewalDate' => raw('renewalDate'),
-        'INSURANCE_Employees'   => raw('employees'),
-        'INSURANCE_Turnover'    => raw('turnover'),
-    ];
-} elseif ($sheetTab === 'Waste') {
-    $sheetPayload += [
-        'WASTE_Streams'             => rawAny(['wasteType', 'wasteStreams']),
-        'WASTE_CollectionFrequency' => raw('wasteFrequency'),
-        'WASTE_Provider'            => raw('wasteProvider'),
-        'WASTE_MonthlySpend'        => raw('wasteSpend'),
-        'BillUploaded'              => $billStatus,
-    ];
-} elseif ($sheetTab === 'Broadband') {
-    $sheetPayload += [
-        'BROADBAND_Supplier'     => raw('broadbandSupplier'),
-        'BROADBAND_Speed'        => raw('broadbandSpeed'),
-        'BROADBAND_ContractEnd'  => raw('broadbandContractEnd'),
-        'BROADBAND_MonthlySpend' => raw('broadbandMonthlySpend'),
-        'BROADBAND_Notes'        => raw('broadbandNotes'),
-        'BusinessType'           => raw('businessType'),
-        'BillUploaded'           => $billStatus,
-    ];
-} elseif ($sheetTab === 'Finance') {
-    $sheetPayload += [
-        'FinanceType'    => raw('financeType'),
-        'AmountNeeded'   => raw('amount'),
-        'TradingHistory' => raw('tradingHistory'),
-    ];
-} elseif ($sheetTab === 'Partners') {
-    $sheetPayload += [
-        'PartnerType'  => raw('partnerType'),
-        'ClientsRange' => raw('clientsRange'),
-    ];
+$rows = ''; $plain = '';
+foreach ($clean as $k => $v) {
+    $label = $LABELS[$k] ?? $k;
+    $rows .= '<tr>'
+        . '<td style="padding:8px 12px;border-bottom:1px solid #E4E8EF;color:#4A4A5E;'
+        . 'font-size:13px;white-space:nowrap;vertical-align:top">' . esc($label) . '</td>'
+        . '<td style="padding:8px 12px;border-bottom:1px solid #E4E8EF;color:#1A1A2E;'
+        . 'font-size:13px;font-weight:600">' . nl2br(esc($v)) . '</td>'
+        . '</tr>';
+    $plain .= $label . ': ' . $v . "\n";
 }
 
-// ─── EMAIL BODY ───────────────────────────────────────────────────────────────
-$rows = [];
-$add = function(string $label, string $value) use (&$rows): void {
-    if ($value !== '') $rows[] = sprintf("%-26s %s", $label . ':', $value);
-};
+$who = $clean['businessName'] ?? $clean['name'] ?? $clean['fullName'] ?? 'New enquiry';
+$subject = 'New lead: ' . mbd_cut($who, 60)
+    . (isset($clean['source']) ? ' (' . mbd_cut($clean['source'], 30) . ')' : '');
 
-$add('Source',        $source);
-$add('Name',          $displayName);
-$add('Business Name', $businessName);
-$add('Email',         $email);
-$add('Phone',         $phone);
-$add('Postcode',      $postcode);
-$add('Best Time',     $bestTime);
+$html = '<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px">'
+    . '<div style="background:#0057C2;color:#fff;padding:18px 20px">'
+    . '<div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.75">'
+    . 'mybusinessdeals</div>'
+    . '<div style="font-size:20px;font-weight:bold;margin-top:4px">' . esc($subject) . '</div>'
+    . '</div>'
+    . '<table style="width:100%;border-collapse:collapse;margin-top:12px">' . $rows . '</table>'
+    . '<p style="color:#4A4A5E;font-size:12px;margin-top:16px">Submitted '
+    . esc(gmdate('d M Y H:i')) . ' UTC from ' . esc($ip) . '</p>'
+    . '</div>';
 
-if ($sheetTab === 'Energy') {
-    $add('Business Type',    $businessType);
-    $add('Energy Type',      $energyType);
-    $add('Current Supplier', $currentSupplier);
-    $add('Contract End',     $contractEndDate);
-    $add('Monthly Spend',    $monthlySpend);
-    $add('Bill Uploaded',    $billStatus);
-} elseif ($sheetTab === 'Insurance') {
-    $add('Business Type',    $businessType);
-    $add('Cover Needed',     $coverNeeded);
-    $add('Current Provider', $insProvider);
-    $add('Renewal Date',     $renewalDate);
-    $add('Employees',        $employees);
-    $add('Turnover',         $turnover);
-} elseif ($sheetTab === 'Waste') {
-    $add('Waste Type',       $wasteType);
-    $add('Frequency',        $wasteFrequency);
-    $add('Current Provider', $wasteProvider);
-    $add('Volume',           $wasteVolume);
-    $add('Monthly Spend',    $wasteSpend);
-    $add('Bill Uploaded',    $billStatus);
-} elseif ($sheetTab === 'Broadband') {
-    $add('Business Type',    $businessType);
-    $add('Current Provider', $broadbandSupplier);
-    $add('Speed',            $broadbandSpeed);
-    $add('Contract End',     $broadbandContractEnd);
-    $add('Monthly Spend',    $broadbandMonthlySpend);
-    $add('Notes',            $broadbandNotes);
-    $add('Bill Uploaded',    $billStatus);
-} elseif ($sheetTab === 'Finance') {
-    $add('Finance Type',    $financeType);
-    $add('Amount Needed',   $amount);
-    $add('Trading History', $tradingHistory);
-} elseif ($sheetTab === 'Partners') {
-    $add('Partner Type',     $partnerType);
-    $add('Clients To Refer', $clientsRange);
+$plainBody = "New lead from the mybusinessdeals website\n"
+    . str_repeat('-', 44) . "\n" . $plain
+    . str_repeat('-', 44) . "\nSubmitted " . gmdate('d M Y H:i') . " UTC from {$ip}\n";
+
+// ─── Assemble a multipart/alternative message ────────────────────────────────
+// Plain text first, HTML second — mail clients render the last part they
+// understand, and a text part keeps spam filters happy.
+$boundary = 'mbd_' . bin2hex(random_bytes(12));
+$headers = [
+    'From: ' . mbd_header_encode($FROM_NAME) . ' <' . $FROM_EMAIL . '>',
+    'To: ' . $NOTIFY_EMAIL,
+    'Subject: ' . mbd_header_encode($subject),
+    'Date: ' . date('r'),
+    'Message-ID: <' . bin2hex(random_bytes(10)) . '@'
+        . ($_SERVER['SERVER_NAME'] ?? 'localhost') . '>',
+    'MIME-Version: 1.0',
+    'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
+];
+if (!empty($clean['email'])) {
+    // Hitting reply should go straight to the enquirer.
+    $headers[] = 'Reply-To: ' . $clean['email'];
 }
 
-$add('Marketing Consent', $gdpr);
+$mimeBody = "--{$boundary}\r\n"
+    . "Content-Type: text/plain; charset=UTF-8\r\n"
+    . "Content-Transfer-Encoding: 8bit\r\n\r\n"
+    . $plainBody . "\r\n"
+    . "--{$boundary}\r\n"
+    . "Content-Type: text/html; charset=UTF-8\r\n"
+    . "Content-Transfer-Encoding: 8bit\r\n\r\n"
+    . $html . "\r\n"
+    . "--{$boundary}--\r\n";
 
-if ($message !== '') { $rows[] = ''; $rows[] = 'Notes:'; $rows[] = $message; }
+$message = implode("\r\n", $headers) . "\r\n\r\n" . $mimeBody;
 
-if ($uploadedFileName) {
-    $rows[] = '';
-    $rows[] = '--- Bill / Invoice Attached ---';
-    $rows[] = 'Filename: ' . $uploadedFileName;
-}
+// ─── Send: authenticated SMTP first, mail() as a fallback ────────────────────
+$sent = false;
 
-$rows[] = '';
-$rows[] = '---';
-$rows[] = 'Submitted: ' . date('d M Y H:i:s T');
-$rows[] = 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-
-$body = implode("\n", $rows);
-
-// Flag hot leads in the subject so you can triage from the inbox.
-$hotValues = ['OutOfContract', '0-3m'];
-$isHot = in_array($contractEndDate, $hotValues, true)
-      || in_array($broadbandContractEnd, $hotValues, true);
-$prefix = $isHot ? '[HOT LEAD]' : '[Lead]';
-
-$subjectService = $sheetTab !== 'General'
-    ? $sheetTab
-    : ($energyType ?: $coverNeeded ?: $financeType ?: 'General Enquiry');
-$subjectName = $displayName ?: $businessName ?: 'Unknown';
-$subject     = "{$prefix} {$subjectService} — {$subjectName}";
-
-// ─── SEND ─────────────────────────────────────────────────────────────────────
-// NOTE ON DELIVERABILITY: PHP mail() on shared hosting is a common cause of
-// notification emails landing in spam or being rejected outright, because the
-// From address (hello@mybusinessdeals.co.uk) usually will not pass SPF/DKIM
-// from the host's mail server. Your Next.js route already uses Resend. Moving
-// this to the same Resend API via cURL would make delivery consistent and
-// verifiable. Worth doing — a lead you never see is a lead you never worked.
-$mailHeaders  = "From: mybusinessdeals <" . FROM_EMAIL . ">\r\n";
-$mailHeaders .= "Reply-To: " . ($email ?: FROM_EMAIL) . "\r\n";
-$mailHeaders .= "MIME-Version: 1.0\r\n";
-
-if ($uploadedFilePath && file_exists($uploadedFilePath)) {
-    $boundary   = '==Boundary_' . md5(uniqid('', true));
-    $fileData   = chunk_split(base64_encode(file_get_contents($uploadedFilePath)));
-    $attachMime = mime_content_type($uploadedFilePath) ?: 'application/octet-stream';
-    $attachName = basename($uploadedFileName);
-
-    $mailHeaders .= "Content-Type: multipart/mixed; boundary=\"{$boundary}\"\r\n";
-
-    $mailBody  = "--{$boundary}\r\n";
-    $mailBody .= "Content-Type: text/plain; charset=UTF-8\r\n\r\n";
-    $mailBody .= $body . "\r\n\r\n";
-    $mailBody .= "--{$boundary}\r\n";
-    $mailBody .= "Content-Type: {$attachMime}; name=\"{$attachName}\"\r\n";
-    $mailBody .= "Content-Transfer-Encoding: base64\r\n";
-    $mailBody .= "Content-Disposition: attachment; filename=\"{$attachName}\"\r\n\r\n";
-    $mailBody .= $fileData . "\r\n";
-    $mailBody .= "--{$boundary}--";
-
-    $sent = mail(NOTIFY_EMAIL, $subject, $mailBody, $mailHeaders);
-} else {
-    $mailHeaders .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    $sent = mail(NOTIFY_EMAIL, $subject, $body, $mailHeaders);
-}
-
-// ─── FORWARD TO GOOGLE SHEETS ─────────────────────────────────────────────────
-$sheetOk = false;
-if (SHEET_WEBHOOK !== '') {
-    $ch = curl_init(SHEET_WEBHOOK);
-    curl_setopt($ch, CURLOPT_POST,           true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS,     json_encode($sheetPayload));
-    curl_setopt($ch, CURLOPT_HTTPHEADER,     ['Content-Type: application/json']);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT,        10);
-    curl_exec($ch);
-    $sheetOk = curl_getinfo($ch, CURLINFO_HTTP_CODE) < 400;
-    curl_close($ch);
-}
-
-// ─── RESPOND ──────────────────────────────────────────────────────────────────
-// Succeed if EITHER channel captured the lead — previously a mail() failure
-// returned 500 even when the row had already landed in the sheet, so the
-// customer saw an error for a lead you actually had.
-if ($sent || $sheetOk) {
-    echo json_encode([
-        'success'      => true,
-        'message'      => 'Lead received',
-        'fileUploaded' => $uploadedFileName !== null,
+if ($SMTP_USER !== '' && $SMTP_PASS !== '') {
+    [$ok, $err] = mbd_smtp_send([
+        'host' => $SMTP_HOST, 'port' => $SMTP_PORT, 'secure' => $SMTP_SECURE,
+        'user' => $SMTP_USER, 'pass' => $SMTP_PASS,
+        'from' => $FROM_EMAIL, 'to' => [$NOTIFY_EMAIL],
+        'message' => $message,
     ]);
+    $sent = $ok;
+    if (!$ok) {
+        logError('SMTP failed: ' . $err);
+    }
 } else {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'error' => 'Lead could not be recorded']);
+    logError('SMTP_USER / SMTP_PASS not set in config.php - trying mail() instead');
 }
 
-exit;
+// Unauthenticated and far more likely to be filtered, but a lead in the spam
+// folder still beats a lead that never left the server.
+if (!$sent) {
+    $mailHeaders = [];
+    foreach ($headers as $h) {
+        if (stripos($h, 'To: ') === 0 || stripos($h, 'Subject: ') === 0) continue;
+        $mailHeaders[] = $h;
+    }
+    $sent = @mail($NOTIFY_EMAIL, mbd_header_encode($subject), $mimeBody,
+        implode("\r\n", $mailHeaders));
+    if (!$sent) {
+        logError('mail() fallback also failed. Lead: ' . json_encode($clean));
+    }
+}
+
+if (!$sent) {
+    respond(false, 'Sorry, something went wrong. Please call 0161 470 2343.', 502);
+}
+
+// ─── Optional Google Sheet mirror. Never blocks the lead. ────────────────────
+if ($GOOGLE_SHEET_WEBHOOK !== '') {
+    $sheetCtx = stream_context_create(['http' => [
+        'method'  => 'POST',
+        'header'  => 'Content-Type: application/json',
+        'content' => json_encode($clean + ['receivedAt' => gmdate('c')]),
+        'timeout' => 8,
+        'ignore_errors' => true,
+    ]]);
+    if (@file_get_contents($GOOGLE_SHEET_WEBHOOK, false, $sheetCtx) === false) {
+        logError('Sheet webhook failed');
+    }
+}
+
+respond(true, 'Thanks - we will be in touch.');

@@ -16,6 +16,7 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Services from '../components/Services'
 import InfoSections from '../components/InfoSections'
+import LatestGuides from '../components/LatestGuides'
 import Testimonials from '../components/Testimonials'
 import LeadCaptureBanner from '../components/LeadCaptureBanner'
 import ExitIntentPopup from '../components/ExitIntentPopup'
@@ -24,8 +25,12 @@ import { faqSchema } from './lib/schema'
 import { HOMEPAGE_FAQS } from './lib/faqs'
 
 export const metadata: Metadata = {
-  title:
-    'Compare Business Energy, Insurance, Waste & Broadband | mybusinessdeals',
+  // `absolute` bypasses the layout's "%s | mybusinessdeals" template — the
+  // brand is already in this title, and doubling it pushed the homepage to
+  // 71 characters, well past where Google truncates.
+  title: {
+    absolute: 'Compare Business Energy, Waste & Insurance | mybusinessdeals',
+  },
   description:
     'Independent UK broker for business energy, insurance, waste and broadband. We compare 30+ suppliers.',
   alternates: { canonical: SITE.url },
@@ -48,6 +53,7 @@ export default function Home() {
         <Hero />
         <Services />
         <InfoSections />
+        <LatestGuides />
         <Testimonials />
         <LeadCaptureBanner />
         <ExitIntentPopup />

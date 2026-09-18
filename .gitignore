@@ -1,4 +1,8 @@
 node_modules
 .next
 .env
-out
+out.env*
+!.env.example
+public/api/config.php
+public/api/lead-errors.log
+site.zip
