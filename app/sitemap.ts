@@ -28,6 +28,7 @@ const LAST_UPDATED: Record<string, string> = {
   "/waste": "2026-09-02",
   "/broadband": "2026-09-02",
   "/partner": "2026-07-23",
+  "/careers": "2026-09-22",
   "/about": "2026-07-23",
   "/contact": "2026-07-23",
   "/complaints": "2026-07-23",
@@ -56,6 +57,38 @@ function withSlash(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
   }));
 }
 
+/**
+ * Drop any URL we have told Google not to index.
+ *
+ * SEARCH CONSOLE, 5 Oct 2026 — "Excluded by 'noindex' tag", 5 pages,
+ * validation FAILED. Every one of them was a /blog/category/ page.
+ *
+ * The cause was a contradiction between two files that each believed the
+ * other was handling it. app/blog/category/[category]/page.tsx sets
+ * `robots: { index: false }` and its comment says "They are also excluded
+ * from the sitemap (see lib/posts.ts)". The comment in this file said the
+ * same. But blogSitemapEntries() in lib/posts.ts has always emitted
+ * `/blog/category/<slug>` alongside the posts, so all five went into
+ * sitemap.xml anyway — and Search Console correctly reported that we were
+ * submitting pages we had asked it not to index.
+ *
+ * Filtering here rather than in lib/posts.ts keeps the policy next to the
+ * comment that states it, and means any future module that emits a noindexed
+ * URL is caught by the same net instead of needing its own fix.
+ *
+ * If a category ever earns indexing — 5+ posts AND a real 300+ word intro
+ * written for it — remove its prefix from NOINDEXED_PREFIXES and flip
+ * `robots` on the page in the same commit. Changing one without the other is
+ * what produced this bug.
+ */
+const NOINDEXED_PREFIXES = ["/blog/category/"];
+
+function dropNoindexed(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return entries.filter(
+    (e) => !NOINDEXED_PREFIXES.some((p) => e.url.includes(p))
+  );
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (
     path: string,
@@ -82,60 +115,62 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   };
 
-  return withSlash([
-    entry("/", "weekly", 1.0),
+  return dropNoindexed(
+    withSlash([
+      entry("/", "weekly", 1.0),
 
-    // Services hub
-    entry("/services", "monthly", 0.9),
+      // Services hub
+      entry("/services", "monthly", 0.9),
 
-    // Money pages
-    entry("/energy", "weekly", 0.9),
-    entry("/insurance", "weekly", 0.9),
-    entry("/waste", "weekly", 0.9),
-    entry("/broadband", "weekly", 0.9),
+      // Money pages
+      entry("/energy", "weekly", 0.9),
+      entry("/insurance", "weekly", 0.9),
+      entry("/waste", "weekly", 0.9),
+      entry("/broadband", "weekly", 0.9),
 
-    // Commercial
-    entry("/partner", "monthly", 0.8),
-    entry("/contact", "monthly", 0.7),
-    entry("/about", "monthly", 0.6),
+      // Commercial
+      entry("/partner", "monthly", 0.8),
+      entry("/careers", "monthly", 0.7),
+      entry("/contact", "monthly", 0.7),
+      entry("/about", "monthly", 0.6),
 
-    // Legal / trust
-    entry("/complaints", "yearly", 0.3),
-    entry("/privacy", "yearly", 0.3),
-    entry("/terms", "yearly", 0.3),
+      // Legal / trust
+      entry("/complaints", "yearly", 0.3),
+      entry("/privacy", "yearly", 0.3),
+      entry("/terms", "yearly", 0.3),
 
-    // Blog index, posts and author pages — generated from lib/posts.ts so
-    // every new post is automatically indexable the moment it's added.
-    //
-    // Blog CATEGORY pages are deliberately excluded: they are now
-    // `noindex, follow` because they render 163–211 words each. Submitting a
-    // noindex URL in a sitemap is a contradictory signal. See lib/posts.ts
-    // for the conditions to reverse that.
-    ...blogSitemapEntries(SITE.url),
+      // Blog index, posts and author pages — generated from lib/posts.ts so
+      // every new post is automatically indexable the moment it's added.
+      //
+      // blogSitemapEntries() also emits the five /blog/category/ URLs. Those
+      // are noindex and are stripped by dropNoindexed() above; see the note
+      // on NOINDEXED_PREFIXES for why the filter lives here.
+      ...blogSitemapEntries(SITE.url),
 
-    // Trade pages — the cluster no single-service competitor can produce.
-    ...tradeSitemapEntries(SITE.url),
+      // Trade pages — the cluster no single-service competitor can produce.
+      ...tradeSitemapEntries(SITE.url),
 
-    // Supplier pages, nested under /energy so they reinforce the money page.
-    ...supplierSitemapEntries(SITE.url),
+      // Supplier pages, nested under /energy so they reinforce the money page.
+      ...supplierSitemapEntries(SITE.url),
 
-    // Bin/spec pages, nested under /waste for the same reason.
-    ...binSitemapEntries(SITE.url),
+      // Bin/spec pages, nested under /waste for the same reason.
+      ...binSitemapEntries(SITE.url),
 
-    // Location pages — Greater Manchester, Lancashire and Merseyside.
-    ...locationSitemapEntries(SITE.url),
+      // Location pages — Greater Manchester, Lancashire and Merseyside.
+      ...locationSitemapEntries(SITE.url),
 
-    // Insurance cover-type pages, nested under /insurance.
-    ...coverSitemapEntries(SITE.url),
+      // Insurance cover-type pages, nested under /insurance.
+      ...coverSitemapEntries(SITE.url),
 
-    // Tools. These are the assets other sites link to — prose does not get
-    // linked, calculators do.
-    entry("/waste/bin-cost-calculator", "monthly", 0.8),
-    entry("/broadband/leased-line-cost-calculator", "monthly", 0.8),
-    entry("/energy/contract-end-date-checker", "monthly", 0.8),
+      // Tools. These are the assets other sites link to — prose does not get
+      // linked, calculators do.
+      entry("/waste/bin-cost-calculator", "monthly", 0.8),
+      entry("/broadband/leased-line-cost-calculator", "monthly", 0.8),
+      entry("/energy/contract-end-date-checker", "monthly", 0.8),
 
-    // Customer stories. Returns nothing at all while no consented story
-    // exists, so an empty hub is never submitted. See lib/case-studies.ts.
-    ...caseStudySitemapEntries(SITE.url),
-  ]);
+      // Customer stories. Returns nothing at all while no consented story
+      // exists, so an empty hub is never submitted. See lib/case-studies.ts.
+      ...caseStudySitemapEntries(SITE.url),
+    ])
+  );
 }

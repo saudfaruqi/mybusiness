@@ -21,7 +21,7 @@
 
 import type { Metadata } from 'next'
 import BroadbandClient from './BroadbandClient'
-import { SITE } from './../lib/site'
+import { SITE, OG_IMAGE } from './../lib/site'
 import { serviceSchema, breadcrumbSchema, faqSchema } from './../lib/schema'
 import { BROADBAND_FAQS } from './../lib/faqs'
 
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     'Compare business broadband, full fibre and leased lines from UK providers. Independent advice on speed, contention and service levels \u2014 free to use.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Compare Business Broadband | mybusinessdeals',
     description:
       'Compare business broadband, full fibre and leased lines from UK providers. Independent advice on speed, contention and service levels \u2014 free to use.',

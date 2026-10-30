@@ -27,7 +27,11 @@ const BRAND = {
   amber: '#FFB547',
 }
 
-const BROCHURE_URL = '/downloads/mybusinessdeals-partner-brochure.pdf'
+// Points at public/mybusinessdeals-partner-brochure.pdf, which ships with
+// every build. The old /downloads/ path only worked because a copy had been
+// uploaded to the server by hand; it is not in the repo, so a clean deploy
+// would have broken the download.
+const BROCHURE_URL = '/mybusinessdeals-partner-brochure.pdf'
 
 const scrollToForm = () => {
   const el = document.getElementById('become-a-partner')

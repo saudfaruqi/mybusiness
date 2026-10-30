@@ -28,18 +28,37 @@ export interface Author { name: string; role: string; bio?: string }
 
 export interface Post {
   slug: string
-  title: string          // <h1> + <title>
-  description: string     // meta description + card excerpt (aim 140–160 chars)
-  category: string        // one of CATEGORIES keys
+  title: string
+  /**
+   * Short title for Google and social cards (<title>, og/twitter title).
+   * Keep to 42 characters or fewer: the layout appends " | mybusinessdeals"
+   * (18 chars) and Google cuts titles off at roughly 60. The full `title`
+   * is still used as the on-page H1.
+   */
+  seoTitle?: string
+  description: string
+  category: string
   author: Author
-  publishedAt: string     // ISO — 'YYYY-MM-DD'
-  updatedAt: string       // ISO — drives "last updated" + sitemap lastmod
-  featured?: boolean      // shows in the featured slot on the index
-  pillar?: boolean        // higher sitemap priority; larger card
-  coverImage?: string     // optional /public path; omit for a typographic header
-  related?: string[]      // slugs of related posts
+  publishedAt: string
+  updatedAt: string
+  featured?: boolean
+  pillar?: boolean
+  coverImage?: string
+  related?: string[]
   body: ContentBlock[]
-  faqs?: FAQItem[]        // rendered + emitted as FAQPage JSON-LD
+  faqs?: FAQItem[]
+  /** Expert reviewer for regulated (e.g. insurance) content — emitted as schema.org reviewedBy. */
+  reviewedBy?: {
+    name: string
+    url?: string
+    firn?: string            // FCA Firm Reference Number
+    [key: string]: string | undefined
+  },
+    howTo?: {
+    name?: string
+    steps: Array<{ name: string; text: string; [k: string]: unknown }>
+    [k: string]: unknown
+  }
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -89,6 +108,7 @@ const POSTS: Post[] = [
   {
     slug: 'business-energy-rates',
     title: 'Business Energy Rates 2026: What UK Businesses Are Paying Per kWh',
+    seoTitle: 'Business Energy Rates 2026: Prices per kWh',
     description:
       'Indicative UK business energy rates for 2026 — electricity and gas per kWh, standing charges, rates by business size, and how to check if you are overpaying.',
     category: 'energy-rates',
@@ -301,6 +321,7 @@ const POSTS: Post[] = [
   {
     slug: 'when-can-you-switch-business-energy-supplier',
     title: 'When Can You Switch Business Energy Supplier? Contract End Dates Explained',
+    seoTitle: 'When Can You Switch Business Energy?',
     description:
       'How far in advance you can switch business energy supplier, what your notice period means, and what happens if you miss your renewal window.',
     category: 'energy-contracts',
@@ -422,6 +443,7 @@ const POSTS: Post[] = [
   {
     slug: 'business-insurance-guide',
     title: 'Business Insurance in the UK: Cover, Cost and Claims Explained',
+    seoTitle: 'Business Insurance UK: Cover and Cost',
     description:
       'A practical guide to UK business insurance — which covers are legally required, how premiums are priced, and what actually affects a claim.',
     category: 'insurance',
@@ -534,6 +556,7 @@ const POSTS: Post[] = [
   {
     slug: 'how-business-utility-brokers-get-paid',
     title: 'How Do Business Utility Brokers Get Paid? A Plain-English Guide',
+    seoTitle: 'How Do Utility Brokers Get Paid?',
     description:
       'How energy, insurance and utility brokers actually make money, what commission means for your price, and the questions worth asking before you use one.',
     category: 'broker-guide',
@@ -637,8 +660,9 @@ const POSTS: Post[] = [
   {
     slug: 'commercial-waste-collection-cost',
     title: 'How Much Does Commercial Waste Collection Cost in the UK? (2026)',
+    seoTitle: 'Commercial Waste Collection Cost UK 2026',
     description:
-      'What commercial waste collection actually costs in 2026 — per-bin and per-lift ranges by bin size, what a good rate looks like, and how to cut your waste bill.',
+      'What commercial waste collection costs in 2026 — per-bin and per-lift ranges by bin size, what a good rate looks like, and how to cut your bill.',
     category: 'guides',
     author: TEAM,
     publishedAt: '2026-08-26',
@@ -767,8 +791,9 @@ const POSTS: Post[] = [
   {
     slug: 'business-waste-collection-cost-comparison',
     title: 'Compare Business Waste Management Prices: 2026 Rates & How to Cut Them',
+    seoTitle: 'Business Waste Prices Compared (2026)',
     description:
-      'Compare business waste management prices in 2026 — typical per-lift and monthly rates by bin size, what a competitive quote looks like, and how to benchmark yours.',
+      'Compare business waste prices in 2026 — typical per-lift and monthly rates by bin size, what a competitive quote looks like, and how to benchmark yours.',
     category: 'guides',
     author: TEAM,
     publishedAt: '2026-09-18',
@@ -894,6 +919,7 @@ const POSTS: Post[] = [
   {
     slug: 'commercial-bin-sizes-and-prices',
     title: 'Commercial Bin Sizes, Dimensions & Prices: The UK Guide (2026)',
+    seoTitle: 'Commercial Bin Sizes and Prices (2026)',
     description:
       'UK commercial wheelie bin sizes, dimensions and prices in 2026 — 240L, 360L, 660L and 1,100L bins compared on capacity, footprint and cost per lift.',
     category: 'guides',
@@ -1013,52 +1039,635 @@ const POSTS: Post[] = [
     ],
   },
   {
+    // Rewritten 30 Oct 2026. Search Console showed this page appearing for
+    // 176 different queries (4,241 impressions, 0 clicks) and Bing reported
+    // ~800 Copilot citations for the same questions. The rewrite answers
+    // those exact questions — cost by trade, by cover level, per month, sole
+    // trader, how it is calculated, how much cover — with dated, sourced
+    // figures, and puts a price range in the search title to earn the click.
     slug: 'public-liability-insurance-cost',
-    title: 'Public Liability Insurance Cost UK 2026: Prices by Trade & What Drives Them',
+    title: 'Public Liability Insurance Cost UK 2026: Prices by Trade and Cover Level',
+    seoTitle: 'Public Liability Insurance Cost: £50–£300',
     description:
-      'What public liability insurance costs UK businesses in 2026 — indicative annual premiums by trade, what moves the price, and how to compare cover properly.',
+      'Public liability insurance costs most UK small businesses £50–£300 a year in 2026. Prices by trade and for £1m to £10m cover, plus how to pay less.',
     category: 'insurance',
     author: TEAM,
     publishedAt: '2026-09-18',
-    updatedAt: '2026-09-18',
+    updatedAt: '2026-10-30',
     featured: false,
     pillar: true,
-    related: ['business-insurance-guide', 'how-business-utility-brokers-get-paid'],
+    related: ['business-contents-insurance-cost', 'business-insurance-guide', 'how-business-utility-brokers-get-paid'],
     body: [
       {
         type: 'paragraph',
         text:
-          'Public liability insurance typically costs a UK business **around £60–£150 a year for a low-risk trade** (consultants, office-based work) and **£150–£400+ for higher-risk trades** (construction, tradespeople), driven mainly by your trade, cover limit and claims history. It covers claims from members of the public or other businesses for injury or property damage connected to your work. Here is what moves the price and how to compare cover properly.',
+          'Most UK small businesses pay **around £50 to £300 a year** for public liability insurance in 2026. The average is roughly **£106 a year for £1 million of cover** and **£118 a year for £2 million**, about **£9 to £10 a month**. Low-risk sole traders such as tutors and cleaners can pay under £80 a year; builders, roofers and tree surgeons typically pay **£180 to £300 or more**. Your exact price depends on your trade, the cover limit you choose and your claims history. [Get a benchmark for your trade](/insurance/).',
       },
       {
         type: 'keyTakeaways',
         items: [
-          'Public liability is not a legal requirement, but most landlords, clients and commercial contracts insist on it.',
-          'Trade classification is the biggest single driver — a low-risk office trade pays far less than a roofer.',
-          'Common cover limits are £1m, £2m, £5m and £6m; many contracts specify a minimum before they will engage you.',
-          'The cheapest premium is not the best deal if the cover limit, excess or exclusions do not fit your risk.',
-          'Under-declaring turnover or activities to cut the premium can get a claim reduced or refused.',
+          'Typical cost: about £106 a year for £1m of cover and £118 for £2m (October 2026), or £9 to £10 a month.',
+          'Your trade is the biggest factor: a tutor might pay £45 to £75 a year; a roofer £180 to £300 or more.',
+          'Going from £2m to £5m cover typically adds 15 to 30% to the premium; from £5m to £10m adds 20 to 40%.',
+          'Public liability is not a legal requirement, but employers’ liability is if you employ anyone: at least £5m of cover, with fines of up to £2,500 for every day without it.',
+          'Under-declaring your turnover or activities to cut the price can get a claim reduced or refused.',
         ],
       },
       {
         type: 'heading',
         level: 2,
-        text: 'How much does public liability insurance cost?',
+        text: 'Public liability insurance cost by trade',
       },
       {
         type: 'paragraph',
         text:
-          'The table shows **indicative** annual premium ranges for £1m–£2m of cover by trade type in 2026 — a benchmark to compare a quote against, not a quote. Your actual premium depends on the factors below.',
+          'Insurers price public liability mainly on **what you do** and how much contact you have with the public and their property. These are indicative annual premiums for £2 million of cover in the UK in 2026. Use them as a benchmark to judge a quote, not as a quote.',
       },
       {
         type: 'table',
-        caption: 'Indicative UK public liability premiums per year, £1m–£2m cover, 2026. Ranges only — not a quote.',
-        headers: ['Trade type', 'Example', 'Indicative annual premium'],
+        caption: 'Indicative UK public liability premiums per year, £2m cover, 2026. Sources: SimplyQuote trade estimates, checked 19 October 2026.',
+        headers: ['Trade', 'Typical annual premium', 'About per month'],
         rows: [
-          ['Low risk', 'Consultant, office-based, tutor', '£60–£120'],
-          ['Medium risk', 'Shop, salon, café, cleaner', '£100–£200'],
-          ['Higher risk', 'Tradesperson, electrician, plumber', '£150–£350'],
-          ['High risk', 'Construction, roofing, scaffolding', '£300–£600+'],
+          ['Tutor, graphic designer, consultant', '£45–£75', '£4–£6'],
+          ['Domestic cleaner', '£50–£80', '£4–£7'],
+          ['Dog walker', '£55–£85', '£5–£7'],
+          ['Personal trainer', '£60–£100', '£5–£8'],
+          ['Mobile caterer', '£100–£160', '£8–£13'],
+          ['Plumber', '£110–£170', '£9–£14'],
+          ['Electrician', '£120–£180', '£10–£15'],
+          ['Gardener or landscaper', '£140–£180', '£12–£15'],
+          ['Builder or roofer', '£180–£300+', '£15–£25+'],
+          ['Tree surgeon', '£220–£300+', '£18–£25+'],
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Cost by cover level: £1m, £2m, £5m and £10m',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'The cover limit is the most a policy will pay for one claim. Higher limits cost more, but not in proportion: doubling or quintupling the limit adds tens of pounds a year for most businesses, not hundreds.',
+      },
+      {
+        type: 'table',
+        caption: 'Indicative UK public liability premiums by cover level, 2026. Higher-risk trades start higher. Sources: SimplyQuote (October 2026; insurer panel data, April 2026).',
+        headers: ['Cover limit', 'Typical annual premium', 'Higher-risk trades start from'],
+        rows: [
+          ['£1 million', 'about £106 (≈ £9 a month)', '—'],
+          ['£2 million', 'about £118 (≈ £10 a month)', '£180+ (builders, roofers)'],
+          ['£5 million', 'about £140 (≈ £12 a month)', '£300 builders · £450 roofers and scaffolders'],
+          ['£10 million', '£175–£200+ (≈ £15–£17 a month)', '£400 builders · £700 roofers and scaffolders'],
+        ],
+      },
+      {
+        type: 'list',
+        items: [
+          '**£2m to £5m** typically adds **15 to 30%**. For example, a £150 policy would become roughly £175 to £195.',
+          '**£5m to £10m** typically adds **20 to 40%**, often less than £10 a month extra.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'How much does it cost per month?',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'For most small businesses, public liability works out at **around £5 to £15 a month**, and £15 to £25 or more for higher-risk trades. Paying monthly is usually **more expensive** than paying annually, because insurers and brokers add interest or an admin fee for spreading the cost. If you can, pay for the year up front.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Public liability insurance for sole traders and the self-employed',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Sole traders pay on the same basis as any business: trade, cover level, turnover and claims history. A low-risk sole trader can expect to pay **from about £50 a year**; a self-employed tradesperson pays in line with the trade table above. One major broker reports that **10% of its customers paid £60.54 or less a year for up to £2m of cover** (April to September 2026).',
+      },
+      {
+        type: 'callout',
+        variant: 'tip',
+        title: 'Employ even one person? Check employers’ liability too',
+        text:
+          'Public liability is optional; employers’ liability is a legal requirement for almost every business with staff, including part-time and unpaid workers. The legal minimum is £5 million of cover (most policies give £10 million), and you can be fined up to £2,500 for every day you are not insured. Sole traders who employ only close family, and single-director companies with no staff, are usually exempt.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'How is public liability insurance calculated?',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Your trade** — what you do, where you work and how much physical risk to the public it carries. This is the biggest single factor.',
+          '**Cover limit** — £1m, £2m, £5m or £10m. Choose what your contracts and clients actually require.',
+          '**Turnover** — more work means more exposure. One insurer example shows a painter’s premium falling by over 20% when turnover was corrected from £100,000 to £65,000.',
+          '**Number of staff** — more people on site means more chances of an incident.',
+          '**Claims history** — previous claims raise the price; a clean record lowers it.',
+          '**Excess** — agreeing to pay more towards any claim yourself lowers the premium.',
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'warning',
+        title: 'Declare accurately',
+        text:
+          'Under-stating your turnover or the work you do to get a cheaper quote is one of the most common reasons a claim is later reduced or refused. Insurers check the details you gave at the point of a claim, so get them right up front.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'How much public liability cover do I need?',
+      },
+      {
+        type: 'list',
+        items: [
+          '**£1 million** — enough for many low-risk businesses. It is the most common choice: one broker reports 85% of its customers have this limit.',
+          '**£2 million** — common for tradespeople and businesses working in customers’ homes or premises.',
+          '**£5 million or £10 million** — usually required by councils, public-sector bodies, large contractors and some commercial landlords.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text:
+          'The right limit is the one your contracts require. Check your client contracts, tender documents and lease before you buy. Buying far more than they ask for is a common way to overpay; buying less can lose you the work.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'How to pay less without cutting corners',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          'Confirm the cover limit your contracts require before you compare.',
+          'Compare like for like: same limit, same excess, same declared activities. The same risk can be priced 30 to 50% apart by different insurers.',
+          'Describe your trade precisely. A vague or over-broad description can put you in a pricier risk category.',
+          'Pay annually rather than monthly where you can.',
+          'Re-check the market at every renewal instead of letting the policy auto-renew.',
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'info',
+        title: 'How we source these figures',
+        text:
+          'No official body publishes UK public liability prices, so these are indicative market figures, not quotes: averages and trade ranges from SimplyQuote (checked 19 October 2026), cover-level starting prices from insurer panel data (April 2026), and Simply Business customer data (April to September 2026). Employers’ liability rules are from the HSE. Your premium depends on your trade, cover limit, turnover and claims history. Reviewed 30 October 2026.',
+      },
+      {
+        type: 'cta',
+        heading: 'Find out what you should be paying',
+        text: 'Tell us your trade and the cover limit your contracts need. We will compare public liability cover across the market so you get the right limit at the right price.',
+        buttonLabel: 'Compare public liability insurance',
+        href: '/insurance',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much is public liability insurance in the UK?',
+        a: 'Most UK small businesses pay around £50 to £300 a year in 2026. The average is roughly £106 a year for £1 million of cover and £118 for £2 million. Low-risk sole traders can pay under £80; builders, roofers and tree surgeons typically pay £180 to £300 or more.',
+      },
+      {
+        q: 'How much is public liability insurance per month?',
+        a: 'For most small businesses it works out at around £5 to £15 a month, or £15 to £25 or more for higher-risk trades. Paying monthly usually costs more overall than paying annually because of interest or admin fees.',
+      },
+      {
+        q: 'How much is public liability insurance for a sole trader?',
+        a: 'A low-risk sole trader can expect to pay from about £50 a year. Self-employed tradespeople pay in line with their trade: roughly £110 to £170 for a plumber, £120 to £180 for an electrician and £180 to £300 or more for a builder or roofer, for £2 million of cover.',
+      },
+      {
+        q: 'How much does £5 million public liability insurance cost?',
+        a: 'Around £140 a year on average in 2026. Higher-risk trades start higher: from about £300 for builders and £450 for roofers and scaffolders. Moving from £2 million to £5 million typically adds 15 to 30% to the premium.',
+      },
+      {
+        q: 'How much does £10 million public liability insurance cost?',
+        a: 'Around £175 to £200 or more a year for most businesses, starting from about £400 for builders and £700 for roofers and scaffolders. Moving from £5 million to £10 million typically adds 20 to 40%.',
+      },
+      {
+        q: 'Is public liability insurance a legal requirement?',
+        a: 'No. Public liability is not required by law, but most clients, councils, landlords and commercial contracts require it before they will work with you. Employers’ liability insurance is a legal requirement if you employ anyone, with a minimum of £5 million of cover.',
+      },
+      {
+        q: 'How is public liability insurance calculated?',
+        a: 'Insurers look mainly at your trade and the risk it carries to the public, the cover limit you choose, your turnover, how many staff you have, your claims history and the excess you agree to pay.',
+      },
+      {
+        q: 'How much public liability cover do I need?',
+        a: 'Whatever your contracts require. £1 million is the most common choice for low-risk businesses, £2 million is typical for tradespeople, and councils, public-sector bodies and large contractors often ask for £5 million or £10 million.',
+      },
+    ],
+  },
+  // ── Added 22 Oct 2026 ────────────────────────────────────────────────────
+  // These three slugs were already linked from /energy/, /broadband/,
+  // /broadband/leased-line-cost-calculator/, /services/ and /insurance/ but
+  // did not exist, so visitors hit a 404. Titles are kept to 42 characters or
+  // fewer so "<title> | mybusinessdeals" fits a Google result (~60 chars).
+  {
+    slug: 'how-to-switch-business-energy-supplier',
+    title: 'How to Switch Business Energy Supplier',
+    description:
+      'A step-by-step guide to switching business gas and electricity supplier in the UK — what you need, timings, notice periods, objections and what it costs.',
+    category: 'energy-contracts',
+    author: TEAM,
+    publishedAt: '2026-10-22',
+    updatedAt: '2026-10-22',
+    featured: false,
+    pillar: true,
+    related: ['when-can-you-switch-business-energy-supplier', 'business-energy-rates', 'how-business-utility-brokers-get-paid'],
+    howTo: {
+      name: 'How to switch business energy supplier',
+      steps: [
+        { name: 'Find your contract end date and notice period', text: 'Check your latest bill, renewal letter or original contract, or ask your current supplier. Note any notice period, commonly 30–90 days before the end date.' },
+        { name: 'Gather your supply details', text: 'Have a recent bill for each site with the MPAN (electricity) and MPRN (gas), your annual usage in kWh, and your business details.' },
+        { name: 'Compare quotes like for like', text: 'Compare unit rates and standing charges for the same contract length and start date, and ask for any broker fee to be shown in writing.' },
+        { name: 'Agree the new contract', text: 'Sign the new contract and give notice to your current supplier if your contract requires it. Most suppliers will quote up to six months before your end date.' },
+        { name: 'Let the switch complete', text: 'The new supplier handles the transfer. Your supply is not interrupted. Give a meter reading on the switch date so your final bill is accurate.' },
+      ],
+    },
+    body: [
+      {
+        type: 'paragraph',
+        text:
+          'Switching business energy supplier takes **five steps**: find your contract end date and notice period, gather your meter details, compare quotes like for like, agree the new contract, and let the new supplier handle the transfer. **Your supply is not interrupted** — the same gas and electricity reaches your premises through the same pipes and cables. The only thing that changes is who bills you, and at what rate.',
+      },
+      {
+        type: 'keyTakeaways',
+        items: [
+          'You can usually agree a new contract up to six months before your current one ends, without an exit fee.',
+          'Your notice period (commonly 30–90 days) is in your contract terms — miss it and you may be rolled over automatically.',
+          'Have your MPAN (electricity), MPRN (gas) and annual kWh usage to hand; a recent bill shows all three.',
+          'Since 1 October 2024 suppliers must show any broker fee in the principal terms of every business contract.',
+          'If you are out of contract or on deemed rates, you can switch at any time — there is no notice period to wait out.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Step 1: Find your contract end date and notice period',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Everything else hangs off this date. It is usually printed on your bill or renewal letter; if not, your current supplier must tell you when you ask. Check your contract for a **notice period** too — many business contracts require you to give written notice 30 to 90 days before the end date if you intend to leave. Miss that window and some contracts roll you onto a new fixed term at the supplier\'s chosen rate. Our guide on [when you can switch](/blog/when-can-you-switch-business-energy-supplier) explains the timeline in detail.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Step 2: Gather your supply details',
+      },
+      {
+        type: 'list',
+        items: [
+          '**MPAN** — the 21-digit electricity supply number, shown in a box starting with "S" on your electricity bill.',
+          '**MPRN** — the gas meter point reference number, usually 6–10 digits, on your gas bill.',
+          '**Annual usage in kWh** — on your bill or annual statement. Quotes are only accurate if the usage is.',
+          '**Business details** — legal name, registered address and, for limited companies, your company number.',
+          '**Current rates** — your unit rate (p/kWh) and standing charge (p/day), so you can see what any quote is really worth.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Step 3: Compare quotes like for like',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'A cheaper unit rate is not a cheaper contract if the standing charge, contract length or start date differ. Line every quote up on the same basis and work out the **total annual cost** at your real usage.',
+      },
+      {
+        type: 'table',
+        caption: 'What to compare on every business energy quote',
+        headers: ['Item', 'Why it matters'],
+        rows: [
+          ['Unit rate (p/kWh)', 'Multiplied by every kWh you use — the biggest part of most bills'],
+          ['Standing charge (p/day)', 'Paid every day regardless of use; matters most for low-usage sites'],
+          ['Contract length', 'One, two or three years — longer fixes give certainty but less flexibility'],
+          ['Start date', 'Should match your current end date so you never drop onto out-of-contract rates'],
+          ['Broker fee', 'Must appear in the contract\'s principal terms; ask for it in writing either way'],
+          ['Green or renewable tariff', 'Some businesses need it for tenders or ESG reporting; price it separately'],
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'info',
+        title: 'Broker fees are visible by law',
+        text:
+          'Under Ofgem rules, for contracts signed from 1 October 2024 suppliers must clearly display any broker fee in the principal terms of the contract — for every business customer, not just microbusinesses. A good broker will tell you before you sign. See [how brokers get paid](/blog/how-business-utility-brokers-get-paid).',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Step 4: Agree the new contract',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Once you accept a quote, the new contract is agreed — by signature or a recorded verbal agreement. If your current contract requires notice, send it in writing and keep a copy. Most suppliers will quote **up to six months ahead**, so you can lock a rate now that starts the day your current contract ends.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Step 5: Let the switch complete',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Your new supplier requests the transfer. Your current supplier then has a short window to object — around **6 working days for electricity and 7 for gas**. If there is no objection, the switch goes through on the agreed start date. Take a **meter reading on the switch day** and send it to both suppliers so your final and first bills are accurate.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Why a switch can be blocked',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Unpaid bills** — your current supplier can object if you owe them money. Clear or agree the balance first.',
+          '**A contract still running** — if you are mid-term and not in your switching window, expect an objection or an exit fee.',
+          '**Linked meters** — if a site has related meters that must move together and one is missing from the request.',
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'warning',
+        title: 'Do not let the end date pass',
+        text:
+          'If your contract ends with nothing agreed, you usually move onto out-of-contract or deemed rates — typically the most expensive tariffs a supplier offers. Agreeing your next contract a few months early is the simplest protection there is.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'If something goes wrong',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Complain to the supplier first, in writing. If it is not resolved, microbusinesses can take the complaint to the **Energy Ombudsman**, which is free to use, and Citizens Advice can help along the way. Keep copies of your contract, quotes and meter readings — they settle most disputes quickly.',
+      },
+      {
+        type: 'cta',
+        heading: 'Want us to handle the switch?',
+        text: 'Send us a recent bill. We will confirm your end date and notice period, compare the market for your exact usage, and manage the switch through to your first bill.',
+        buttonLabel: 'Get my energy comparison',
+        href: '/energy',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long does it take to switch business energy supplier?',
+        a: 'Agreeing the contract can take a day. The transfer itself completes on the start date you agree — often the day your current contract ends. Your current supplier has around 6 working days (electricity) or 7 (gas) to object before the switch proceeds.',
+      },
+      {
+        q: 'Will my power or gas be cut off when I switch?',
+        a: 'No. Switching changes who bills you, not the physical supply. The same gas and electricity reaches your premises through the same connection throughout.',
+      },
+      {
+        q: 'Can I switch business energy if I owe money to my supplier?',
+        a: 'Your current supplier can object to the switch if you have overdue bills with them. Clearing the balance, or agreeing a payment plan they accept, usually removes the objection.',
+      },
+      {
+        q: 'Do I need to tell my current supplier I am leaving?',
+        a: 'If your contract has a notice period, yes — in writing, within that window. If you are out of contract or on deemed rates, the new supplier\'s transfer request is enough.',
+      },
+      {
+        q: 'Is there a fee to switch?',
+        a: 'There is no fee to switch at the end of your contract. Leaving mid-term can trigger an exit fee. If you use a broker, any broker fee must be shown in the principal terms of your new contract.',
+      },
+    ],
+  },
+  {
+    slug: 'business-broadband-vs-leased-line',
+    title: 'Business Broadband vs Leased Line (2026)',
+    description:
+      'Business broadband or a leased line? 2026 UK costs, speeds, fix times and install lead times compared — and how to tell which one your business needs.',
+    category: 'guides',
+    author: TEAM,
+    publishedAt: '2026-10-22',
+    updatedAt: '2026-10-22',
+    featured: false,
+    pillar: true,
+    related: ['business-energy-rates', 'how-business-utility-brokers-get-paid'],
+    body: [
+      {
+        type: 'paragraph',
+        text:
+          'Business fibre broadband costs roughly **£30–£70 a month** and suits most small businesses. A leased line costs roughly **£250–£600 a month** for 100Mbps–1Gbps and gives you a private, uncontended connection with **equal upload and download speeds**, a written availability guarantee and fix times measured in hours. The question is not which is faster on paper — it is what an hour offline costs your business.',
+      },
+      {
+        type: 'keyTakeaways',
+        items: [
+          'Full-fibre (FTTP) business broadband is shared with other users and usually much slower to upload than download.',
+          'A leased line is dedicated to you: same speed both ways, no peak-time slowdown, and a contractual fix time.',
+          'Leased lines typically take 30–90 working days to install and may carry excess construction charges.',
+          'If you rely on cloud systems, VoIP calls, video or large uploads all day, a leased line usually pays for itself.',
+          'Analogue phone lines are switched off on 31 January 2027 — plan your connection and phones together.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'The key differences at a glance',
+      },
+      {
+        type: 'table',
+        caption: 'Business broadband vs leased line — indicative UK figures, 2026, ex VAT',
+        headers: ['', 'Business fibre broadband (FTTP)', 'Leased line'],
+        rows: [
+          ['Monthly cost', '£30–£70', '£250–£600 for 100Mbps–1Gbps'],
+          ['Connection', 'Shared (contended) with other users', 'Dedicated to your business (uncontended)'],
+          ['Upload speed', 'Lower than download, e.g. 900 down / 115 up', 'Same both ways, e.g. 500 / 500'],
+          ['Speed at peak times', 'Can dip when the network is busy', 'Stays at the speed you pay for'],
+          ['Fault fix time', 'Typically next working day, no guaranteed hours', 'Typically a 4–6 hour target'],
+          ['Availability guarantee', 'Usually none', 'Commonly 99.9% or higher, in writing'],
+          ['Install lead time', 'Days to a few weeks', '30–90 working days'],
+          ['Typical contract', '12–24 months', '36 months (installation often included)'],
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'info',
+        title: 'How we source these figures',
+        text:
+          'Ranges are indicative UK market prices for 2026, gathered from published provider pricing, and exclude VAT. Leased line prices depend heavily on your postcode and distance to the nearest fibre point. Treat them as a benchmark, not a quote.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'When business broadband is enough',
+      },
+      {
+        type: 'list',
+        items: [
+          'A small team doing email, web browsing and occasional video calls.',
+          'Card payments and a till system that can tolerate a rare short outage, ideally with a 4G/5G backup.',
+          'No heavy uploading — you rarely send large files, back up to the cloud, or host anything.',
+          'A day offline would be inconvenient rather than costly.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'When you need a leased line',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Everything runs in the cloud** — CRM, accounts, file storage and phones all stop when the internet does.',
+          '**Many staff on VoIP and video at once** — call quality suffers on contended connections at busy times.',
+          '**You upload a lot** — design files, video, CCTV, backups. Upload is where broadband falls furthest behind.',
+          '**Downtime has a price** — if an hour offline costs more than a month\'s line rental, the guarantee is worth paying for.',
+          '**Contracts or insurers require it** — some clients and tenders specify guaranteed connectivity.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'What drives the cost of a leased line',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Distance to the fibre network** — the further the cable has to run, the higher the price.',
+          '**Excess construction charges (ECCs)** — extra groundwork found at survey, from a few hundred pounds to five figures on difficult routes. Get them confirmed in writing before you commit.',
+          '**Bandwidth** — 100Mbps, 500Mbps or 1Gbps, with the option to increase later on the same fibre.',
+          '**Contract length** — 36-month terms often include installation; shorter terms usually add an install fee.',
+          '**Backup** — a broadband or 4G/5G failover line adds a little to the monthly cost and protects against a cable cut.',
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'warning',
+        title: 'Order early',
+        text:
+          'Because leased lines can take three months or more to install, start the process well before you move premises or your current contract ends. Ask for the survey early so any construction charges are known up front.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Do not forget the phone line switch-off',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Openreach retires the old analogue telephone network (PSTN) on **31 January 2027**. Business lines still on it at that point risk losing service, and anything that uses one — phones, alarms, lift lines, some card terminals — needs to move to a digital alternative. If you are reviewing your internet connection, review your phone lines at the same time.',
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Not sure what speed you need? Our [leased line cost calculator](/broadband/leased-line-cost-calculator) gives you an indicative price for your setup.',
+      },
+      {
+        type: 'cta',
+        heading: 'Find the right connection for your premises',
+        text: 'Tell us your postcode and how your team works. We will check what is available at your address and compare broadband and leased line options side by side.',
+        buttonLabel: 'Compare business broadband',
+        href: '/broadband',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between a leased line and business broadband?',
+        a: 'Business broadband is shared with other users and usually uploads more slowly than it downloads. A leased line is a private connection dedicated to your business, with the same speed both ways, a written availability guarantee and a contractual fix time.',
+      },
+      {
+        q: 'How much does a leased line cost in the UK?',
+        a: 'Indicatively in 2026, around £250–£600 a month excluding VAT for 100Mbps to 1Gbps on a 36-month contract. The price depends mainly on your location and distance to the fibre network, and excess construction charges can apply.',
+      },
+      {
+        q: 'How long does a leased line take to install?',
+        a: 'Typically 30–90 working days, depending on the work needed to reach your premises. Business broadband is usually installed within days or a few weeks.',
+      },
+      {
+        q: 'Is full-fibre broadband as good as a leased line?',
+        a: 'Full fibre can match a leased line on download speed, but it is shared with other users, uploads more slowly, and does not come with a guaranteed fix time. For businesses that cannot afford downtime, those guarantees are the real difference.',
+      },
+    ],
+  },
+  {
+    slug: 'business-contents-insurance-cost',
+    title: 'Business Contents Insurance Cost UK 2026',
+    description:
+      'What business contents insurance costs in the UK in 2026, what it covers, what drives the premium, and how to avoid being underinsured.',
+    category: 'insurance',
+    author: TEAM,
+    publishedAt: '2026-10-22',
+    updatedAt: '2026-10-22',
+    featured: false,
+    pillar: true,
+    related: ['business-insurance-guide', 'public-liability-insurance-cost'],
+    body: [
+      {
+        type: 'paragraph',
+        text:
+          'Business contents insurance typically starts from **around £100–£200 a year** for a small business, with one market benchmark putting a shop with up to **£25,000 of contents** at **around £136 a year**. It pays to repair or replace your equipment, furniture, fixtures and fittings after events like theft, fire, flood or vandalism. What you pay depends mostly on how much you insure, where you are, and how well the premises are protected.',
+      },
+      {
+        type: 'keyTakeaways',
+        items: [
+          'Contents cover protects what is inside your premises — not the building itself, which is usually the owner\'s responsibility.',
+          'Stock, cash and equipment taken off-site are often not included as standard; add them if you need them.',
+          'Your sum insured should be the cost of replacing everything new today, not what you paid for it.',
+          'Underinsuring to cut the premium can reduce any claim payout in proportion.',
+          'Security, location and claims history move the price as much as the value of what you insure.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'How much does business contents insurance cost?',
+      },
+      {
+        type: 'table',
+        caption: 'Indicative UK business contents premiums per year, 2026. Ranges only — not a quote.',
+        headers: ['Contents value', 'Example business', 'Indicative annual premium'],
+        rows: [
+          ['Up to £10,000', 'Small office, therapist, studio', '£100–£150'],
+          ['£10,000–£25,000', 'Shop, salon, café', '£120–£250'],
+          ['£25,000–£50,000', 'Restaurant, larger retail unit, workshop', '£200–£450'],
+          ['£50,000+', 'Specialist equipment, high-value stock', 'Priced individually'],
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'info',
+        title: 'How we source these figures',
+        text:
+          'These are indicative UK market ranges for benchmarking, built from published market data (including a December 2024 benchmark of around £136 a year for £25,000 of shop contents) and adjusted to 2026. Your premium depends on your trade, location, security and claims history.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'What business contents insurance covers',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Furniture and fittings** — desks, chairs, shelving, counters, display units.',
+          '**Equipment** — computers, tills and card terminals, phones, printers, tools and machinery.',
+          '**Tenant improvements** — non-structural work you have paid for, such as partitions or a fitted kitchen area.',
+          '**Business documents** — the cost of reproducing physical records.',
+          '**Typical insured events** — theft, fire, flood, escape of water, storm and vandalism. Accidental damage is usually an optional add-on.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'What it usually does not cover',
+      },
+      {
+        type: 'list',
+        items: [
+          '**The building** — walls, roof and permanent structure belong under buildings insurance, normally arranged by the owner.',
+          '**Stock** — often a separate section, sometimes with a seasonal increase for busy periods.',
+          '**Cash** — needs money cover.',
+          '**Items away from the premises** — laptops and tools taken off-site need a portable or "all risks" extension.',
+          '**Wear and tear** — and, under many policies, losses while the premises are left unoccupied for long periods.',
         ],
       },
       {
@@ -1069,66 +1678,70 @@ const POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Trade classification** — what you actually do, and how much public contact and physical risk it carries.',
-          '**Cover limit** — £5m or £6m costs more than £1m; pick the limit your contracts require, not the biggest available.',
-          '**Turnover and headcount** — bigger operations present more risk and cost more to cover.',
-          '**Claims history** — past claims raise the price; a clean record lowers it.',
-          '**Excess** — a higher voluntary excess reduces the premium, but you pay more toward any claim.',
+          '**Sum insured** — the total replacement value of everything you cover.',
+          '**Location** — local theft and flood risk are priced in by postcode.',
+          '**Security** — monitored alarms, shutters and approved locks can lower the price; some insurers require them.',
+          '**Type of business** — a jeweller and an accountant with the same sum insured will not pay the same.',
+          '**Claims history** — previous claims raise the premium.',
+          '**Excess and add-ons** — a higher excess lowers the premium; accidental damage and off-site cover raise it.',
         ],
       },
       {
         type: 'callout',
         variant: 'warning',
-        title: 'Declare accurately',
+        title: 'The underinsurance trap',
         text:
-          'Under-stating your turnover or the work you do to get a cheaper quote is one of the most common reasons a claim is later reduced or refused. Insurers check the details you gave at the point of a claim — get them right up front.',
+          'Many policies include an "average" condition: if your sum insured is lower than the true replacement value, any claim can be reduced in the same proportion. Insure £20,000 of contents that would cost £40,000 to replace, and a £10,000 claim could pay out around £5,000. List everything and price it at today\'s new cost.',
       },
       {
         type: 'heading',
         level: 2,
-        text: 'How to compare public liability insurance',
+        text: 'How to work out your sum insured',
       },
       {
         type: 'list',
         ordered: true,
         items: [
-          'Confirm the cover limit your contracts require before you compare — usually £1m, £2m or £5m.',
-          'Compare like-for-like: same limit, same excess, same declared activities.',
-          'Check exclusions and whether tools, stock or professional advice need separate cover.',
-          'Re-benchmark at renewal rather than letting the policy auto-renew.',
+          'Walk the premises room by room and list every item you would need to replace.',
+          'Price each item at what it would cost to buy new today, not what you originally paid.',
+          'Add fitting-out costs you paid for as a tenant.',
+          'Decide whether stock, cash and portable equipment need their own cover.',
+          'Review the figure every year at renewal — prices and equipment change.',
         ],
       },
       {
-        type: 'callout',
-        variant: 'info',
-        title: 'How we source these figures',
+        type: 'paragraph',
         text:
-          'The ranges above are indicative UK market ranges for benchmarking, not live quotes. Your premium depends on your trade, cover limit, turnover and claims history. Reviewed 2026.',
+          'Contents cover is often bought alongside other policies. Our guides to [public liability insurance costs](/blog/public-liability-insurance-cost) and [business insurance in general](/blog/business-insurance-guide) explain how the main covers fit together.',
       },
       {
         type: 'cta',
-        heading: 'Compare public liability insurance for your trade',
-        text: 'Tell us your trade and the cover limit you need and we will benchmark public liability quotes across the market — the right cover, without overpaying.',
-        buttonLabel: 'Compare public liability insurance',
+        heading: 'Compare business contents insurance',
+        text: 'Tell us what you need to protect and where. We will compare contents cover across the market so the sum insured, excess and extensions fit your business.',
+        buttonLabel: 'Compare business insurance',
         href: '/insurance',
       },
     ],
     faqs: [
       {
-        q: 'How much is public liability insurance in the UK?',
-        a: 'Indicatively in 2026, a low-risk business pays around £60–£150 a year for public liability, while higher-risk trades such as construction pay £300–£600 or more. The main drivers are your trade, the cover limit and your claims history.',
+        q: 'How much is business contents insurance in the UK?',
+        a: 'Prices typically start from around £100–£200 a year for a small business. One market benchmark puts a shop with up to £25,000 of contents at around £136 a year. Your premium depends on the sum insured, your location, security and claims history.',
       },
       {
-        q: 'Is public liability insurance a legal requirement?',
-        a: 'No, public liability is not legally required for most businesses. However, most landlords, clients and commercial contracts require it before they will work with you, so in practice it is often unavoidable.',
+        q: 'Is business contents insurance a legal requirement?',
+        a: 'No. Unlike employers\' liability insurance, contents cover is not required by law. Landlords, lenders or leasing companies may require it as a condition of your agreement.',
       },
       {
-        q: 'What cover limit do I need?',
-        a: 'Common limits are £1m, £2m, £5m and £6m. Many contracts specify a minimum limit before they will engage you, so check your contracts first. Buying far more cover than your contracts require or your risk justifies is a common way to overpay.',
+        q: 'Does business contents insurance cover stock?',
+        a: 'Not always. Stock is often a separate section of a policy, sometimes with an automatic increase for seasonal peaks. Check the wording and add stock cover if you hold it.',
       },
       {
-        q: 'How can I lower my public liability premium?',
-        a: 'Match the cover limit to what your contracts actually require, keep your trade and turnover declarations accurate, consider a higher voluntary excess, and re-benchmark the market at renewal rather than auto-renewing.',
+        q: 'Are laptops covered when I take them home?',
+        a: 'Usually only if you add a portable equipment or "all risks" extension. Standard contents cover generally applies only while items are at your business premises.',
+      },
+      {
+        q: 'What happens if I underinsure?',
+        a: 'If your policy includes an average condition and your sum insured is below the true replacement value, the insurer can reduce your claim in proportion to the shortfall. Insuring the full replacement value avoids this.',
       },
     ],
   },

@@ -20,7 +20,7 @@ import LeadCaptureBanner from '../../components/LeadCaptureBanner'
 import { getPublishedCaseStudies, hasCaseStudies } from '../lib/case-studies'
 import { getTradeBySlug } from '../lib/trades'
 import { SERVICES, tradesHub } from '../lib/internal-links'
-import { SITE } from '../lib/site'
+import { SITE, OG_IMAGE } from '../lib/site'
 import { breadcrumbSchema } from '../lib/schema'
 
 const PATH = '/case-studies'
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     'Real UK businesses we have helped cut energy, waste, insurance and connectivity costs — with the figures, published with permission.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Customer Stories | mybusinessdeals',
     description:
       'Real businesses, real contracts, real figures — published with the customer\u2019s written permission.',

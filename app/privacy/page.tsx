@@ -109,8 +109,8 @@ export default function PrivacyPage() {
           automated submissions.
         </li>
         <li>
-          Analytics data about how the site is used, where you have consented
-          to analytics cookies. See section 10.
+          Statistical analytics data about how the site is used, unless you
+          opt out. See section 10.
         </li>
       </ul>
 
@@ -343,19 +343,29 @@ export default function PrivacyPage() {
           require consent.
         </li>
         <li>
-          <strong>Analytics cookies</strong> — help us understand how the site
-          is used so we can improve it. These are only set where you consent.
+          <strong>Analytics cookies</strong> — we use Google Analytics 4
+          (provided by Google) solely to collect statistics about how the site
+          is used, such as which pages are most helpful and which forms are
+          submitted, so we can improve it. Its cookies are named{' '}
+          <code>_ga</code> and <code>_ga_…</code> and last up to two years.
+          Google&rsquo;s advertising features, Google signals and ad
+          personalisation are switched off, and the data is not used to
+          profile you or for advertising. Under the Privacy and Electronic
+          Communications Regulations as amended by the Data (Use and Access)
+          Act 2025, cookies used only for this statistical purpose do not
+          need prior consent, but you can object at any time, free of charge
+          (see below). We do not use advertising cookies.
         </li>
       </ul>
       <p>
-        You can control or delete cookies through your browser settings.
-        Blocking essential cookies may stop parts of the site working.
+        <strong>To opt out of analytics,</strong> use the &ldquo;Analytics
+        opt-out&rdquo; link at the bottom of every page. One click turns
+        Google Analytics off for your browser and deletes its cookies. If your
+        browser sends a Global Privacy Control signal, we treat that as an
+        opt-out automatically. You can also control or delete cookies through
+        your browser settings. Blocking essential cookies may stop parts of
+        the site working.
       </p>
-      {/* Dev note (not rendered): if you run Google Analytics or any
-          other non-essential analytics tool, name it explicitly here and
-          confirm a working consent banner is in place. Under PECR,
-          non-essential cookies require consent BEFORE they are set, not
-          after — check the site actually behaves this way. */}
 
       <h2>11. International transfers</h2>
       <p>

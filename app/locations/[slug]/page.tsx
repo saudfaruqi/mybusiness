@@ -15,7 +15,7 @@ import RelatedLinks from '../../../components/RelatedLinks'
 import LeadCaptureBanner from '../../../components/LeadCaptureBanner'
 import { getAllLocations, getLocationBySlug } from '../../lib/locations'
 import { relatedFor } from '../../lib/internal-links'
-import { SITE } from '../../lib/site'
+import { SITE, OG_IMAGE } from '../../lib/site'
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema'
 
 type Params = Promise<{ slug: string }>
@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: loc.title,
     description: loc.description,
     alternates: { canonical: `${SITE.url}/locations/${loc.slug}/` },
-    openGraph: { title: loc.title, description: loc.description, url: `${SITE.url}/locations/${loc.slug}/`, type: 'website' },
+    openGraph: {
+    images: [OG_IMAGE], title: loc.title, description: loc.description, url: `${SITE.url}/locations/${loc.slug}/`, type: 'website' },
   }
 }
 

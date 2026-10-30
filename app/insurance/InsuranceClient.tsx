@@ -12,6 +12,7 @@ import {
   type ValidationErrors 
 } from '../lib/validation'
 import { INSURANCE_FAQS } from '../lib/faqs'
+import { COVERS } from '../lib/covers'
 import CrossSell from '../../components/CrossSell'
 import Link from 'next/link'
 
@@ -248,6 +249,51 @@ export default function InsurancePage() {
                 </div>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      {/*
+        Cover-type index.
+
+        The grid above is a form shortcut: its cards are buttons that scroll to
+        the quote form, and two of them ("Fleet", "Property") have no page
+        behind them. That left all eight /insurance/[cover]/ pages orphaned —
+        present in the sitemap, linked from nowhere but each other. Search
+        Console reported them as "Discovered - currently not indexed" with last
+        crawled N/A: Google knew they existed and never spent crawl budget,
+        because nothing on an indexed page pointed at them.
+
+        These are real links, from the hub, to every cover page, driven by
+        lib/covers.ts so the list can never drift out of sync with the routes.
+      */}
+      <section className="py-14 sm:py-16 bg-[#F5F5F2]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="text-center text-2xl sm:text-3xl font-black tracking-tight text-[#1A1A2E]">
+            Every cover, explained
+          </h2>
+          <p className="text-xs text-[#4A4A5E] tracking-wide mt-3 mb-9 text-center max-w-md mx-auto">
+            What each policy actually covers, what it typically costs, and who
+            legally needs it.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {COVERS.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/insurance/${c.slug}/`}
+                className="group block bg-white rounded-2xl p-6 border-l-4 border-[#0057C2] hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+              >
+                <h3 className="font-bold text-sm mb-2 tracking-tight text-[#1A1A2E]">
+                  {c.name}
+                </h3>
+                <p className="text-xs text-[#4A4A5E] leading-relaxed mb-4">
+                  {c.cardBlurb}
+                </p>
+                <span className="text-xs font-bold flex items-center gap-2 text-[#0057C2] group-hover:text-[#003E8A] transition-colors duration-200 tracking-wide">
+                  Read the guide <ArrowRight size={13} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

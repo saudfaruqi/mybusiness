@@ -6,6 +6,15 @@ export const SITE = {
   name: "mybusinessdeals",
   legalName: "My Energy Deals Ltd",
 
+  // Google returns "These are results for my business deals — search instead
+  // for mybusinessdeals" on a brand query. It does not recognise the closed-up
+  // form as a word, so branded searches leak to generic results (EE Business,
+  // Love Business, and two unrelated "BUSINESS DEALS LTD" Companies House
+  // records). The site writes "mybusinessdeals" 5,410 times and the spaced
+  // form zero times, while the Google Business Profile is "My Business Deals".
+  // These alternates are what let Google reconcile the two.
+  alternateNames: ["My Business Deals", "My Energy Deals Ltd"],
+
   // Pick ONE host and 301 the other at DNS/hosting level.
   // This must match your live serving host exactly.
   url: "https://www.mybusinessdeals.co.uk",
@@ -55,7 +64,9 @@ export const SITE = {
   openingHours: {
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "09:00",
-    closes: "17:30",
+    // Confirmed by Mohammed, 22 Oct 2026: Mon–Fri 9am–5pm. Previously 17:30
+    // here and 9am–6pm on /contact/, so Google and the page disagreed.
+    closes: "17:00",
   },
 
   // Qualifying ADR / redress scheme.
@@ -97,11 +108,40 @@ export const SITE = {
     instagram: "https://www.instagram.com/mybusinessdeals",
 
     // Paste the Google Business Profile URL here the moment it is verified.
-    // It is the strongest sameAs signal available to a local service business
-    // and it currently does not exist. Leave empty until live — schema.org
-    // sameAs pointing at nothing is a wasted signal.
+    // It is the strongest sameAs signal available to a local service business.
+    // The profile was claimed and verified in September 2026 — get the public
+    // URL from the profile ("Share" → copy link, the maps.app.goo.gl/… or
+    // google.com/maps/place/… form) and paste it below. Leave empty until you
+    // have it; sameAs pointing at nothing is a wasted signal.
     googleBusinessProfile: "",
   },
+
+  // Authority links that identify WHICH company this is. Without these the
+  // brand name floats free and Google attaches it to whatever entity looks
+  // closest — which is how two unrelated "BUSINESS DEALS LTD" Companies House
+  // records ended up ranking on a branded search. These are not social
+  // profiles, so they live separately and are appended to sameAs in schema.ts.
+  authorityProfiles: {
+    companiesHouse:
+      "https://find-and-update.company-information.service.gov.uk/company/15509088",
+    trustpilot: "https://uk.trustpilot.com/review/mybusinessdeals.co.uk",
+  },
+} as const;
+
+/**
+ * Social share image (Facebook, LinkedIn, WhatsApp, X).
+ *
+ * Next.js REPLACES — does not merge — a parent's openGraph when a page sets
+ * its own, so every page with an openGraph block must list this image or it
+ * shares with no picture. The 22 Oct 2026 crawl found 78 of 85 pages doing
+ * exactly that. Spread it into each page: `openGraph: { images: [OG_IMAGE], ... }`.
+ */
+export const OG_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "mybusinessdeals — compare business energy, insurance, waste and broadband",
+  type: "image/png",
 } as const;
 
 export const SUPPLIER_COUNT = 30; // keep consistent everywhere on the site

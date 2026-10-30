@@ -21,7 +21,7 @@
 
 import type { Metadata } from 'next'
 import WasteClient from './WasteClient'
-import { SITE } from './../lib/site'
+import { SITE, OG_IMAGE } from './../lib/site'
 import { serviceSchema, breadcrumbSchema, faqSchema } from './../lib/schema'
 import { WASTE_FAQS } from './../lib/faqs'
 
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     'Compare the best business and commercial waste management prices and deals across the UK — general, recycling, hazardous and clinical waste, and skip hire.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Best Business Waste Management Prices & Deals | mybusinessdeals',
     description:
       'Compare the best business and commercial waste management prices and deals across the UK — general, recycling, hazardous and clinical waste, and skip hire. Duty of Care compliant, registered carriers only.',

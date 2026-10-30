@@ -10,7 +10,7 @@
 
 import type { Metadata } from 'next'
 import AboutClient from './AboutClient'
-import { SITE, SUPPLIER_COUNT } from './../lib/site'
+import { SITE, SUPPLIER_COUNT, OG_IMAGE } from './../lib/site'
 import { breadcrumbSchema } from './../lib/schema'
 
 const PATH = '/about'
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     `An independent, whole-of-market broker comparing business energy, insurance, waste and broadband from ${SUPPLIER_COUNT}+ UK suppliers.`,
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'About mybusinessdeals | Independent UK Utility Broker',
     description:
       `Independent, whole-of-market broker comparing business energy, insurance, waste and broadband from ${SUPPLIER_COUNT}+ UK suppliers.`,

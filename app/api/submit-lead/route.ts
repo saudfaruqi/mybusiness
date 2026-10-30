@@ -72,6 +72,16 @@ const LEAD_FIELDS: { key: string; label: string }[] = [
   // Partners
   { key: 'partnerType', label: 'Partner type' },
   { key: 'clientsRange', label: 'Clients to refer' },
+  // Careers (/careers/)
+  { key: 'roleType', label: 'Role applied for' },
+  { key: 'ukBased', label: 'UK based' },
+  { key: 'rightToWork', label: 'Right to work in the UK' },
+  { key: 'selfEmployedOk', label: 'OK with self-employed commission-only' },
+  { key: 'salesYears', label: 'Years in sales' },
+  { key: 'salesBackground', label: 'Sales background' },
+  { key: 'commissionOnly', label: 'Worked commission-only before' },
+  { key: 'hoursPerWeek', label: 'Hours per week available' },
+  { key: 'startDate', label: 'Could start' },
 ]
 
 const corsHeaders = {
@@ -158,14 +168,20 @@ export async function POST(req: NextRequest) {
   lead.submittedAt = new Date().toISOString()
   lead.ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
 
-  const subjectService =
-    lead.service || lead.partnerType || lead.financeType || 'General enquiry'
+  // A job application is not a sales lead. Tagging it separately keeps the
+  // inbox filterable — applications and leads have different owners and
+  // different response times.
+  const isApplication = lead.source === 'CareersPage'
+
+  const subjectService = isApplication
+    ? lead.roleType || 'Sales role'
+    : lead.service || lead.partnerType || lead.financeType || 'General enquiry'
   const subjectName = lead.name || lead.businessName || 'Unknown'
 
   // Flag the hot ones in the subject line so you can triage from the inbox.
   const hot =
     lead.contractEndDate === 'OutOfContract' || lead.contractEndDate === '0-3m'
-  const prefix = hot ? '[HOT LEAD]' : '[Lead]'
+  const prefix = isApplication ? '[APPLICATION]' : hot ? '[HOT LEAD]' : '[Lead]'
 
   const resend = new Resend(process.env.RESEND_API_KEY)
   const { error: resendError } = await resend.emails.send({

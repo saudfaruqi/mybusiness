@@ -21,7 +21,7 @@ import {
   type TradeSection,
 } from '../../lib/trades'
 import { relatedFor } from '../../lib/internal-links'
-import { SITE } from '../../lib/site'
+import { SITE, OG_IMAGE } from '../../lib/site'
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema'
 import { slugify } from '../../lib/posts'
 
@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: trade.description,
     alternates: { canonical: url },
     openGraph: {
+    images: [OG_IMAGE],
       title: trade.title,
       description: trade.description,
       url,

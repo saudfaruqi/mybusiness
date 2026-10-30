@@ -34,6 +34,12 @@ export const organisationSchema = {
       "@type": "ProfessionalService",
       "@id": ORG_ID,
       name: SITE.name,
+      // Google treats "mybusinessdeals" as a misspelling of "my business
+      // deals" and rewrites the query. alternateName is the documented way to
+      // tell it the closed-up form and the spaced form are the same entity —
+      // which also reconciles the site with the Google Business Profile, where
+      // the business is listed as "My Business Deals".
+      alternateName: [...SITE.alternateNames],
       legalName: SITE.legalName,
       url: SITE.url,
       logo: {
@@ -43,7 +49,14 @@ export const organisationSchema = {
       description: `Independent UK broker comparing business energy, insurance, waste collection and broadband from ${SUPPLIER_COUNT}+ suppliers.`,
       telephone: SITE.phoneE164,
       email: SITE.email,
-      identifier: SITE.companiesHouseNumber,
+      // A bare string identifier tells Google nothing about what the number
+      // is. PropertyValue names the register, which is what lets it bind this
+      // entity to the correct Companies House record instead of guessing.
+      identifier: {
+        "@type": "PropertyValue",
+        name: "Companies House company number",
+        value: SITE.companiesHouseNumber,
+      },
       ...(hasCompleteAddress
         ? {
             address: {
@@ -90,7 +103,15 @@ export const organisationSchema = {
         "Business insurance",
         "Business broadband and leased lines",
       ],
-      sameAs: Object.values(SITE.social).filter(isFilled),
+      // Social profiles alone don't disambiguate a company — anyone can make
+      // those. The Companies House and Trustpilot records are what pin this
+      // name to a specific legal entity, so they belong in sameAs too.
+      // Empty values are still filtered out, so the Google Business Profile
+      // link starts contributing automatically once site.ts has it.
+      sameAs: [
+        ...Object.values(SITE.social),
+        ...Object.values(SITE.authorityProfiles),
+      ].filter(isFilled),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Business utility comparison",

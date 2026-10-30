@@ -48,6 +48,7 @@ const navStructure = [
     dropdown: [
       { name: 'About', path: '/about' },
       { name: 'Where we work', path: '/locations' },
+      { name: 'Careers', path: '/careers' },
       { name: 'Contact', path: '/contact' },
     ]
   },

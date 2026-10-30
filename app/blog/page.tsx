@@ -1,5 +1,6 @@
 // app/blog/page.tsx  (server component)
 import type { Metadata } from 'next'
+import { OG_IMAGE } from '../lib/site'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import {
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     'Straight-talking guides to UK business energy: current rates, contract renewals, deemed rates and how brokers are paid.',
   alternates: { canonical: `${SITE_URL}/blog/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Business Cost Guides | mybusinessdeals',
     description:
       'Guides to UK business energy rates, contracts and broker commission — from an independent, whole-of-market broker.',

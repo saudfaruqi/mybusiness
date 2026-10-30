@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer";
 import { SITE } from "./lib/site";
 import { organisationSchema } from "./lib/schema";
 import "./globals.css";
+import CookieConsent from "../components/CookieConsent";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,12 +50,13 @@ export const metadata: Metadata = {
     ],
   },
 
+  // Title, description and image are deliberately NOT set here. Next fills
+  // twitter:title / twitter:description from each page's own openGraph, and
+  // the image comes from app/twitter-image.png. Setting them site-wide made
+  // 76 pages share the homepage's text when posted on X / LinkedIn
+  // (found in the 22 Oct 2026 crawl).
   twitter: {
     card: "summary_large_image",
-    title: "Compare Business Energy, Insurance, Waste & Broadband",
-    description:
-      "Independent UK utility broker. Whole-of-market comparison, one named advisor, no call centre.",
-    images: ["/og-image.png"],
     creator: "@mybusinessdeals",
     site: "@mybusinessdeals",
   },
@@ -117,6 +119,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

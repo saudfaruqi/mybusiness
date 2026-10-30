@@ -13,7 +13,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Zap, Shield, Recycle, Wifi, UserCheck, ScrollText, PhoneOff, ArrowRight, Check } from 'lucide-react'
-import { SITE, SUPPLIER_COUNT } from '../lib/site'
+import { SITE, SUPPLIER_COUNT, OG_IMAGE } from '../lib/site'
 import { serviceSchema, breadcrumbSchema } from '../lib/schema'
 
 const PATH = '/services'
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     `One independent UK broker for business energy, insurance, waste and broadband. Whole-of-market comparison from ${SUPPLIER_COUNT}+ suppliers.`,
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'One Broker for Every Business Utility | mybusinessdeals',
     description:
       `Compare business energy, insurance, waste and broadband in one place. Independent, whole-of-market, paid by suppliers — never by you.`,

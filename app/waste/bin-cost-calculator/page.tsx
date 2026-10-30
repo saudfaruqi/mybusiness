@@ -11,7 +11,7 @@ import { ChevronRight } from 'lucide-react'
 import BinCostCalculator from '../../../components/calculators/BinCostCalculator'
 import RelatedLinks from '../../../components/RelatedLinks'
 import { SERVICES, binHub, tradesHub, guideLink } from '../../lib/internal-links'
-import { SITE } from '../../lib/site'
+import { SITE, OG_IMAGE } from '../../lib/site'
 import { breadcrumbSchema, faqSchema } from '../../lib/schema'
 
 const PATH = '/waste/bin-cost-calculator'
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     'Work out what your commercial bin collections cost per year, and whether you are paying to move empty space. Free UK bin lift cost calculator.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Commercial Waste Cost Calculator | mybusinessdeals',
     description:
       'Calculate your annual commercial waste collection cost and check whether your bin size and frequency are right-sized.',

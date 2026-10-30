@@ -22,12 +22,14 @@ import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { SITE } from '../app/lib/site'
+import { CookieSettingsLink } from './CookieConsent'
 
 const quickLinks = [
   { name: 'Home', path: '/' },
   { name: 'About us', path: '/about' },
   { name: 'Blog', path: '/blog' },
   { name: 'Partner programme', path: '/partner' },
+  { name: 'Careers', path: '/careers' },
   { name: 'Contact', path: '/contact' },
   { name: 'Complaints procedure', path: '/complaints' },
   { name: 'Privacy policy', path: '/privacy' },
@@ -120,6 +122,9 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsLink className="text-left text-sm text-white/70 hover:text-[#2A80E8] transition-colors duration-200" />
+              </li>
             </ul>
           </nav>
 
@@ -181,7 +186,6 @@ export function Footer() {
 
         {/* Trust & compliance block */}
         <div className="border-t border-white/10 pt-6 space-y-3">
-
           <p className="text-xs text-white/30 pt-2">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>

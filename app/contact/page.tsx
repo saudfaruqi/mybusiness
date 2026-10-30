@@ -9,7 +9,7 @@
 
 import type { Metadata } from 'next'
 import ContactClient from './ContactClient'
-import { SITE } from './../lib/site'
+import { SITE, OG_IMAGE } from './../lib/site'
 import { breadcrumbSchema } from './../lib/schema'
 
 const PATH = '/contact'
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     'Get in touch with mybusinessdeals for business energy, insurance, waste or broadband comparisons. Call, WhatsApp, or request a callback — same-day response.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Contact mybusinessdeals',
     description:
       'Get in touch for business energy, insurance, waste or broadband comparisons. Call, WhatsApp, or request a callback.',

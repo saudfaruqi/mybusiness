@@ -61,6 +61,24 @@
  * This file mirrors the contract in app/api/submit-lead/route.ts — the same
  * field list, the same honeypot, the same HTML escaping. If you add a field
  * to LeadPayload, add it to LEAD_FIELDS in both places.
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * CV ATTACHMENTS (/careers/, added 12 Oct 2026)
+ *
+ * The careers form may send an optional file part named `cv`. It is checked
+ * here — size, then type by its first bytes rather than its extension or the
+ * browser's claimed MIME type, both of which the sender controls — and then
+ * attached to the [APPLICATION] email as a real attachment. Nothing is written
+ * to disk beyond PHP's own temporary upload file, which PHP deletes itself at
+ * the end of the request. No CV is ever stored on the web server.
+ *
+ * Applications (source = CareersPage) must also include an email address.
+ * Sales leads still only need an email OR a phone number.
+ *
+ * Host limit to check once in hPanel -> PHP Configuration:
+ *   upload_max_filesize >= 5M   and   post_max_size >= 8M
+ * If the host is set lower, the endpoint detects it and tells the applicant
+ * the real limit instead of failing with a vague error.
  */
 
 declare(strict_types=1);
@@ -111,6 +129,22 @@ function logError(string $msg): void
 // but if either is missing, an unguarded call is a FATAL error and the
 // endpoint returns an empty body. The form would then fail silently, which
 // is exactly the failure mode this file exists to fix. So: guard both.
+
+/** "8M" / "2G" / "512K" from php.ini, as bytes. 0 means unlimited/unknown. */
+function mbd_ini_bytes(string $v): int
+{
+    $v = trim($v);
+    if ($v === '' || $v === '-1') return 0;
+    $n = (int)$v;
+    switch (strtoupper(substr($v, -1))) {
+        case 'G': $n *= 1024;
+        // fall through
+        case 'M': $n *= 1024;
+        // fall through
+        case 'K': $n *= 1024;
+    }
+    return $n;
+}
 
 function mbd_cut(string $s, int $len): string
 {
@@ -198,8 +232,23 @@ function mbd_smtp_send(array $o): array
     if ($code($r) !== 354) { fclose($fp); return [false, 'DATA refused: ' . trim($r)]; }
 
     // Dot-stuffing: a line consisting of a single "." would end the message early.
-    $body = preg_replace('/^\./m', '..', $o['message']);
-    fwrite($fp, $body . "\r\n.\r\n");
+    $body = preg_replace('/^\./m', '..', $o['message']) . "\r\n.\r\n";
+
+    // Write in a loop. One fwrite() was fine for a few KB of text, but on an
+    // SSL socket a large write can return having sent only part of the
+    // buffer. With a multi-megabyte CV attached that truncates the message,
+    // the server waits for the rest, and the send times out with nothing
+    // logged except "message rejected".
+    $len = strlen($body);
+    $off = 0;
+    while ($off < $len) {
+        $n = @fwrite($fp, substr($body, $off, 8192));
+        if ($n === false || $n === 0) {
+            fclose($fp);
+            return [false, "write failed after {$off} of {$len} bytes"];
+        }
+        $off += $n;
+    }
     $r = $read();
     if ($code($r) !== 250) { fclose($fp); return [false, 'message rejected: ' . trim($r)]; }
 
@@ -252,6 +301,14 @@ if (empty($data)) {
 }
 
 if (empty($data)) {
+    // When a request is bigger than post_max_size, PHP discards the WHOLE
+    // body — fields and file — before this script runs, so it looks like an
+    // empty submission. Tell the applicant what actually happened.
+    $postMax = mbd_ini_bytes((string)ini_get('post_max_size'));
+    $sentLen = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    if ($postMax > 0 && $sentLen > $postMax) {
+        respond(false, 'That file is too large to send. Please apply without the CV and email it to us instead.', 413);
+    }
     respond(false, 'No data received', 400);
 }
 
@@ -289,6 +346,10 @@ $LEAD_FIELDS = [
     'coverNeeded', 'insProvider', 'renewalDate', 'turnover', 'employees',
     'broadbandType', 'broadbandNotes', 'currentSpeed',
     'partnerType', 'clientsRange', 'website2',
+    // Careers (/careers/) — keep in sync with LeadPayload and route.ts.
+    'roleType', 'ukBased', 'rightToWork', 'selfEmployedOk',
+    'salesYears', 'salesBackground', 'commissionOnly',
+    'hoursPerWeek', 'startDate',
 ];
 
 $clean = [];
@@ -321,6 +382,74 @@ if (!empty($clean['email']) && !filter_var($clean['email'], FILTER_VALIDATE_EMAI
     respond(false, 'That email address does not look right.', 400);
 }
 
+// A job application is not a sales lead. They have different owners and
+// different response times, so they get a different subject line and can be
+// filtered apart in the inbox — and they must carry an email address, because
+// that is where interview details and the contractor agreement get sent.
+$isApplication = ($clean['source'] ?? '') === 'CareersPage';
+
+if ($isApplication && empty($clean['email'])) {
+    respond(false, 'Please add your email address.', 400);
+}
+
+// ─── Optional CV ─────────────────────────────────────────────────────────────
+// Must match CV_MAX_BYTES in app/lib/submitLead.ts.
+$CV_MAX_BYTES = 5 * 1024 * 1024;
+$cv = null;
+
+if ($isApplication && isset($_FILES['cv']) && is_array($_FILES['cv'])
+    && (int)($_FILES['cv']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+
+    $f = $_FILES['cv'];
+    $err = (int)$f['error'];
+
+    // The real ceiling is whichever is lower: our 5 MB, or the host's
+    // upload_max_filesize. Quote that number, not a guess.
+    $hostMax = mbd_ini_bytes((string)ini_get('upload_max_filesize'));
+    $limit = ($hostMax > 0) ? min($CV_MAX_BYTES, $hostMax) : $CV_MAX_BYTES;
+    $limitMb = rtrim(rtrim(number_format($limit / 1048576, 1), '0'), '.');
+
+    if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE
+        || (int)$f['size'] > $limit) {
+        respond(false, "That CV is over {$limitMb} MB. Please send a smaller file, or apply without it and email it to us.", 400);
+    }
+    if ($err !== UPLOAD_ERR_OK || !is_uploaded_file((string)$f['tmp_name'])) {
+        logError('CV upload failed, PHP upload error ' . $err);
+        respond(false, 'Your CV did not upload properly. Please try again, or apply without it.', 400);
+    }
+
+    $bytes = (string)file_get_contents((string)$f['tmp_name']);
+
+    // Identify the file by its first bytes. The extension and the browser's
+    // Content-Type are both whatever the sender says they are.
+    $ext = '';
+    $mime = '';
+    if (strncmp($bytes, '%PDF', 4) === 0) {
+        $ext = 'pdf';  $mime = 'application/pdf';
+    } elseif (strncmp($bytes, "PK\x03\x04", 4) === 0 && strpos($bytes, 'word/') !== false) {
+        // .docx is a zip; the word/ folder separates it from any other zip.
+        $ext = 'docx'; $mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    } elseif (strncmp($bytes, "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1", 8) === 0) {
+        $ext = 'doc';  $mime = 'application/msword';
+    } else {
+        respond(false, 'Please upload your CV as a PDF or Word document.', 400);
+    }
+
+    // Name the attachment after the applicant so it is findable in the inbox:
+    // "CV - Jane Smith.pdf". Only plain characters survive; anything else is
+    // dropped rather than encoded, so the header can never be malformed.
+    $who = $clean['fullName'] ?? $clean['name'] ?? 'Applicant';
+    $safe = trim((string)preg_replace('/[^A-Za-z0-9 ._-]/', '', $who));
+    $safe = $safe !== '' ? mbd_cut($safe, 60) : 'Applicant';
+
+    $cv = [
+        'name'  => "CV - {$safe}.{$ext}",
+        'mime'  => $mime,
+        'data'  => $bytes,
+        'kb'    => (int)ceil(strlen($bytes) / 1024),
+    ];
+}
+
 // ─── Build the notification email ────────────────────────────────────────────
 // Every value is escaped. Without this, anyone could submit HTML — including
 // a link — that renders inside an email arriving from your own domain. That
@@ -351,6 +480,12 @@ $LABELS = [
     'broadbandType' => 'Connection type', 'broadbandNotes' => 'Notes',
     'currentSpeed' => 'Current speed',
     'partnerType' => 'Partner type', 'clientsRange' => 'Client volume',
+    'roleType' => 'Role applied for', 'ukBased' => 'UK based',
+    'rightToWork' => 'Right to work in the UK',
+    'selfEmployedOk' => 'OK with self-employed commission-only',
+    'salesYears' => 'Years in sales', 'salesBackground' => 'Sales background',
+    'commissionOnly' => 'Worked commission-only before',
+    'hoursPerWeek' => 'Hours per week available', 'startDate' => 'Could start',
 ];
 
 $rows = ''; $plain = '';
@@ -365,9 +500,28 @@ foreach ($clean as $k => $v) {
     $plain .= $label . ': ' . $v . "\n";
 }
 
+if ($isApplication) {
+    $cvLine = $cv ? "Attached - {$cv['name']} ({$cv['kb']} KB)" : 'Not provided';
+    $rows .= '<tr>'
+        . '<td style="padding:8px 12px;border-bottom:1px solid #E4E8EF;color:#4A4A5E;'
+        . 'font-size:13px;white-space:nowrap;vertical-align:top">CV</td>'
+        . '<td style="padding:8px 12px;border-bottom:1px solid #E4E8EF;color:#1A1A2E;'
+        . 'font-size:13px;font-weight:600">' . esc($cvLine) . '</td>'
+        . '</tr>';
+    $plain .= 'CV: ' . $cvLine . "\n";
+}
+
 $who = $clean['businessName'] ?? $clean['name'] ?? $clean['fullName'] ?? 'New enquiry';
-$subject = 'New lead: ' . mbd_cut($who, 60)
-    . (isset($clean['source']) ? ' (' . mbd_cut($clean['source'], 30) . ')' : '');
+
+// $isApplication is set above, alongside the CV checks.
+if ($isApplication) {
+    $applicantName = $clean['fullName'] ?? $clean['name'] ?? 'Applicant';
+    $subject = '[APPLICATION] ' . mbd_cut($clean['roleType'] ?? 'Sales role', 40)
+        . ' - ' . mbd_cut($applicantName, 60);
+} else {
+    $subject = 'New lead: ' . mbd_cut($who, 60)
+        . (isset($clean['source']) ? ' (' . mbd_cut($clean['source'], 30) . ')' : '');
+}
 
 $html = '<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px">'
     . '<div style="background:#0057C2;color:#fff;padding:18px 20px">'
@@ -384,26 +538,13 @@ $plainBody = "New lead from the mybusinessdeals website\n"
     . str_repeat('-', 44) . "\n" . $plain
     . str_repeat('-', 44) . "\nSubmitted " . gmdate('d M Y H:i') . " UTC from {$ip}\n";
 
-// ─── Assemble a multipart/alternative message ────────────────────────────────
+// ─── Assemble the message ────────────────────────────────────────────────────
 // Plain text first, HTML second — mail clients render the last part they
-// understand, and a text part keeps spam filters happy.
+// understand, and a text part keeps spam filters happy. With a CV, that pair
+// is wrapped in multipart/mixed alongside the attachment.
 $boundary = 'mbd_' . bin2hex(random_bytes(12));
-$headers = [
-    'From: ' . mbd_header_encode($FROM_NAME) . ' <' . $FROM_EMAIL . '>',
-    'To: ' . $NOTIFY_EMAIL,
-    'Subject: ' . mbd_header_encode($subject),
-    'Date: ' . date('r'),
-    'Message-ID: <' . bin2hex(random_bytes(10)) . '@'
-        . ($_SERVER['SERVER_NAME'] ?? 'localhost') . '>',
-    'MIME-Version: 1.0',
-    'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
-];
-if (!empty($clean['email'])) {
-    // Hitting reply should go straight to the enquirer.
-    $headers[] = 'Reply-To: ' . $clean['email'];
-}
 
-$mimeBody = "--{$boundary}\r\n"
+$altBody = "--{$boundary}\r\n"
     . "Content-Type: text/plain; charset=UTF-8\r\n"
     . "Content-Transfer-Encoding: 8bit\r\n\r\n"
     . $plainBody . "\r\n"
@@ -412,6 +553,38 @@ $mimeBody = "--{$boundary}\r\n"
     . "Content-Transfer-Encoding: 8bit\r\n\r\n"
     . $html . "\r\n"
     . "--{$boundary}--\r\n";
+
+if ($cv) {
+    $mixed = 'mbdm_' . bin2hex(random_bytes(12));
+    $contentType = 'multipart/mixed; boundary="' . $mixed . '"';
+    $mimeBody = "--{$mixed}\r\n"
+        . 'Content-Type: multipart/alternative; boundary="' . $boundary . "\"\r\n\r\n"
+        . $altBody . "\r\n"
+        . "--{$mixed}\r\n"
+        . 'Content-Type: ' . $cv['mime'] . '; name="' . $cv['name'] . "\"\r\n"
+        . "Content-Transfer-Encoding: base64\r\n"
+        . 'Content-Disposition: attachment; filename="' . $cv['name'] . "\"\r\n\r\n"
+        . chunk_split(base64_encode($cv['data']), 76, "\r\n")
+        . "--{$mixed}--\r\n";
+} else {
+    $contentType = 'multipart/alternative; boundary="' . $boundary . '"';
+    $mimeBody = $altBody;
+}
+
+$headers = [
+    'From: ' . mbd_header_encode($FROM_NAME) . ' <' . $FROM_EMAIL . '>',
+    'To: ' . $NOTIFY_EMAIL,
+    'Subject: ' . mbd_header_encode($subject),
+    'Date: ' . date('r'),
+    'Message-ID: <' . bin2hex(random_bytes(10)) . '@'
+        . ($_SERVER['SERVER_NAME'] ?? 'localhost') . '>',
+    'MIME-Version: 1.0',
+    'Content-Type: ' . $contentType,
+];
+if (!empty($clean['email'])) {
+    // Hitting reply should go straight to the enquirer.
+    $headers[] = 'Reply-To: ' . $clean['email'];
+}
 
 $message = implode("\r\n", $headers) . "\r\n\r\n" . $mimeBody;
 

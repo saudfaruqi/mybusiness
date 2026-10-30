@@ -21,7 +21,7 @@
 
 import type { Metadata } from 'next'
 import EnergyClient from './EnergyClient'
-import { SITE } from './../lib/site'
+import { SITE, OG_IMAGE } from './../lib/site'
 import { serviceSchema, breadcrumbSchema, faqSchema } from './../lib/schema'
 import { ENERGY_FAQS } from './../lib/faqs'
 
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     'Compare business gas and electricity rates from 30+ UK suppliers. Independent whole-of-market broker.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Compare Business Energy Rates | mybusinessdeals',
     description:
       'Compare business gas and electricity rates from 30+ UK suppliers. Independent whole-of-market broker.',

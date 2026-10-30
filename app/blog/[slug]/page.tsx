@@ -4,6 +4,7 @@
 // types from `Promise<{ slug: string }>` to `{ slug: string }` and remove `await`.
 
 import type { Metadata } from 'next'
+import { OG_IMAGE } from '../../lib/site'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ChevronRight } from 'lucide-react'
@@ -38,7 +39,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     // Plain title strings run through the root layout's "%s | mybusinessdeals"
     // template — do not append the suffix here or it renders twice.
-    title: post.title,
+    // seoTitle (when set) is the short form for Google; the page's H1 keeps
+    // the full headline.
+    title: post.seoTitle ?? post.title,
     description: post.description,
     alternates: { canonical: url },
     openGraph: {
@@ -48,11 +51,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       type: 'article',
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
-      ...(post.coverImage ? { images: [{ url: `${SITE_URL}${post.coverImage}` }] } : {}),
+      images: post.coverImage ? [{ url: `${SITE_URL}${post.coverImage}` }] : [OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title: post.seoTitle ?? post.title,
       description: post.description,
     },
   }

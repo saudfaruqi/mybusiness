@@ -31,7 +31,12 @@ const quickFacts = [
 const story = [
   "mybusinessdeals was built by people who'd been there — business owners who'd spent too long overpaying for energy, and scrambling for insurance quotes. We thought: there has to be a better way.",
   "So we built it. A single platform where UK businesses can compare energy, insurance, waste collection, and broadband — all in one place, all without the hassle. No jargon. No hard sell. Just better deals, sorted fast.",
-  "We work with a handpicked network of trusted UK suppliers and lenders. Every option on our platform has been vetted — because your time is precious and you deserve options you can actually trust.",
+  // "and lenders" removed Sept 2026. Google's AI Overview read that one word
+  // and generated a fifth service line — "Finance: connects businesses with
+  // vetted lenders and funding options" — attributed to this site. Business
+  // finance is not an activated line, and /privacy/ and /terms/ both state we
+  // are not a lender. Do not reintroduce the word outside those disclaimers.
+  "We work with a handpicked network of trusted UK suppliers. Every option on our platform has been vetted — because your time is precious and you deserve options you can actually trust.",
   "We're based in the UK, working with UK businesses every day. And we're proud of every deal we help secure.",
 ]
 

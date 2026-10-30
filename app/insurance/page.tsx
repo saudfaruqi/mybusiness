@@ -21,7 +21,7 @@
 
 import type { Metadata } from 'next'
 import InsuranceClient from './InsuranceClient'
-import { SITE } from './../lib/site'
+import { SITE, OG_IMAGE } from './../lib/site'
 import { serviceSchema, breadcrumbSchema, faqSchema } from './../lib/schema'
 import { INSURANCE_FAQS } from './../lib/faqs'
 
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     'Compare business insurance quotes \u2014 public liability, employers liability, professional indemnity, fleet, property and cyber cover from UK insurers.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Compare Business Insurance | mybusinessdeals',
     description:
       'Compare business insurance quotes \u2014 public liability, employers liability, professional indemnity, fleet, property and cyber cover from UK insurers.',

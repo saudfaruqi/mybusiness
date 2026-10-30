@@ -1,8 +1,19 @@
 node_modules
 .next
-.env
-out.env*
+
+# Build output — rebuilt on every deploy, never committed.
+out
+
+# Secrets. Was "out.env*" on one line (two entries run together), which
+# ignored neither the build folder nor .env files.
+.env*
 !.env.example
+
+# Server-side mail config lives above public_html, never in the repo.
 public/api/config.php
+public/api/mbd-config.php
 public/api/lead-errors.log
-site.zip
+
+# Local archives and macOS clutter.
+*.zip
+.DS_Store

@@ -1,0 +1,170 @@
+# public/.htaccess
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# Apache / LiteSpeed config for a Next.js static export on Hostinger.
+#
+# Because this file lives in public/, `next build` copies it to out/.htaccess
+# on every build, so the rules travel with the deploy instead of living only
+# on the server where nobody can see them.
+#
+# BACK UP THE EXISTING FILE FIRST. Rename the current .htaccess on the server
+# to .htaccess.backup before uploading this one. A bad .htaccess takes the
+# whole site down, and the current one is setting headers this does not know
+# about.
+#
+# ─── WHAT THIS FIXES ─────────────────────────────────────────────────────────
+#
+# 1. /manifest.webmanifest was 301-redirecting to /manifest.webmanifest/
+#    A trailing-slash rewrite was firing on real files because it had no
+#    "does this file exist" guard. Rule order below puts the -f / -d checks
+#    first, so existing files are always served as-is.
+#
+# 2. .webmanifest and .js were being served with the wrong Content-Type.
+#    Combined with X-Content-Type-Options: nosniff, the browser refuses to
+#    execute them. Explicit MIME types below.
+#
+# 3. The CSP was delivered report-only with no report-to, which means it did
+#    nothing at all. See the note in the headers section.
+#
+# NOTE: none of this fixes missing files. If /_next/ is 404ing, the directory
+# is not on the server — upload it. This config cannot serve what is not there.
+
+# ─── MIME types ──────────────────────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType application/javascript            .js .mjs
+  AddType text/css                          .css
+  AddType application/manifest+json         .webmanifest
+  AddType application/json                  .json
+  AddType image/svg+xml                     .svg
+  AddType image/webp                        .webp
+  AddType image/avif                        .avif
+  AddType font/woff2                        .woff2
+  AddType font/woff                         .woff
+  AddType application/pdf                   .pdf
+  AddType text/xml                          .xml
+  AddType text/plain                        .txt
+</IfModule>
+
+# ─── Compression ─────────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/manifest+json image/svg+xml
+</IfModule>
+
+# ─── Caching ─────────────────────────────────────────────────────────────────
+# Everything under /_next/static/ has a content hash in the filename, so it is
+# safe to cache forever — a change produces a new filename. HTML must not be
+# cached hard or visitors keep seeing the previous deploy.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|mjs|css|woff2?|png|jpe?g|gif|svg|webp|avif|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt|webmanifest|json)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Keep these — they are worth having and cost nothing.
+  Header set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # CSP.
+  #
+  # The current server sends this report-only with no report-to directive,
+  # which means the browser ignores it entirely — you have the console noise
+  # of a CSP with none of the protection. Two honest options:
+  #
+  #   a) Delete it. No worse than today, and the console goes quiet.
+  #   b) Enforce it, as below.
+  #
+  # This is option (b), adjusted to what the site actually loads. Next's
+  # hydration needs inline scripts, so 'unsafe-inline' is unavoidable without
+  # nonces (which a static export cannot generate per-request). 'unsafe-eval'
+  # is NOT needed and has been dropped. connect-src allows the Google Sheet
+  # webhook and same-origin form posts.
+  #
+  # Google Analytics 4 (added 30 Oct 2026): www.googletagmanager.com in
+  # script-src and the GA collection hosts in connect-src. GA only loads after
+  # the visitor accepts analytics on the cookie banner.
+  #
+  # TEST THIS ON ONE PAGE BEFORE TRUSTING IT. If anything breaks, comment the
+  # line out — a broken CSP silently disables working features.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://api.resend.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# ─── Routing ─────────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 0a. One host only (added 30 Oct 2026). The bare domain served a full
+  #     duplicate of the site; send it, permanently, to www.
+  RewriteCond %{HTTP_HOST} ^mybusinessdeals\.co\.uk$ [NC]
+  RewriteRule ^(.*)$ https://www.mybusinessdeals.co.uk/$1 [R=301,L]
+
+  # 0c. Old author page (added 30 Oct 2026). /authors/mohammed-ali/ existed
+  #     on an earlier build and Search Console still reports it as a 404.
+  #     Send it, and anything else under /authors/, to the About page.
+  RewriteRule ^authors(/.*)?$ https://www.mybusinessdeals.co.uk/about/ [R=301,L]
+
+  # 0b. Never serve deploy leftovers (added 30 Oct 2026). Extracting a build
+  #     over the old one in File Manager left renamed copies such as
+  #     contact.5603/ and blog.5315/ (old pages, old hours), the uploaded
+  #     build archive, and macOS .DS_Store files. All return 404. These rules
+  #     sit above rule 1 because rule 1 serves anything that exists.
+  RewriteRule ^[a-z0-9_-]+\.[0-9]+(/|$) - [R=404,L]
+  RewriteRule \.(zip|tar|gz|tgz|rar|7z|bak|sql)$ - [R=404,L]
+  RewriteRule (^|/)\.DS_Store$ - [R=404,L]
+  RewriteRule ^hta_backup$ - [R=404,L]
+
+  # 1. NEVER touch anything that exists. This guard is what was missing.
+  #    Files under /_next/, images, the PHP endpoint, sitemap.xml, robots.txt
+  #    and manifest.webmanifest all get served directly, with no redirect.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 2. Let the PHP lead endpoint run untouched.
+  RewriteRule ^api/submit-lead\.php$ - [L]
+
+  # 3. The Next.js API route does not exist in a static export. Without this
+  #    rule, /api/submit-lead gets a trailing slash added by rule 4, becomes a
+  #    directory request, and returns 403 from Options -Indexes. That produced
+  #    a confusing "403 Forbidden" in the console on a request that had
+  #    already been handled correctly by the .php endpoint. Fail cleanly.
+  RewriteRule ^api/submit-lead/?$ - [R=404,L]
+
+  # 4. next.config.js sets trailingSlash: true, so every page is exported as
+  #    <path>/index.html. Serve it when the directory form is requested.
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  # 5. Add the trailing slash for extension-less paths only — never for a
+  #    request that has a file extension. This is the rule that was rewriting
+  #    manifest.webmanifest.
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+# ─── 404 ─────────────────────────────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ─── Protect the endpoint's config and log ───────────────────────────────────
+# config.php holds the Resend API key; lead-errors.log may contain enquiry
+# details. Neither should ever be readable over HTTP.
+<FilesMatch "^(config\.php|config\.sample\.php|lead-errors\.log)$">
+  Require all denied
+</FilesMatch>
+
+# Belt and braces for older servers that ignore Require.
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^(config\.php|config\.sample\.php|lead-errors\.log)$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+Options -Indexes

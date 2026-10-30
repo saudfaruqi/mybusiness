@@ -4,6 +4,7 @@
 // types from `Promise<{ category: string }>` to `{ category: string }` and remove `await`.
 
 import type { Metadata } from 'next'
+import { OG_IMAGE } from '../../../lib/site'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChevronRight } from 'lucide-react'
@@ -28,7 +29,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!cat) return {}
   const url = `${SITE_URL}/blog/category/${category}/`
   return {
-    title: `${cat.name} | mybusinessdeals`,
+    // Bare category name — NOT `${cat.name} | mybusinessdeals`.
+    //
+    // app/layout.tsx declares `title: { template: "%s | mybusinessdeals" }`,
+    // so Next appends the brand to whatever a page returns. Adding it here
+    // too produced "Guides | mybusinessdeals | mybusinessdeals" live on
+    // every one of these five pages. The template does it; the page must not.
+    title: cat.name,
     description: cat.description,
     alternates: { canonical: url },
     // NOINDEX, FOLLOW — deliberate.
@@ -38,12 +45,25 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     // site-wide quality assessment while ranking for nothing.
     //
     // `follow` is kept so they still pass crawl equity through to the posts.
-    // They are also excluded from the sitemap (see lib/posts.ts).
+    //
+    // They are excluded from sitemap.xml by NOINDEXED_PREFIXES in
+    // app/sitemap.ts. Until October 2026 this comment claimed lib/posts.ts
+    // handled that; it did not, blogSitemapEntries() emitted them anyway,
+    // and Search Console reported five pages "Excluded by 'noindex' tag"
+    // because we were submitting URLs we had asked it to ignore.
     //
     // FLIP THIS BACK when a category has 5+ posts AND a real 300+ word
-    // intro written for it — then also re-add it to blogSitemapEntries().
+    // intro written for it — and remove the prefix from NOINDEXED_PREFIXES
+    // in app/sitemap.ts in the SAME commit. Changing one without the other
+    // is what caused the bug above.
     robots: { index: false, follow: true },
-    openGraph: { title: `${cat.name} | mybusinessdeals`, description: cat.description, url, type: 'website' },
+    openGraph: {
+    images: [OG_IMAGE],
+      title: `${cat.name} | mybusinessdeals`,
+      description: cat.description,
+      url,
+      type: 'website',
+    },
   }
 }
 

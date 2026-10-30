@@ -19,7 +19,7 @@ import RelatedLinks from '../../../components/RelatedLinks'
 import LeadCaptureBanner from '../../../components/LeadCaptureBanner'
 import { getAllCoverSlugs, getCoverBySlug, getRelatedCovers } from '../../lib/covers'
 import { SERVICES, tradeLink, guideLink } from '../../lib/internal-links'
-import { SITE } from '../../lib/site'
+import { SITE, OG_IMAGE } from '../../lib/site'
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../lib/schema'
 import { slugify } from '../../lib/posts'
 
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: cover.description,
     alternates: { canonical: url },
     openGraph: {
+    images: [OG_IMAGE],
       title: cover.title,
       description: cover.description,
       url,

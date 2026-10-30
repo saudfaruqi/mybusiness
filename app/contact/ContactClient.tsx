@@ -22,13 +22,13 @@ const WHATSAPP_MESSAGE = "Hi, I'd like to find out more about a business deal."
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
 const contactCards = [
-  { icon: Phone, title: 'Call Us', desc: 'Mon–Fri, 9am–6pm', value: ' ', sub: '0161 470 2343', href: 'tel:01614702343' },
+  { icon: Phone, title: 'Call Us', desc: 'Mon–Fri, 9am–5pm', value: ' ', sub: '0161 470 2343', href: 'tel:01614702343' },
   { icon: MessageSquare, title: 'WhatsApp', desc: 'Usually reply within 30 mins', value: 'Open WhatsApp →', sub: 'Message us anytime', href: WHATSAPP_LINK },
-  { icon: Clock, title: 'Business Hours', desc: 'Same-day callback guaranteed', value: 'Mon–Fri, 9am–6pm', sub: "When we're available", href: null as string | null },
+  { icon: Clock, title: 'Business Hours', desc: 'Same-day callback guaranteed', value: 'Mon–Fri, 9am–5pm', sub: "When we're available", href: null as string | null },
 ]
 
 const services = ['Energy', 'Insurance', 'Waste Collection', 'Broadband', 'Not Sure — Help Me Choose']
-const times = ['Morning (9am–12pm)', 'Afternoon (12pm–3pm)', 'Late Afternoon (3pm–6pm)', 'Any Time']
+const times = ['Morning (9am–12pm)', 'Afternoon (12pm–3pm)', 'Late Afternoon (3pm–5pm)', 'Any Time']
 
 type ContactForm = {
   fullName: string
@@ -122,15 +122,15 @@ export default function ContactClient() {
         <div ref={heroRef} />
         <div className="absolute bottom-0 left-0 w-full h-[5px] bg-[#0057C2] z-20" />
         <div className="relative z-20 max-w-6xl mx-auto w-full pl-2 lg:pl-0 pt-24 text-center">
-          <h1 ref={h1Ref} className="text-4xl lg:text-7xl font-black text-black leading-[0.95] mb-8 tracking-tighter">
+          <h1 ref={h1Ref} className="text-4xl lg:text-7xl font-black text-white leading-[0.95] mb-8 tracking-tighter">
             Let's Find You<br />
             <span className="relative inline-block">
               A Better Deal.
               <span className="absolute -bottom-1 left-0 w-full h-[4px] bg-[#FFB547]" />
             </span>
           </h1>
-          <p ref={subRef} className="lg:text-sm text-base text-center font-bold mb-8 text-black/80 max-w-4xl mx-auto tracking-wide leading-relaxed">
-            Fill in the form and one of our team will be in touch within 2 hours. No obligation, no spam. Just honest advice.
+          <p ref={subRef} className="lg:text-sm text-base text-center font-bold mb-8 text-white/85 max-w-4xl mx-auto tracking-wide leading-relaxed">
+            Fill in the form and one of our team will be in touch within 2 hours during office hours (Mon–Fri, 9am–5pm). No obligation, no spam. Just honest advice.
           </p>
         </div>
       </section>

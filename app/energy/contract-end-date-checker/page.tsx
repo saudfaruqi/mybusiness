@@ -10,7 +10,7 @@ import { ChevronRight } from 'lucide-react'
 import ContractEndDateChecker from '../../../components/calculators/ContractEndDateChecker'
 import RelatedLinks from '../../../components/RelatedLinks'
 import { SERVICES, supplierHub, tradesHub, guideLink } from '../../lib/internal-links'
-import { SITE } from '../../lib/site'
+import { SITE, OG_IMAGE } from '../../lib/site'
 import { breadcrumbSchema, faqSchema } from '../../lib/schema'
 
 const PATH = '/energy/contract-end-date-checker'
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     'Check when your business energy switching window opens, when notice is due, and what rolling onto deemed rates would cost you. Free UK tool.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Business Energy Contract End Date Checker | mybusinessdeals',
     description:
       'Find out when you can switch business energy without a penalty, and what deemed rates would cost if you miss the window.',

@@ -85,7 +85,7 @@ export const SUPPLIERS: Supplier[] = [
   {
     slug: 'smartestenergy-business',
     name: 'SmartestEnergy Business',
-    title: 'SmartestEnergy Business: Contracts & Renewals',
+    title: 'SmartestEnergy Business Contracts',
     description:
       'How SmartestEnergy business contracts work for UK SMEs, who they suit, and how to compare them against the wider market.',
     relationship: 'Whole-of-market panel',

@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { getAllTrades } from '../lib/trades'
-import { SITE } from '../lib/site'
+import { SITE, OG_IMAGE } from '../lib/site'
 import { breadcrumbSchema, serviceSchema } from '../lib/schema'
 
 const PATH = '/trades'
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     'What your trade actually pays for energy, waste, insurance and broadband — and the cost drivers specific to your sector. Independent UK broker.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Business Costs by Trade | mybusinessdeals',
     description:
       'Energy, waste, insurance and connectivity costs broken down by trade — cafés, care homes, restaurants, salons, gyms, offices and more.',

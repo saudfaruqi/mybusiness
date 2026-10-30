@@ -11,7 +11,7 @@ import { ChevronRight } from 'lucide-react'
 import LeasedLineTcoCalculator from '../../../components/calculators/LeasedLineTcoCalculator'
 import RelatedLinks from '../../../components/RelatedLinks'
 import { SERVICES, tradesHub, guideLink } from '../../lib/internal-links'
-import { SITE } from '../../lib/site'
+import { SITE, OG_IMAGE } from '../../lib/site'
 import { breadcrumbSchema, faqSchema } from '../../lib/schema'
 
 const PATH = '/broadband/leased-line-cost-calculator'
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     'Compare a leased line against business broadband over 36 months, including installation and the real cost of downtime. Free UK calculator.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
+    images: [OG_IMAGE],
     title: 'Leased Line Cost Calculator | mybusinessdeals',
     description:
       'Work out whether a leased line is worth it for your business — 36-month total cost including install and downtime.',
