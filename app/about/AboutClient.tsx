@@ -203,7 +203,7 @@ export default function AboutClient() {
               const Icon = v.icon
               return (
                 <div key={i} className="group relative bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-[#0057C2] hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                  <span className="block text-6xl sm:text-7xl font-black text-[#E0ECFB] leading-none mb-4 select-none">0{i + 1}</span>
+                  <span className="block text-6xl sm:text-7xl font-black text-[#5E8FD6] leading-none mb-4 select-none">0{i + 1}</span>
                   <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-[#FFB547] group-hover:text-[#1A1A2E] text-[#0057C2]">
                     <Icon size={18} strokeWidth={2.2} />
                   </div>

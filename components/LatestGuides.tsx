@@ -57,7 +57,7 @@ export default function LatestGuides() {
               <p className="text-xs text-[#4A4A5E] leading-relaxed mb-4 line-clamp-3">
                 {post.description}
               </p>
-              <p className="text-[11px] text-[#8A8A9A] font-medium">
+              <p className="text-[11px] text-[#6B6B7B] font-medium">
                 {formatDate(post.publishedAt)} · {readingTime(post)} min read
               </p>
             </Link>

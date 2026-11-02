@@ -1,5 +1,6 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { SITE } from "./lib/site";
@@ -94,20 +95,25 @@ export const metadata: Metadata = {
   },
 };
 
+// Brand font, self-hosted: one variable file (weights 400 to 900, Latin
+// subset, 37 KB) served from this site. No request to Google Fonts.
+const dmSans = localFont({
+  src: "./fonts/DMSans-var.woff2",
+  weight: "100 1000",
+  style: "normal",
+  display: "swap",
+  variable: "--font-dm-sans",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={dmSans.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

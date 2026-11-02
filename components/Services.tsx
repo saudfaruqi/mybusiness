@@ -30,7 +30,7 @@ const services = [
     desc: 'Compare business gas and electricity rates from 30+ UK suppliers.',
     icon: Zap,
     href: '/energy',
-    accent: '#00A876',
+    accent: '#00805C',
     iconBg: '#ECFDF5',
   },
   {
@@ -46,7 +46,7 @@ const services = [
     desc: 'Cut commercial waste collection costs with a smarter contract.',
     icon: Recycle,
     href: '/waste',
-    accent: '#D9631A',
+    accent: '#B5500F',
     iconBg: '#FFF7ED',
   },
   {

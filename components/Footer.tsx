@@ -108,7 +108,7 @@ export function Footer() {
 
           {/* Quick links */}
           <nav aria-label="Footer">
-            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-white/40 mb-5">
+            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-white/60 mb-5">
               Quick links
             </h2>
             <ul className="space-y-2.5">
@@ -130,7 +130,7 @@ export function Footer() {
 
           {/* Services */}
           <nav aria-label="Services">
-            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-white/40 mb-5">
+            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-white/60 mb-5">
               Services
             </h2>
             <ul className="space-y-2.5">
@@ -154,7 +154,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-white/40 mb-5">
+            <h2 className="text-xs font-black uppercase tracking-[0.25em] text-white/60 mb-5">
               Contact
             </h2>
             <ul className="space-y-3">
@@ -186,7 +186,7 @@ export function Footer() {
 
         {/* Trust & compliance block */}
         <div className="border-t border-white/10 pt-6 space-y-3">
-          <p className="text-xs text-white/30 pt-2">
+          <p className="text-xs text-white/60 pt-2">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
         </div>

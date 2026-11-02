@@ -80,6 +80,24 @@ function loadAnalytics() {
   document.head.appendChild(s)
 }
 
+/** Loads GA on the visitor's first interaction, or 5 seconds after the page
+ *  has loaded, whichever comes first. Keeps the 178 KB tag off the critical
+ *  path (PageSpeed, 2 Nov 2026) while still counting virtually every visit. */
+function scheduleAnalytics() {
+  let done = false
+  const events = ['pointerdown', 'keydown', 'scroll', 'touchstart']
+  const go = () => {
+    if (done) return
+    done = true
+    events.forEach((e) => window.removeEventListener(e, go))
+    loadAnalytics()
+  }
+  events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }))
+  const later = () => window.setTimeout(go, 5000)
+  if (document.readyState === 'complete') later()
+  else window.addEventListener('load', later, { once: true })
+}
+
 function clearAnalyticsCookies() {
   const host = window.location.hostname.replace(/^www\./, '')
   document.cookie.split(';').forEach((c) => {
@@ -101,7 +119,7 @@ export default function CookieConsent() {
   useEffect(() => {
     const objected = hasObjected()
     setOff(objected)
-    if (!objected) loadAnalytics()
+    if (!objected) scheduleAnalytics()
 
     const show = () => {
       setOff(hasObjected())

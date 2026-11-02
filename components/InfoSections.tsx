@@ -106,7 +106,7 @@ export default function InfoSections() {
       <section id="how-it-works" className="py-16 sm:py-20 px-6" style={{ background: '#0057C2' }}>
         <div className="max-w-6xl mx-auto">
           <div className="mb-12 sm:mb-16">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/60 mb-3 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/85 mb-3 text-center">
               Process
             </p>
             <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-white">
@@ -119,7 +119,7 @@ export default function InfoSections() {
                 key={i}
                 className="group relative bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-[#FFB547] hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
-                <span className="block text-6xl sm:text-7xl font-black text-[#E0ECFB] leading-none mb-4 select-none">
+                <span className="block text-6xl sm:text-7xl font-black text-[#5E8FD6] leading-none mb-4 select-none">
                   {step.number}
                 </span>
                 <h3 className="font-bold text-base mb-3 tracking-tight text-[#1A1A2E]">

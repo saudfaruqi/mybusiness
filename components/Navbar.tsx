@@ -11,7 +11,6 @@
 
 import { useRef, useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 
@@ -149,12 +148,17 @@ export function Navbar() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[80px] flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="shrink-0" aria-label="mybusinessdeals home">
-            <Image
-              src="/logo1.png"
+            {/* WebP at 1.5x and 2x the displayed size (32px mobile, 40px desktop). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo1-436.webp"
+              srcSet="/logo1-305.webp 305w, /logo1-436.webp 436w"
+              sizes="(min-width: 1024px) 218px, 175px"
               alt="mybusinessdeals"
-              width={160}
-              height={40}
-              priority
+              width={436}
+              height={80}
+              fetchPriority="high"
+              decoding="async"
               className="h-8 lg:h-10 w-auto"
             />
           </Link>

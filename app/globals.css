@@ -9,12 +9,11 @@
     font-size: 16px !important;
   }
 
-/* Google Fonts import — add to top of file */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Serif+Display&display=swap');
-
-/* Ensure html/body inherit the font */
+/* DM Sans is self-hosted via next/font/local in app/layout.tsx (30 Oct /
+   2 Nov 2026). The old Google Fonts @import sat below other rules, so
+   browsers ignored it and DM Sans never loaded on the live site. */
 body {
-  font-family: 'DM Sans', ui-sans-serif, system-ui;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Prevent autofill background colour change */

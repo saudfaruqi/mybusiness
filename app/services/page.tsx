@@ -38,7 +38,7 @@ const services = [
     title: 'Business energy',
     href: '/energy',
     icon: Zap,
-    accent: '#00A876',
+    accent: '#00805C',
     iconBg: '#ECFDF5',
     blurb:
       'Compare business gas and electricity from 30+ UK suppliers, and get off deemed or out-of-contract rates before they cost you.',
@@ -58,7 +58,7 @@ const services = [
     title: 'Waste collection',
     href: '/waste',
     icon: Recycle,
-    accent: '#D9631A',
+    accent: '#B5500F',
     iconBg: '#FFF7ED',
     blurb:
       'Right-size your bins and collections so you stop paying for lifts you don’t need — with your Duty of Care handled correctly.',
@@ -242,7 +242,7 @@ export default function Page() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {steps.map(s => (
                 <div key={s.n} className="bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-[#FFB547]">
-                  <span className="block text-6xl font-black text-[#E0ECFB] leading-none mb-4 select-none">{s.n}</span>
+                  <span className="block text-6xl font-black text-[#5E8FD6] leading-none mb-4 select-none">{s.n}</span>
                   <h3 className="font-bold text-base mb-3 text-[#1A1A2E]">{s.title}</h3>
                   <p className="text-sm text-[#4A4A5E] leading-relaxed">{s.desc}</p>
                 </div>
@@ -265,7 +265,7 @@ export default function Page() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <Link href="/blog/business-energy-rates" className="group block bg-white rounded-2xl border border-[#E5E5E0] p-6 hover:border-[#0057C2] transition-colors duration-200">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#00A876] mb-3">Energy</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#00805C] mb-3">Energy</p>
                 <p className="font-bold text-sm text-[#1A1A2E] leading-snug group-hover:text-[#0057C2] transition-colors duration-200">
                   Business Energy Rates 2026: What UK Businesses Are Paying Per kWh
                 </p>
@@ -277,7 +277,7 @@ export default function Page() {
                 </p>
               </Link>
               <Link href="/blog/commercial-waste-collection-cost" className="group block bg-white rounded-2xl border border-[#E5E5E0] p-6 hover:border-[#0057C2] transition-colors duration-200">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#D9631A] mb-3">Waste</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#B5500F] mb-3">Waste</p>
                 <p className="font-bold text-sm text-[#1A1A2E] leading-snug group-hover:text-[#0057C2] transition-colors duration-200">
                   How Much Does Commercial Waste Collection Cost in the UK?
                 </p>

@@ -38,7 +38,7 @@ const BRAND = {
   green: '#00C48C',
   amber: '#FFB547',
   border: '#E8E8E5',
-  font: "'DM Sans', system-ui, sans-serif",
+  font: "var(--font-dm-sans), system-ui, sans-serif",
 }
 
 // ─── Unique Broadband Benefits ──────────────────────────────────────────────

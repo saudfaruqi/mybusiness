@@ -23,7 +23,6 @@
 // app/page.tsx — after the offer is understood, before the proof.
 
 import { useRef, useState } from 'react'
-import Image from 'next/image'
 import { Play } from 'lucide-react'
 
 export default function FilmSection() {
@@ -74,13 +73,19 @@ export default function FilmSection() {
               aria-label="Play the mybusinessdeals film, 30 seconds"
               className="group absolute inset-0 z-10 w-full h-full cursor-pointer"
             >
-              <Image
-                src="/mbd-film-poster.jpg"
+              {/* Plain <img>: the static export disables next/image resizing,
+                  so the responsive WebP sizes are supplied by hand. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/mbd-film-poster-1280.webp"
+                srcSet="/mbd-film-poster-800.webp 800w, /mbd-film-poster-1280.webp 1280w"
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                width={1280}
+                height={720}
                 alt=""
-                fill
-                sizes="(max-width: 768px) 100vw, 1024px"
-                className="object-cover"
-                priority={false}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover"
               />
               <span className="absolute inset-0 bg-[#00214d]/25 transition-colors duration-300 group-hover:bg-[#00214d]/10" />
               <span className="absolute inset-0 flex items-center justify-center">
@@ -100,7 +105,7 @@ export default function FilmSection() {
             controls={started}
             playsInline
             preload="none"
-            poster="/mbd-film-poster.jpg"
+            poster="/mbd-film-poster-1280.webp"
           >
             {/* 720p is the only source: at this container width it is
                 indistinguishable from 1080p and a third of the weight.
