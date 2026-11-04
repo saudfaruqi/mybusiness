@@ -13,7 +13,14 @@ export const SITE = {
   // records). The site writes "mybusinessdeals" 5,410 times and the spaced
   // form zero times, while the Google Business Profile is "My Business Deals".
   // These alternates are what let Google reconcile the two.
-  alternateNames: ["My Business Deals", "My Energy Deals Ltd"],
+  alternateNames: ["My Business Deals", "mybusinessdeals.co.uk", "My Energy Deals Ltd"],
+
+  // Names for the WebSite entity, which is what Google's site-name system
+  // reads. The legal name belongs to the company, not the website, so it is
+  // deliberately left out here. Brand spelling confirmed by the owners
+  // (5 Nov 2026): "mybusinessdeals" or "My Business Deals" — never
+  // "MyBusinessDeals".
+  siteAlternateNames: ["My Business Deals", "mybusinessdeals.co.uk"],
 
   // Pick ONE host and 301 the other at DNS/hosting level.
   // This must match your live serving host exactly.
@@ -104,7 +111,9 @@ export const SITE = {
   // schema.org sameAs pointing at 404s is a wasted signal.
   social: {
     linkedin: "https://www.linkedin.com/company/mybusinessdeals",
-    facebook: "https://www.facebook.com/mybusinessdeals",
+    // The page linked from the Google Business Profile. sameAs must match the
+    // profile Google already associates with the business.
+    facebook: "https://www.facebook.com/p/MyBusiness-Deals-61590896460387/",
     instagram: "https://www.instagram.com/mybusinessdeals",
 
     // Paste the Google Business Profile URL here the moment it is verified.

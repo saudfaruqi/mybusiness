@@ -73,7 +73,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full py-20">
         <div className="max-w-3xl">
           <p className="hero-rise text-xs font-bold uppercase tracking-[0.3em] text-[#FFB547] mb-5">
-            Cut through the noise
+            mybusinessdeals · Independent UK broker
           </p>
 
           <h1 className="hero-rise text-4xl lg:text-6xl font-black text-white leading-[1.02] tracking-tight mb-6">

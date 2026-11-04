@@ -189,6 +189,12 @@ export function Footer() {
           <p className="text-xs text-white/60 pt-2">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
+          {/* Ties every spelling of the brand to one legal entity on every
+              page, so Google can reconcile "mybusinessdeals", "My Business
+              Deals" and My Energy Deals Ltd as the same business. */}
+          <p className="text-xs text-white/60">
+            {SITE.name} (My Business Deals) is a trading name of {SITE.legalName}, registered in England and Wales, company number {SITE.companiesHouseNumber}.
+          </p>
         </div>
       </div>
     </footer>

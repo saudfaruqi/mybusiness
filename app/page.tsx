@@ -26,11 +26,14 @@ import { faqSchema } from './lib/schema'
 import { HOMEPAGE_FAQS } from './lib/faqs'
 
 export const metadata: Metadata = {
+  // Brand first: Google's site-name system and brand searches both lean on
+  // the homepage title, and "Compare Business Energy…" first told it nothing
+  // about who the site belongs to.
   // `absolute` bypasses the layout's "%s | mybusinessdeals" template — the
   // brand is already in this title, and doubling it pushed the homepage to
   // 71 characters, well past where Google truncates.
   title: {
-    absolute: 'Compare Business Energy, Waste & Insurance | mybusinessdeals',
+    absolute: 'mybusinessdeals | Compare Business Energy, Insurance & Waste',
   },
   description:
     'Independent UK broker for business energy, insurance, waste and broadband. We compare 30+ suppliers.',

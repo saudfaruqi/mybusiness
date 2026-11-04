@@ -129,8 +129,12 @@ export const organisationSchema = {
     {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
-      url: SITE.url,
+      url: `${SITE.url}/`,
       name: SITE.name,
+      // Google's site-name system reads WebSite.name and alternateName on the
+      // homepage. Without the spaced form it has nothing tying a search for
+      // "my business deals" to this site.
+      alternateName: [...SITE.siteAlternateNames],
       publisher: { "@id": ORG_ID },
       inLanguage: "en-GB",
     },
