@@ -36,7 +36,7 @@ const POLL_MS = 2500
 const POLL_LIMIT_MS = 180_000
 
 type Fuel = 'electricity' | 'gas' | 'both'
-type Step = 'loading' | 'off' | 'fuel' | 'address' | 'meters' | 'business' | 'contact' | 'code' | 'pricing' | 'call' | 'expired'
+type Step = 'loading' | 'off' | 'fuel' | 'address' | 'meters' | 'business' | 'contact' | 'code' | 'usage' | 'pricing' | 'call' | 'expired'
 
 type Config = {
   enabled: boolean
@@ -100,7 +100,7 @@ async function call<T>(path: string, init?: { method?: string; body?: unknown })
   return data as T
 }
 
-const PROGRESS: Partial<Record<Step, number>> = { fuel: 1, address: 2, meters: 3, business: 4, contact: 5, code: 5 }
+const PROGRESS: Partial<Record<Step, number>> = { fuel: 1, address: 2, meters: 3, business: 4, contact: 5, code: 5, usage: 5 }
 const STEP_NAMES = ['Fuel', 'Address', 'Meters', 'Business', 'Your details']
 
 const field =
@@ -117,6 +117,8 @@ function todayISO(): string {
 
 export default function WebsiteQuoteForm() {
   const [step, setStep] = useState<Step>('loading')
+  const [usageMeters, setUsageMeters] = useState<Array<{ number: string; fuel: string; top_line?: string }>>([])
+  const [usageValues, setUsageValues] = useState<Record<string, string>>({})
   const [cfg, setCfg] = useState<Config | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -476,8 +478,13 @@ export default function WebsiteQuoteForm() {
     const tick = async () => {
       if (stop) return
       try {
-        const r = await call<{ state: string; quote_url?: string; message?: string }>(`/${session.current}/status`)
+        const r = await call<{ state: string; quote_url?: string; message?: string; usage_meters?: Array<{ number: string; fuel: string; top_line?: string }> }>(`/${session.current}/status`)
         if (stop) return
+        if (r.state === 'usage') {
+          setUsageMeters(r.usage_meters || [])
+          setStep('usage')
+          return
+        }
         if (r.state === 'ready' && r.quote_url) { window.location.assign(r.quote_url); return }
         if (r.state === 'call' || r.state === 'failed') {
           setFinalMessage(r.message || `One of our advisors will call you shortly with your prices.`)
@@ -493,6 +500,21 @@ export default function WebsiteQuoteForm() {
     tick()
     return () => { stop = true }
   }, [step])
+
+  async function submitUsage() {
+    setBusy(true)
+    setError('')
+    try {
+      const usages: Record<string, number> = {}
+      for (const m of usageMeters) usages[m.number] = Number(usageValues[m.number] || 0)
+      await call(`/${session.current}/usage`, { body: { usages } })
+      go('pricing')
+    } catch (err) {
+      fail(err)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   function restart() {
     session.current = ''
@@ -860,6 +882,31 @@ export default function WebsiteQuoteForm() {
           </div>
           <Nav busy={busy} onNext={() => verify()} nextLabel="Show my prices" submit nextDisabled={code.replace(/\D/g, '').length !== 6} />
         </form>
+      )}
+
+      {step === 'usage' && (
+        <div>
+          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">Your yearly usage</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#4A4A5E]">
+            The industry records didn’t have the yearly kWh for these meters, so we can’t price them accurately without it.
+            It’s on your bill (annual consumption).
+          </p>
+          <div className="mt-5 space-y-4">
+            {usageMeters.map((m) => (
+              <div key={m.number}>
+                <label htmlFor={`usage-${m.number}`} className={label}>
+                  {m.fuel === 'gas' ? 'Gas' : 'Electricity'} <span className="font-mono normal-case tracking-normal">{m.number}</span> — kWh a year
+                </label>
+                <input id={`usage-${m.number}`} type="number" min={1} inputMode="numeric" className={field}
+                  value={usageValues[m.number] || ''}
+                  onChange={(e) => setUsageValues((v) => ({ ...v, [m.number]: e.target.value.replace(/[^0-9]/g, '') }))}
+                  placeholder="e.g. 25000" />
+              </div>
+            ))}
+          </div>
+          <Nav busy={busy} onNext={submitUsage} nextLabel="Show my prices" submit
+            nextDisabled={usageMeters.some((m) => !Number(usageValues[m.number]))} />
+        </div>
       )}
 
       {step === 'pricing' && (
