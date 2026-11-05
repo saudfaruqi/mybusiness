@@ -21,7 +21,8 @@ import { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import Image from 'next/image'
-import { CircleCheck, ArrowRight } from 'lucide-react'
+import { CircleCheck, ArrowRight, Zap } from 'lucide-react'
+import Link from 'next/link'
 
 const services = ['Energy', 'Insurance', 'Waste', 'Broadband']
 
@@ -131,6 +132,14 @@ export default function Hero() {
               How it works
             </button>
           </div>
+          <Link
+            href="/energy/instant-quote/"
+            className="hero-rise group mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white hover:text-[#1A1A2E]"
+          >
+            <Zap size={16} aria-hidden="true" className="text-[#FFB547]" />
+            Business energy? See live prices in 3 minutes
+            <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

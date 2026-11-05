@@ -37,6 +37,7 @@ const LAST_UPDATED: Record<string, string> = {
   "/waste/bin-cost-calculator": "2026-09-03",
   "/broadband/leased-line-cost-calculator": "2026-09-03",
   "/energy/contract-end-date-checker": "2026-09-03",
+  "/energy/instant-quote": "2026-11-06",
 };
 
 /**
@@ -167,6 +168,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry("/waste/bin-cost-calculator", "monthly", 0.8),
       entry("/broadband/leased-line-cost-calculator", "monthly", 0.8),
       entry("/energy/contract-end-date-checker", "monthly", 0.8),
+      entry("/energy/instant-quote", "monthly", 0.9),
 
       // Customer stories. Returns nothing at all while no consented story
       // exists, so an empty hub is never submitted. See lib/case-studies.ts.

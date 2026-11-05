@@ -124,6 +124,7 @@ export default function WebsiteQuoteForm() {
 
   // bot check + session
   const [botToken, setBotToken] = useState('')
+  const [checkState, setCheckState] = useState<'waiting' | 'tick' | 'passed' | 'failed'>('waiting')
   const widgetRef = useRef<HTMLDivElement | null>(null)
   const widgetId = useRef<string | null>(null)
   const session = useRef<string>('')
@@ -199,15 +200,28 @@ export default function WebsiteQuoteForm() {
     let cancelled = false
     const mount = () => {
       if (cancelled || !widgetRef.current || !window.turnstile || widgetId.current) return
+      let failures = 0
       widgetId.current = window.turnstile.render(widgetRef.current, {
         sitekey: cfg.turnstile_site_key,
         action: 'website_quote',
         appearance: 'interaction-only',
-        callback: (t: string) => setBotToken(t),
+        theme: 'light',
+        callback: (t: string) => {
+          failures = 0
+          setBotToken(t)
+          setError('')
+          setCheckState('passed')
+        },
         'expired-callback': () => setBotToken(''),
+        'before-interactive-callback': () => setCheckState('tick'),
+        'after-interactive-callback': () => setCheckState('waiting'),
+        // A first failure is common (privacy settings, a slow connection) and Turnstile retries by
+        // itself, so only speak up once it has failed a few times in a row.
         'error-callback': () => {
+          failures += 1
           setBotToken('')
-          setError(`The security check couldn't load. Refresh the page, or call us on ${PHONE}.`)
+          if (failures >= 3) setCheckState('failed')
+          return false
         },
       })
     }
@@ -233,12 +247,19 @@ export default function WebsiteQuoteForm() {
     }
   }, [step, cfg])
 
+  function retryCheck() {
+    setCheckState('waiting')
+    setError('')
+    if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current)
+  }
+
   // ── step 1: fuel (opens the session on the first answer) ──────────────────
   async function chooseFuel(f: Fuel) {
     setFuel(f)
     setError('')
     if (!session.current && !botToken) {
-      setNotice('One moment: finishing a quick security check…')
+      setNotice(checkState === 'tick' ? 'Tick “Verify you are human” below to carry on.'
+        : 'One moment: finishing a quick security check…')
       return
     }
     await submitFuel(f)
@@ -548,6 +569,21 @@ export default function WebsiteQuoteForm() {
             ))}
           </div>
           <div ref={widgetRef} className="mt-5 flex justify-center empty:mt-0" />
+          {checkState === 'tick' && !botToken && (
+            <p className="mt-2 text-center text-xs font-semibold text-[#0057C2]">
+              Tick the box above so we know you&apos;re a person, not a bot.
+            </p>
+          )}
+          {checkState === 'failed' && (
+            <div role="alert" className="mt-4 rounded-xl bg-[#FDECEA] px-4 py-3 text-sm text-[#9B2C20]">
+              <p className="font-semibold">The security check isn&apos;t loading in this browser.</p>
+              <p className="mt-1">
+                Try again, or open this page in Chrome or Safari with private browsing off. You can also call us on{' '}
+                <a href={PHONE_HREF} className="font-bold underline">{PHONE}</a>.
+              </p>
+              <button type="button" className={`${quiet} mt-2`} onClick={retryCheck}>Try the check again</button>
+            </div>
+          )}
           <p className="mt-5 flex items-center gap-2 text-xs text-[#4A4A5E]">
             <ShieldCheck size={14} className="text-[#00C48C]" aria-hidden="true" />
             Protected by Cloudflare. We never sell your details.

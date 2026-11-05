@@ -283,6 +283,12 @@ export default function EnergyPage() {
               <span className="relative z-10">Get My Energy Quote</span>
               <span className="absolute inset-0 bg-[#e8a030] translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-full" />
             </button>
+            <Link
+              href="/energy/instant-quote/"
+              className="rounded-full border-2 border-white/60 px-6 sm:px-8 py-[10px] font-bold text-xs sm:text-sm tracking-wider text-white transition-colors hover:bg-white hover:text-[#1A1A2E]"
+            >
+              See Live Prices Now →
+            </Link>
           </div>
         </div>
       </section>

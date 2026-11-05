@@ -2,12 +2,8 @@
 //
 // THE WEBSITE QUOTE FORM: five short steps, then live business energy prices.
 //
-// SOFT LAUNCH: this page is deliberately hidden while the first 10–20 quotes
-// are checked by hand. It is noindex/nofollow, it is NOT in app/sitemap.ts,
-// and nothing on the site links to it yet. To launch publicly:
-//   1. remove the `robots` block below,
-//   2. add '/energy/instant-quote' to LAST_UPDATED in app/sitemap.ts,
-//   3. link to it from the energy page and the hero.
+// PUBLIC since 6 November 2026: indexed, in app/sitemap.ts, and linked from
+// the homepage hero and the energy page hero.
 //
 // The form itself lives in components/quote/WebsiteQuoteForm.tsx and talks to
 // the CRM (lead-crm-api on Heroku). It only works while the CRM's
@@ -26,7 +22,6 @@ export const metadata: Metadata = {
   description:
     'Find your meters by postcode and see live business electricity and gas prices from UK suppliers in a few minutes. Free, no obligation.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   openGraph: {
     images: [OG_IMAGE],
     title: 'Business energy prices in minutes | mybusinessdeals',
