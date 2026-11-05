@@ -125,7 +125,7 @@ export async function submitLead(payload: LeadPayload): Promise<boolean> {
   return ok
 }
 
-function trackLead(payload: LeadPayload): void {
+export function trackLead(payload: LeadPayload): void {
   try {
     if (typeof window === 'undefined') return
     const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag
