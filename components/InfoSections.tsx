@@ -1,30 +1,21 @@
-'use client'
-
 // components/InfoSections.tsx
 //
-// CONTENT CHANGES — SUBSTANTIATION
-//  1. "5-Star Reviews. Trusted By Thousands" REMOVED. You have no Trustpilot
-//     profile and no Google reviews. UK advertising rules (CAP Code) require
-//     objective claims to be substantiated, and any prospect who checks finds
-//     nothing — which destroys the trust the claim was meant to build.
-//     Replaced with claims you can actually evidence today.
-//  2. "Access To Thousands Of Suppliers" REMOVED. It directly contradicted
-//     "30+ Suppliers Compared" on your own About page, and there are not
-//     thousands of UK business energy suppliers — an informed buyer notices.
-//  3. "Join 2,000+ Businesses" — kept, but ONLY if you can evidence it.
-//     Gated behind a constant so you can switch it off in one line.
-//  4. Heading hierarchy fixed: h2 → h3 (was h2 → h4, skipping a level).
-//  5. Added a real, visible FAQ section. This is the correct place for FAQ
-//     content — schema must describe what users can actually see. Wire
-//     faqSchema(HOMEPAGE_FAQS) into the homepage server component.
+// Homepage middle, "printed report" direction (6 Nov 2026):
+//  1. How it works: three plain steps, with the real ways to send a bill.
+//     (A decorative squares diagram was tried and removed: it said nothing.)
+//  2. A full-width brand-blue page: independence, with the three numbers set
+//     as text beneath it. No commission wording (owner's instruction).
+//  3. About: a square photograph floated like a drop capital inside a
+//     paragraph. We work UK-wide from Farnworth, Bolton.
+//  4. FAQ: large questions left, answers beside, all open. Text comes from
+//     lib/faqs.ts so it always matches the FAQPage schema.
 
-import { useRef, useEffect } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ShieldCheck, FileText, UserCheck } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Check } from 'lucide-react'
 import { HOMEPAGE_FAQS } from '../app/lib/faqs'
-
-gsap.registerPlugin(ScrollTrigger)
+import { SITE, SUPPLIER_COUNT } from '../app/lib/site'
+import { PHOTOS } from '../app/lib/photos'
+import Reveal from './ui/Reveal'
 
 // Set to false until you can evidence the number with real records.
 const SHOW_CUSTOMER_COUNT = true
@@ -32,197 +23,155 @@ const CUSTOMER_COUNT = '2,000+'
 
 const steps = [
   {
-    number: '01',
-    title: 'Send us your latest bill',
-    desc: 'One bill tells us your supplier, unit rates, consumption and contract end date. No long forms.',
+    who: 'You',
+    name: 'Send us one recent bill',
+    text: 'A photo or PDF is fine. It shows us your supplier, rates, usage and contract end date, so there are no long forms.',
+    detail: `Email ${SITE.email} or call ${SITE.phone}`,
   },
   {
-    number: '02',
-    title: 'We benchmark the whole market',
-    desc: 'We compare your rates against 30+ UK suppliers and show you what the market is actually paying today.',
+    who: 'We',
+    name: 'Check it against the market',
+    text: `We compare what you pay with what ${SUPPLIER_COUNT}+ suppliers would charge your business today, line by line.`,
+    detail: 'An advisor calls you within 2 working hours',
   },
   {
-    number: '03',
-    title: 'You get your benchmark, then decide',
-    desc: 'We show you exactly what the market is paying and how your current deal compares. Switch or stay — your call, no pressure.',
+    who: 'You',
+    name: 'Decide, with the facts in front of you',
+    text: 'You get the result in writing. If your current deal is already good, we tell you. Switch or stay, it is your call.',
+    detail: 'Nothing to sign until you choose',
   },
 ]
-
-// Claims below are all evidenceable. Do not add any you cannot prove.
-const whyUs = [
-  {
-    title: 'Paid by suppliers, never by you',
-    desc: "We're independent brokers, not a supplier. We only get paid when you switch, so our advice is about your best rate, not our commission.",
-    icon: FileText,
-  },
-  {
-    title: 'One named advisor, every renewal',
-    desc: "The same person handles your account year after year. No call centre queue, no repeating yourself to a new agent.",
-    icon: UserCheck,
-  },
-  {
-    title: 'Independent and whole-of-market',
-    desc: "We don't sell energy. We're paid by suppliers only when you switch — never by you — and we compare 30+ of them.",
-    icon: ShieldCheck,
-  },
-]
-
-// FAQ content lives in lib/faqs.ts and is shared with app/page.tsx's
-// faqSchema(HOMEPAGE_FAQS) JSON-LD — imported above, not redeclared here.
-
-const scrollTo = (id: string) => {
-  const el = document.getElementById(id)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
 
 export default function InfoSections() {
-  const stepsRef = useRef<HTMLDivElement>(null)
-  const whyGridRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-
-    const ctx = gsap.context(() => {
-      // Motion enhances position only. Content is never hidden from crawlers.
-      const rise = (el: Element | null) => {
-        if (!el) return
-        gsap.from(el, {
-          y: 30,
-          duration: 0.6,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%' },
-        })
-      }
-      if (stepsRef.current) rise(stepsRef.current)
-      if (whyGridRef.current) rise(whyGridRef.current)
-    })
-    return () => ctx.revert()
-  }, [])
+  const town = PHOTOS['bolton-town-hall']
 
   return (
     <>
-      {/* How it works */}
-      <section id="how-it-works" className="py-16 sm:py-20 px-6" style={{ background: '#0057C2' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-12 sm:mb-16">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/85 mb-3 text-center">
-              Process
+      {/* 1. How it works */}
+      <section id="how-it-works" className="bg-paper px-5 py-20 sm:px-8 lg:py-32" aria-labelledby="how-heading">
+        <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[38%_1fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 id="how-heading" className="text-display-lg font-black text-ink">How it works</h2>
+            <p className="mt-5 max-w-[38ch] text-lg leading-relaxed text-ink">
+              Three steps. You only do the first one, and it takes about as long as finding the bill.
             </p>
-            <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-white">
-              How it works
-            </h2>
-          </div>
-          <div ref={stepsRef} className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
-            {steps.map((step, i) => (
-              <div
-                key={i}
-                className="group relative bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-[#FFB547] hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href={`mailto:${SITE.email}?subject=${encodeURIComponent('My bill for a benchmark review')}`}
+                className="btn-blue"
               >
-                <span className="block text-6xl sm:text-7xl font-black text-[#5E8FD6] leading-none mb-4 select-none">
-                  {step.number}
-                </span>
-                <h3 className="font-bold text-base mb-3 tracking-tight text-[#1A1A2E]">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-[#4A4A5E] leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
+                Email us your bill <ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <a href="#quote-form" className="link-arrow min-h-[44px]">Or fill in the form</a>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* Customer count — remove entirely if you cannot evidence it */}
-      {SHOW_CUSTOMER_COUNT && (
-        <section
-          className="py-12 sm:py-14 bg-[#F5F5F2]"
-          style={{ borderTop: '4px solid #0057C2', borderBottom: '4px solid #0057C2' }}
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#1A1A2E]">
-              Join {CUSTOMER_COUNT} UK businesses{' '}
-              <span className="text-[#0057C2]">getting better deals</span>
-            </h2>
-          </div>
-        </section>
-      )}
-
-      {/* Why choose us */}
-      <section
-        className="py-16 sm:py-20 px-4 lg:px-6"
-        style={{ borderBottom: '4px solid #0057C2', background: '#0057C2' }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-12 sm:mb-16">
-            <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-white">
-              Why choose us
-            </h2>
-          </div>
-          <div ref={whyGridRef} className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10">
-            {whyUs.map((item, i) => {
-              const Icon = item.icon
-              return (
-                <div
-                  key={i}
-                  className="group bg-white rounded-2xl p-6 sm:p-8 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+          <Reveal stagger as="ol" className="grid gap-3">
+            {steps.map((st, i) => (
+              <li key={st.name} className="grid grid-cols-[auto_1fr] gap-5 bg-white p-6 sm:gap-7 sm:p-8">
+                <span
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-amber text-xl font-black text-ink sm:h-14 sm:w-14 sm:text-2xl"
+                  aria-hidden="true"
                 >
-                  <div className="flex justify-center mb-5">
-                    <div className="w-16 h-16 rounded-2xl bg-[#E0ECFB] flex items-center justify-center transition-all duration-300 group-hover:bg-[#FFB547] text-[#0057C2] group-hover:text-[#1A1A2E]">
-                      <Icon size={24} aria-hidden="true" />
-                    </div>
-                  </div>
-                  <h3 className="font-bold text-base mb-4 tracking-tight text-[#1A1A2E]">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#4A4A5E] leading-relaxed">{item.desc}</p>
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="text-[15px] font-bold text-brand">{st.who}</p>
+                  <h3 className="mt-1 text-2xl font-black leading-tight text-ink">{st.name}</h3>
+                  <p className="mt-3 max-w-[52ch] text-lg leading-relaxed text-ink">{st.text}</p>
+                  <p className="mt-4 flex items-start gap-2 text-[15px] font-semibold text-ink">
+                    <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-energy" />
+                    {st.detail}
+                  </p>
                 </div>
-              )
-            })}
-          </div>
+              </li>
+            ))}
+          </Reveal>
         </div>
       </section>
 
-      {/* FAQ — visible content that the FAQPage schema describes */}
-      <section className="py-16 sm:py-20 px-6 bg-[#F5F5F2]">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3 text-center">
-            Common questions
-          </p>
-          <h2 className="text-center text-3xl sm:text-4xl font-black tracking-tight text-[#1A1A2E] mb-10">
+      {/* 2. Colour page: independence and the numbers */}
+      <section className="bg-brand px-5 py-24 text-white sm:px-8 lg:py-36" aria-labelledby="paid-heading">
+        <div className="mx-auto max-w-site">
+          <Reveal>
+            <h2 id="paid-heading" className="max-w-[18ch] text-display-lg font-black">
+              Independent and whole of market
+            </h2>
+            <p className="mt-6 max-w-[56ch] text-xl leading-relaxed text-white">
+              We are not tied to any supplier. We compare the whole panel and recommend what suits your
+              business, then the same advisor looks after it at every renewal.
+            </p>
+          </Reveal>
+          <Reveal stagger as="ul" className="mt-16 grid gap-10 sm:grid-cols-3">
+            {SHOW_CUSTOMER_COUNT && (
+              <li>
+                <p className="text-display-lg font-black text-amber">{CUSTOMER_COUNT}</p>
+                <p className="mt-1 text-lg text-white">UK businesses helped</p>
+              </li>
+            )}
+            <li>
+              <p className="text-display-lg font-black text-amber">{SUPPLIER_COUNT}+</p>
+              <p className="mt-1 text-lg text-white">suppliers on the panel</p>
+            </li>
+            <li>
+              <p className="text-display-lg font-black text-amber">One</p>
+              <p className="mt-1 text-lg text-white">named advisor for every renewal</p>
+            </li>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. About: the patch, with the photograph as a drop capital */}
+      <section className="bg-white px-5 py-24 sm:px-8 lg:py-36" aria-labelledby="about-heading">
+        <h2 id="about-heading" className="sr-only">Who we are</h2>
+        <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[16%_1fr] lg:gap-12">
+          <ul className="order-2 grid grid-cols-2 gap-4 text-[15px] text-ink sm:grid-cols-4 lg:order-1 lg:grid-cols-1 lg:content-start lg:gap-6">
+            <li><span className="block font-bold">Clients</span>All over the UK</li>
+            <li><span className="block font-bold">Office</span>Farnworth, Bolton</li>
+            <li><span className="block font-bold">Open</span>Mon to Fri, 9 to 5</li>
+            <li><span className="block font-bold">Phone</span><a href={`tel:${SITE.phoneE164}`} className="underline underline-offset-2 hover:text-brand">{SITE.phone}</a></li>
+          </ul>
+          <Reveal className="order-1 lg:order-2">
+            <p className="text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.35] tracking-[-0.01em] text-ink">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={town.src800}
+                width={town.w}
+                height={town.h}
+                alt={town.alt}
+                loading="lazy"
+                decoding="async"
+                className="float-left mr-[0.5em] mt-[0.2em] h-[4.6em] w-[4.6em] object-cover"
+              />
+              <span className="font-bold">We work with businesses all over the UK</span>, from our office in Farnworth,
+              Bolton. Most of it happens by phone and email, so it makes no difference where your premises are.
+            </p>
+            <p className="mt-6 text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.35] tracking-[-0.01em] text-ink-muted">
+              Every client gets one advisor, the same person at every renewal, who already knows the account.
+            </p>
+            <Link href="/about/" className="link-arrow mt-8 min-h-[44px] text-lg">About us</Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4. FAQ: visible content that the FAQPage schema describes */}
+      <section className="bg-paper px-5 py-24 sm:px-8 lg:py-36" aria-labelledby="faq-heading">
+        <div className="mx-auto max-w-site">
+          <h2 id="faq-heading" className="text-[clamp(1.5rem,2.6vw,2.5rem)] font-bold leading-[1.1] text-ink-muted">
             Business energy, answered
           </h2>
-          <div className="space-y-4">
-            {HOMEPAGE_FAQS.map((faq, i) => (
-              <details
-                key={i}
-                className="group bg-white rounded-2xl border-l-4 border-[#0057C2] p-5 sm:p-6"
-              >
-                <summary className="cursor-pointer font-bold text-base text-[#1A1A2E] list-none flex justify-between items-center gap-4">
+          <dl className="mt-14 grid gap-16 lg:mt-20 lg:gap-20">
+            {HOMEPAGE_FAQS.map(faq => (
+              <Reveal key={faq.q} className="grid gap-4 lg:grid-cols-12">
+                <dt className="text-[clamp(1.5rem,2.6vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-ink lg:col-span-6">
                   {faq.q}
-                  <span className="text-[#0057C2] shrink-0 transition-transform group-open:rotate-45 text-xl leading-none">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 text-sm text-[#4A4A5E] leading-relaxed">{faq.a}</p>
-              </details>
+                </dt>
+                <dd className="max-w-[44ch] text-lg leading-relaxed text-ink lg:col-span-5 lg:col-start-8 lg:pt-2">
+                  {faq.a}
+                </dd>
+              </Reveal>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto px-4 lg:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-8 text-[#1A1A2E]">
-            See what your rate should be
-          </h2>
-          <button
-            onClick={() => scrollTo('quote-form')}
-            className="group relative text-[#1A1A2E] bg-[#FFB547] font-bold text-sm px-8 sm:px-10 py-4 rounded-full shadow-sm tracking-wider overflow-hidden hover:scale-105 active:scale-95 transition-transform duration-200"
-          >
-            <span className="relative z-10">Get your free benchmark review</span>
-            <span className="absolute inset-0 bg-[#e8a030] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
-          </button>
+          </dl>
         </div>
       </section>
     </>

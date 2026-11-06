@@ -1,8 +1,16 @@
 // app/blog/page.tsx  (server component)
+//
+// REDESIGN (6 Nov 2026): plain brand hero with visible breadcrumbs (matching
+// the new BreadcrumbList JSON-LD), categories as a plain text row, the
+// featured guide as a full-width ink field, then the rest as text tiles.
+// Metadata unchanged.
 import type { Metadata } from 'next'
 import { OG_IMAGE } from '../lib/site'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import Breadcrumbs, { type Crumb } from '../../components/ui/Breadcrumbs'
+import Reveal from '../../components/ui/Reveal'
+import { breadcrumbSchema } from '../lib/schema'
 import {
   SITE_URL,
   getAllPosts,
@@ -26,11 +34,17 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
     title: 'Business Cost Guides | mybusinessdeals',
     description:
-      'Guides to UK business energy rates, contracts and broker commission — from an independent, whole-of-market broker.',
+      'Guides to UK business energy rates, contracts, insurance, waste and broadband, from an independent, whole-of-market broker.',
     url: `${SITE_URL}/blog/`,
     type: 'website',
   },
 }
+
+// One trail drives both the visible breadcrumb and the JSON-LD.
+const TRAIL: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+]
 
 export default function BlogIndexPage() {
   const posts = getAllPosts()
@@ -39,99 +53,103 @@ export default function BlogIndexPage() {
   const rest = posts.filter((p) => p.slug !== featured?.slug)
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
-      {/* Header */}
-      <section className="bg-[#0057C2] px-6 pt-28 pb-14 lg:pt-36 lg:pb-20">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-white/60">Insights</p>
-          <h1 className="max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl">
-            Business energy, explained without the jargon
+    <main className="min-h-svh bg-paper">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(TRAIL)) }} />
+
+      {/* Hero */}
+      <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="blog-heading">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+          <Breadcrumbs trail={TRAIL} className="mb-8" />
+          <h1 id="blog-heading" className="max-w-5xl text-display-xl font-black">
+            Business energy and utilities guides
           </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Current rates, renewals, and the bits of the market other brokers would rather you did not read.
-            No hard sell — just what UK business owners actually need to know.
+          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-white">
+            Current rates, renewal dates and contract terms, explained for UK business owners.
           </p>
-        </div>
-      </section>
-
-      {/* Category chips */}
-      <section className="border-b border-[#E8E8E5] bg-white px-6 py-5">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-2">
-          <span className="rounded-full bg-[#1A1A2E] px-4 py-2 text-xs font-bold tracking-wide text-white">
-            All
-          </span>
-          {categories.map((slug) => (
-            <Link
-              key={slug}
-              href={`/blog/category/${slug}`}
-              className="rounded-full border border-[#E8E8E5] bg-white px-4 py-2 text-xs font-bold tracking-wide text-[#4A4A5E] transition-colors hover:border-[#0057C2] hover:text-[#0057C2]"
-            >
-              {getCategory(slug)?.name}
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Featured */}
-      {featured && (
-        <section className="px-6 pt-12">
-          <div className="mx-auto max-w-6xl">
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="group block overflow-hidden rounded-2xl border-l-4 border-[#FFB547] bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <span className="rounded-full bg-[#FFB547] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#1A1A2E]">
-                  Featured
-                </span>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#4A4A5E]">
-                  {getCategory(featured.category)?.name}
-                </span>
-              </div>
-              <h2 className="max-w-3xl text-2xl font-black leading-tight tracking-tight text-[#1A1A2E] sm:text-4xl">
-                {featured.title}
-              </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4A4A5E]">{featured.description}</p>
-              <div className="mt-6 flex items-center gap-4 text-[11px] font-bold uppercase tracking-widest text-[#4A4A5E]/70">
-                <span>{formatDate(featured.updatedAt)}</span>
-                <span>·</span>
-                <span>{readingTime(featured)} min read</span>
-                <span className="ml-auto inline-flex items-center gap-1 text-[#0057C2]">
-                  Read guide
-                  <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            {featured && (
+              <Link href={`/blog/${featured.slug}/`} className="btn-primary">
+                Read the featured guide <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            )}
+            <Link href="/energy/" className="btn-ghost-light">
+              Compare business energy
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Categories: plain text links */}
+      <nav aria-label="Guide categories" className="bg-white px-5 sm:px-8 py-5">
+        <ul className="mx-auto flex max-w-site flex-wrap items-center gap-x-7 gap-y-1">
+          <li>
+            <span aria-current="page" className="inline-flex min-h-[44px] items-center font-bold text-ink">
+              All guides
+            </span>
+          </li>
+          {categories.map((slug) => (
+            <li key={slug}>
+              <Link
+                href={`/blog/category/${slug}/`}
+                className="inline-flex min-h-[44px] items-center font-semibold text-brand hover:text-brand-dark hover:underline underline-offset-4"
+              >
+                {getCategory(slug)?.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Featured: full-width ink field */}
+      {featured && (
+        <section className="bg-ink px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="featured-heading">
+          <Reveal className="mx-auto grid max-w-site gap-10 lg:grid-cols-[1.5fr_0.5fr] lg:items-end">
+            <div>
+              <h2 id="featured-heading" className="text-display-md font-black">
+                <Link href={`/blog/${featured.slug}/`} className="hover:text-amber transition-colors">
+                  {/* Short title keeps the heading to two lines; the full title is the guide's H1. */}
+                  {featured.seoTitle ?? featured.title}
+                </Link>
+              </h2>
+              <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-white">{featured.description}</p>
+              <p className="mt-4 font-semibold text-amber">
+                Featured guide in {getCategory(featured.category)?.name}
+              </p>
+            </div>
+            <div className="flex flex-col gap-5 lg:items-end">
+              <p className="text-white">
+                Updated {formatDate(featured.updatedAt)} · {readingTime(featured)} min read
+              </p>
+              <Link href={`/blog/${featured.slug}/`} className="btn-primary">
+                Read guide <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
         </section>
       )}
 
-      {/* Grid */}
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-6xl">
+      {/* The rest */}
+      <section className="px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="all-guides-heading">
+        <div className="mx-auto max-w-site">
+          <h2 id="all-guides-heading" className="text-display-md font-black text-ink">All guides</h2>
           {rest.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <Reveal stagger step={60} className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
               {rest.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group flex flex-col rounded-2xl border-b-4 border-[#0057C2] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <span className="mb-3 text-[10px] font-black uppercase tracking-widest text-[#0057C2]">
-                    {getCategory(post.category)?.name}
-                  </span>
-                  <h3 className="text-lg font-black leading-tight tracking-tight text-[#1A1A2E]">{post.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4A4A5E]">{post.description}</p>
-                  <div className="mt-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-[#4A4A5E]/60">
-                    <span>{formatDate(post.updatedAt)}</span>
-                    <span>·</span>
-                    <span>{readingTime(post)} min</span>
-                  </div>
-                </Link>
+                <article key={post.slug} className="card card-hover group relative flex flex-col p-5 sm:p-8 hover:bg-brand-soft">
+                  <h3 className="text-xl font-black leading-tight text-ink sm:text-2xl">
+                    <Link href={`/blog/${post.slug}/`} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none">
+                      {post.seoTitle ?? post.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 flex-1 text-lg leading-relaxed text-ink">{post.description}</p>
+                  <p className="mt-6 text-ink-muted">
+                    {getCategory(post.category)?.name} · {readingTime(post)} min read · Updated {formatDate(post.updatedAt)}
+                  </p>
+                </article>
               ))}
-            </div>
+            </Reveal>
           ) : (
-            <p className="text-center text-sm text-[#4A4A5E]">More guides coming soon.</p>
+            <p className="mt-6 text-ink">More guides coming soon.</p>
           )}
         </div>
       </section>

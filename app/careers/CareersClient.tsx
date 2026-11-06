@@ -42,7 +42,7 @@
 //     on each keystroke in the name box. Focus and open-state were lost
 //     constantly. Nothing is declared inside the render now.
 //
-//  2. Inputs were `text-xs` (12px). iOS Safari zooms the viewport whenever a
+//  2. Inputs were `text-[13px]` (12px). iOS Safari zooms the viewport whenever a
 //     focused input is under 16px, so tapping the first field threw the page
 //     sideways on an iPhone. All inputs are 16px (`text-base`) now, which is
 //     the real reason this felt awkward on a phone.
@@ -54,12 +54,25 @@
 // three, or it is sent and silently discarded. Removing one is safe: the
 // payload type marks every field optional.
 
-import { useState } from 'react'
+// REDESIGN (6 Nov 2026), plain house style: no eyebrows, badges, orbs,
+// shadows or icon-card rows. H1 cut to two lines (was "Field sales &
+// telesales. Commission only. 50% of every deal."); the commission terms
+// moved into the first sentence of the intro. The form
+// still sits in the hero (see above for why). Now a real <form>, so Enter
+// submits; the consent checkbox has a proper htmlFor label; the CV is still
+// sent as a File part named `cv`, which the PHP endpoint reads from $_FILES.
+// Field names unchanged (fullName, email, phone, service, roleType, message,
+// gdpr, website, cv) and all accepted by the endpoint.
+
+import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import {
-  ArrowRight, CircleCheckBig, PoundSterling, Clock, Database, Lock, X, Paperclip,
+  ArrowRight, CircleCheckBig, X, Paperclip, Plus, TriangleAlert,
 } from 'lucide-react'
 import { submitLead, CV_MAX_BYTES, CV_ACCEPT } from '../lib/submitLead'
+import { SITE } from '../lib/site'
+import Reveal from '../../components/ui/Reveal'
+import PlaceBand from '../../components/ui/PlaceBand'
 
 const DEAL_VALUE = 1000      // average commission to the business, per deal
 const REP_SHARE = 0.5        // rep takes 50% of net
@@ -91,26 +104,21 @@ const ROLES = [
 ]
 
 const perks = [
-  { icon: PoundSterling, title: '50% of net commission', desc: 'Average commission to the business is around £1,000 a deal, so roughly £500 to you. Uncapped.' },
-  { icon: Database, title: 'CRM and renewal data provided', desc: "You're not cold-guessing. You get the system with freshly validated information." },
-  { icon: Lock, title: 'Full rate visibility', desc: 'Every rate and every commission figure is visible to you in the CRM. Nothing hidden behind a manager.' },
-  { icon: Clock, title: 'You set the hours', desc: 'Self-employed. Work the hours that suit you — but the results are yours to make.' },
+  { title: '50% of net commission', desc: 'Average commission to the business is around £1,000 a deal, so roughly £500 to you. Uncapped.' },
+  { title: 'CRM and renewal data provided', desc: "You're not cold-guessing. You get the system with freshly validated information." },
+  { title: 'Full rate visibility', desc: 'Every rate and every commission figure is visible to you in the CRM. Nothing hidden behind a manager.' },
+  { title: 'You set the hours', desc: 'Self-employed. Work the hours that suit you, but the results are yours to make.' },
 ]
 
 const honest = [
-  'There is no basic salary. Commission only, and it lands after the deal completes — weeks, not days.',
+  'There is no basic salary. Commission only, and it lands after the deal completes: weeks, not days.',
   'Nobody will chase you to start in the morning. That is the upside and it is also what ends most people.',
   'Rejection is the job. Roughly one in ten on a normal day.',
   'You are self-employed. You handle your own tax and National Insurance.',
 ]
 
-const FieldError = ({ msg }: { msg?: string }) =>
-  msg ? <p className="text-red-500 text-xs font-bold mt-1.5">{msg}</p> : null
-
-// 16px minimum. Below that, iOS Safari zooms the page on focus.
-const INPUT_BASE =
-  'w-full border-2 rounded-xl px-4 py-3.5 text-base font-medium bg-white ' +
-  'placeholder:text-gray-400 text-[#1A1A2E] focus:outline-none transition-colors'
+const FieldError = ({ id, msg }: { id: string; msg?: string }) =>
+  msg ? <p id={id} className="mt-1.5 text-[13px] font-semibold text-waste">{msg}</p> : null
 
 export default function CareersClient() {
   const [form, setForm] = useState<CareersForm>(EMPTY)
@@ -123,11 +131,10 @@ export default function CareersClient() {
   const monthly = deals * DEAL_VALUE * REP_SHARE
 
   const inputClass = (field: keyof CareersForm) =>
-    `${INPUT_BASE} ${
-      errors[field]
-        ? 'border-red-400 focus:border-red-400'
-        : 'border-gray-200 focus:border-[#0057C2]'
-    }`
+    `field ${errors[field] ? 'border-waste focus:border-waste focus:ring-waste/15' : ''}`
+
+  const described = (k: keyof CareersForm) =>
+    errors[k] ? { 'aria-invalid': true, 'aria-describedby': `cr-${k}-err` } : {}
 
   // Name, phone and email. The CV checks mirror the server's, so an
   // applicant hears about a wrong file type here, instantly, rather than
@@ -141,21 +148,24 @@ export default function CareersClient() {
     }
     if (form.cv) {
       if (!CV_TYPES.test(form.cv.name)) e.cv = 'Please attach a PDF or Word document'
-      else if (form.cv.size > CV_MAX_BYTES) e.cv = 'That file is over 5 MB — attach a smaller one, or apply without it'
+      else if (form.cv.size > CV_MAX_BYTES) e.cv = 'That file is over 5 MB. Attach a smaller one, or apply without it'
     }
     if (!form.gdpr) e.gdpr = 'Please tick this so we can call you back'
     return e
   }
 
   const pickCv = (file: File | null) => {
-    setForm({ ...form, cv: file })
-    setErrors({ ...errors, cv: undefined })
+    setForm(f => ({ ...f, cv: file }))
+    setErrors(er => ({ ...er, cv: undefined }))
   }
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (ev: FormEvent) => {
+    ev.preventDefault()
     const e = validate()
     if (Object.keys(e).length > 0) {
       setErrors(e)
+      const first = Object.keys(e)[0]
+      document.getElementById(first === 'cv' ? 'cv' : first)?.focus()
       return
     }
     setErrors({})
@@ -185,30 +195,25 @@ export default function CareersClient() {
 
   /* ── the form, rendered once, high on the page ───────────────────────── */
   const formBlock = submitted ? (
-    <div className="text-center py-10">
-      <div className="w-14 h-14 rounded-full bg-[#00C48C] text-white flex items-center justify-center mx-auto mb-5">
-        <CircleCheckBig size={26} aria-hidden="true" />
-      </div>
-      <h2 className="text-2xl font-black tracking-tight text-[#1A1A2E] mb-3">
-        Got it. We'll call you.
+    <div className="flex flex-col items-center py-10 text-center" role="status">
+      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-energy-soft text-energy">
+        <CircleCheckBig size={32} aria-hidden="true" />
+      </span>
+      <h2 className="mt-6 text-2xl font-black text-ink">
+        Got it. We&apos;ll call you.
       </h2>
-      <p className="text-sm text-[#4A4A5E] max-w-md mx-auto leading-relaxed">
-        Usually within a couple of working days. It's a short call — what
-        you've done before, how the split works, and whether it suits you.
+      <p className="mt-2 max-w-md leading-relaxed text-ink">
+        Usually within a couple of working days. It&apos;s a short call about what
+        you&apos;ve done before, how the split works, and whether it suits you.
       </p>
-      <Link
-        href="/"
-        className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#0057C2] hover:text-[#003E8A]"
-      >
+      <Link href="/" className="link-arrow mt-7 text-sm">
         Back to the site <ArrowRight size={14} aria-hidden="true" />
       </Link>
     </div>
   ) : (
-    <div className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="relative space-y-5">
       <div>
-        <label htmlFor="fullName" className="block text-sm font-bold text-[#1A1A2E] mb-2">
-          Your name
-        </label>
+        <label htmlFor="fullName" className="field-label">Your name</label>
         <input
           id="fullName"
           type="text"
@@ -217,51 +222,50 @@ export default function CareersClient() {
           onChange={(e) => setForm({ ...form, fullName: e.target.value })}
           className={inputClass('fullName')}
           placeholder="First and last name"
+          {...described('fullName')}
         />
-        <FieldError msg={errors.fullName} />
+        <FieldError id="cr-fullName-err" msg={errors.fullName} />
       </div>
 
-      <div>
-        <label htmlFor="phone" className="block text-sm font-bold text-[#1A1A2E] mb-2">
-          Mobile number
-        </label>
-        <input
-          id="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          value={form.phone}
-          onChange={(e) => setForm({ ...form, phone: e.target.value })}
-          className={inputClass('phone')}
-          placeholder="07…"
-        />
-        <FieldError msg={errors.phone} />
-      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="phone" className="field-label">Mobile number</label>
+          <input
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            className={inputClass('phone')}
+            placeholder="07…"
+            {...described('phone')}
+          />
+          <FieldError id="cr-phone-err" msg={errors.phone} />
+        </div>
 
-      <div>
-        <label htmlFor="email" className="block text-sm font-bold text-[#1A1A2E] mb-2">
-          Email
-        </label>
-        <input
-          id="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className={inputClass('email')}
-          placeholder="you@example.com"
-        />
-        <FieldError msg={errors.email} />
+        <div>
+          <label htmlFor="email" className="field-label">Email</label>
+          <input
+            id="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            className={inputClass('email')}
+            placeholder="you@example.com"
+            {...described('email')}
+          />
+          <FieldError id="cr-email-err" msg={errors.email} />
+        </div>
       </div>
 
       {/* Tap targets, not a <select>. A native picker on mobile is three
           interactions; these are one, and the options are readable without
           opening anything. */}
-      <div>
-        <span className="block text-sm font-bold text-[#1A1A2E] mb-2">
-          Which role?
-        </span>
+      <fieldset>
+        <legend className="field-label">Which role?</legend>
         <div className="grid grid-cols-3 gap-2.5">
           {ROLES.map((r) => {
             const active = form.roleType === r.value
@@ -271,43 +275,39 @@ export default function CareersClient() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setForm({ ...form, roleType: r.value })}
-                className={`rounded-xl border-2 px-2 py-3 text-center transition-colors ${
+                className={`min-h-[64px] rounded-xl px-2 py-3 text-center transition-colors ${
                   active
-                    ? 'border-[#0057C2] bg-[#E0ECFB]'
-                    : 'border-gray-200 bg-white hover:border-[#8FB4E4]'
+                    ? 'bg-brand text-white'
+                    : 'bg-paper text-ink hover:bg-brand-soft'
                 }`}
               >
-                <span className="block text-sm font-black text-[#1A1A2E] leading-tight">
-                  {r.label}
-                </span>
-                <span className="mt-1 block text-[11px] text-[#4A4A5E] leading-tight">
-                  {r.hint}
-                </span>
+                <span className="block text-sm font-black leading-tight">{r.label}</span>
+                <span className="mt-1 block text-[13px] leading-tight">{r.hint}</span>
               </button>
             )
           })}
         </div>
-      </div>
+      </fieldset>
 
       {/* CV — optional. The native file input is visually hidden but stays
           in the label, so tapping anywhere on the box opens the picker (Files
           on iPhone, Drive/Downloads on Android) and it remains reachable by
           keyboard and screen reader. */}
       <div>
-        <span className="block text-sm font-bold text-[#1A1A2E] mb-2">
-          CV <span className="font-medium text-[#4A4A5E]">(optional)</span>
+        <span className="field-label">
+          CV <span className="font-normal text-ink-subtle">(optional)</span>
         </span>
         {form.cv ? (
-          <div className="flex items-center gap-3 rounded-xl border-2 border-[#0057C2] bg-[#E0ECFB] px-4 py-3">
-            <Paperclip size={16} className="text-[#0057C2] flex-shrink-0" aria-hidden="true" />
-            <span className="flex-1 min-w-0 truncate text-sm font-semibold text-[#1A1A2E]">
+          <div className="flex items-center gap-3 rounded-xl bg-brand-soft px-4 py-3">
+            <Paperclip size={16} className="shrink-0 text-brand" aria-hidden="true" />
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">
               {form.cv.name}
             </span>
             <button
               type="button"
               onClick={() => pickCv(null)}
               aria-label="Remove CV"
-              className="rounded-full p-1 text-[#4A4A5E] hover:bg-white hover:text-[#1A1A2E]"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-ink-muted hover:bg-white hover:text-ink"
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -315,13 +315,13 @@ export default function CareersClient() {
         ) : (
           <label
             htmlFor="cv"
-            className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed px-4 py-3.5 transition-colors ${
-              errors.cv ? 'border-red-400' : 'border-gray-300 hover:border-[#0057C2]'
+            className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl px-4 py-3.5 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-brand ${
+              errors.cv ? 'bg-waste-soft' : 'bg-paper hover:bg-brand-soft'
             }`}
           >
-            <Paperclip size={16} className="text-[#0057C2] flex-shrink-0" aria-hidden="true" />
-            <span className="text-sm text-[#4A4A5E]">
-              <span className="font-bold text-[#0057C2]">Attach a CV</span> — PDF or Word, up to 5 MB
+            <Paperclip size={16} className="shrink-0 text-brand" aria-hidden="true" />
+            <span className="text-sm text-ink">
+              <span className="font-bold text-brand">Attach a CV</span>. PDF or Word, up to 5 MB
             </span>
             <input
               id="cv"
@@ -329,35 +329,33 @@ export default function CareersClient() {
               accept={CV_ACCEPT}
               className="sr-only"
               onChange={(e) => pickCv(e.target.files?.[0] ?? null)}
+              {...described('cv')}
             />
           </label>
         )}
-        <FieldError msg={errors.cv} />
+        <FieldError id="cr-cv-err" msg={errors.cv} />
       </div>
 
       <details className="group">
-        <summary className="cursor-pointer text-sm font-bold text-[#0057C2] hover:underline list-none">
-          + Add a note (optional)
+        <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark [&::-webkit-details-marker]:hidden">
+          <Plus size={16} aria-hidden="true" className="transition-transform group-open:rotate-45" />
+          Add a note (optional)
         </summary>
-        <div className="mt-4 space-y-4">
-          <div>
-            <label htmlFor="notes" className="block text-sm font-bold text-[#1A1A2E] mb-2">
-              Anything you want us to know
-            </label>
-            <textarea
-              id="notes"
-              rows={3}
-              value={form.notes}
-              onChange={(e) => setForm({ ...form, notes: e.target.value })}
-              className={inputClass('notes')}
-              placeholder="What you've sold before, why this, when you can start."
-            />
-          </div>
+        <div className="mt-3">
+          <label htmlFor="notes" className="field-label">Anything you want us to know</label>
+          <textarea
+            id="notes"
+            rows={3}
+            value={form.notes}
+            onChange={(e) => setForm({ ...form, notes: e.target.value })}
+            className="field"
+            placeholder="What you've sold before, why this, when you can start."
+          />
         </div>
       </details>
 
       {/* Honeypot — hidden from people, filled by bots. */}
-      <div className="absolute left-[-9999px]" aria-hidden="true">
+      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Leave this empty</label>
         <input
           id="website"
@@ -369,137 +367,127 @@ export default function CareersClient() {
         />
       </div>
 
-      <label className="flex gap-3 items-start cursor-pointer">
-        <input
-          type="checkbox"
-          checked={form.gdpr}
-          onChange={(e) => setForm({ ...form, gdpr: e.target.checked })}
-          className="mt-0.5 w-5 h-5 accent-[#0057C2] flex-shrink-0"
-        />
-        <span className="text-xs text-[#4A4A5E] leading-relaxed">
-          I'm happy for mybusinessdeals to call me about this role.
-        </span>
-      </label>
-      <FieldError msg={errors.gdpr} />
+      <div>
+        <label htmlFor="cr-gdpr" className="flex cursor-pointer items-start gap-3">
+          <input
+            id="cr-gdpr"
+            type="checkbox"
+            checked={form.gdpr}
+            onChange={(e) => setForm({ ...form, gdpr: e.target.checked })}
+            className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-brand"
+            {...described('gdpr')}
+          />
+          <span className="text-base leading-relaxed text-ink">
+            I&apos;m happy for mybusinessdeals to call me about this role.
+          </span>
+        </label>
+        <FieldError id="cr-gdpr-err" msg={errors.gdpr} />
+      </div>
 
       {failed && (
-        <div className="bg-red-50 border-2 border-red-200 rounded-xl p-4">
-          <p className="text-sm text-red-700 leading-relaxed">
-            Something went wrong sending that.{form.cv ? ' Try once without the CV attached — if that works, email the CV to us afterwards. ' : ' '}Or call{' '}
-            <a href="tel:+441614702343" className="font-bold underline">0161 470 2343</a>{' '}
+        <div role="alert" className="flex gap-3 rounded-xl bg-amber-soft p-4">
+          <TriangleAlert size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-waste" />
+          <p className="text-sm leading-relaxed text-ink">
+            Something went wrong sending that.{form.cv ? ' Try once without the CV attached. If that works, email the CV to us afterwards. ' : ' '}Or call{' '}
+            <a href={`tel:${SITE.phoneE164}`} className="font-bold underline">{SITE.phone}</a>{' '}
             or email{' '}
-            <a href="mailto:hello@mybusinessdeals.co.uk" className="font-bold underline">
-              hello@mybusinessdeals.co.uk
-            </a>{' '}
-            and we'll pick it up from there.
+            <a href={`mailto:${SITE.email}`} className="font-bold underline">{SITE.email}</a>{' '}
+            and we&apos;ll pick it up from there.
           </p>
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={handleSubmit}
-        disabled={loading}
-        className="w-full bg-[#0057C2] text-white font-black text-sm px-6 py-4 rounded-full uppercase tracking-wider hover:bg-[#003E8A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-      >
+      <button type="submit" disabled={loading} className="btn-primary w-full py-[18px] text-base">
         {loading ? 'Sending…' : 'Apply'}
+        {!loading && <ArrowRight size={18} aria-hidden="true" />}
       </button>
 
-      <p className="text-[11px] text-[#4A4A5E] text-center leading-relaxed">
-        We use this to consider your application and nothing else — see
+      <p className="text-center text-[13px] leading-relaxed text-ink-subtle">
+        We use this to consider your application and nothing else. See
         our{' '}
-        <Link href="/privacy/" className="underline hover:text-[#0057C2]">
+        <Link href="/privacy/" className="underline hover:text-brand">
           privacy policy
         </Link>
         .
       </p>
-    </div>
+    </form>
   )
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
+    <main className="min-h-svh bg-white">
       {/* Hero + form together.
           The form used to sit below four sections of persuasion. Most of this
           page's traffic arrives from the recruitment posts, having already
           read the pitch — making them scroll past it again to find two input
           boxes was the whole problem. The persuasion is still here, below,
           for anyone who needs it. */}
-      <section className="bg-[#0057C2] text-white pt-28 pb-14 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-          <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547] mb-4">
-              Now hiring · UK only
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-black leading-[0.98] tracking-tighter mb-6">
-              Field sales &amp; telesales.<br />Commission only.<br />
-              <span className="text-[#FFB547]">50% of every deal.</span>
+      <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="careers-heading">
+        <div className="mx-auto grid max-w-site items-start gap-12 px-5 sm:px-8 py-14 sm:py-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-24">
+          <div className="lg:pt-6">
+            <h1 id="careers-heading" className="text-display-xl font-black">
+              Field sales &amp; telesales jobs
             </h1>
-            <p className="text-sm sm:text-base text-[#E0ECFB] max-w-md leading-relaxed">
-              We broker energy, insurance, waste and broadband for UK
-              businesses. Average commission to us is around £1,000 a deal —
-              half of it is yours. You get the CRM, the renewal data and full
-              sight of every rate.
+            <p className="mt-6 max-w-xl text-xl leading-relaxed text-white">
+              Commission only, 50% of every deal, UK only. We broker energy,
+              insurance, waste and broadband for UK businesses. Average
+              commission to us is around £1,000 a deal and half of it is yours.
+              You get the CRM, the renewal data and full sight of every rate.
             </p>
-            <p className="mt-6 text-xs text-[#8FB4E4] leading-relaxed">
+            <p className="mt-6 leading-relaxed text-white">
               Name, number and email. CV if you have one, no cover letter.
-              We'll call you.
+              We&apos;ll call you.
             </p>
+            <a href="#before-you-apply" className="btn-ghost-light mt-8 hidden lg:inline-flex">
+              Read the honest bit first
+            </a>
           </div>
 
-          <div id="apply" className="bg-white rounded-2xl p-6 sm:p-7 shadow-[0_24px_60px_-18px_rgba(0,20,60,0.5)]">
+          <div id="apply" className="-mx-5 scroll-mt-28 bg-white px-5 py-8 text-ink sm:mx-0 sm:rounded-4xl sm:p-8">
             {formBlock}
           </div>
         </div>
       </section>
 
-      {/* What you get */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#1A1A2E] mb-8">
-            What you get
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {perks.map((p) => {
-              const Icon = p.icon
-              return (
-                <div key={p.title} className="bg-white rounded-2xl p-6 border-l-4 border-[#0057C2]">
-                  <div className="w-10 h-10 rounded-xl bg-[#E0ECFB] text-[#0057C2] flex items-center justify-center mb-4">
-                    <Icon size={18} strokeWidth={2.2} aria-hidden="true" />
-                  </div>
-                  <h3 className="font-bold text-sm mb-2 tracking-tight text-[#1A1A2E]">{p.title}</h3>
-                  <p className="text-xs text-[#4A4A5E] leading-relaxed">{p.desc}</p>
-                </div>
-              )
-            })}
-          </div>
+      {/* A place photograph of the town we work from (not our team or office) */}
+      <PlaceBand photo="bolton-market-hall" />
+
+      {/* What you get: two-column text, no cards */}
+      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="perks-heading">
+        <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <h2 id="perks-heading" className="text-display-lg font-black text-ink">What you get</h2>
+          <Reveal stagger as="ul" className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {perks.map((p) => (
+              <li key={p.title}>
+                <h3 className="text-xl font-black text-ink">{p.title}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-ink">{p.desc}</p>
+              </li>
+            ))}
+          </Reveal>
         </div>
       </section>
 
-      {/* Earnings calculator */}
-      <section className="py-12 px-4 sm:px-6 bg-[#003E8A] text-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-3">
-            What it pays
-          </h2>
-          <p className="text-xs text-[#8FB4E4] mb-8">
-            Drag to set how many deals you close in a month.
-          </p>
+      {/* Earnings calculator: centred, big number */}
+      <section className="bg-brand-dark px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="pay-heading">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 id="pay-heading" className="text-display-lg font-black">What it pays</h2>
+          <p className="mt-4 text-lg text-white">Drag to set how many deals you close in a month.</p>
+          <label htmlFor="deals" className="sr-only">Deals closed per month</label>
           <input
+            id="deals"
             type="range"
             min={1}
             max={20}
             value={deals}
-            aria-label="Deals closed per month"
             onChange={(e) => setDeals(Number(e.target.value))}
-            className="w-full max-w-md accent-[#FFB547]"
+            className="mt-10 h-11 w-full max-w-md cursor-pointer accent-amber"
           />
-          <p className="mt-5 text-sm text-[#E0ECFB]">
-            {deals} {deals === 1 ? 'deal' : 'deals'} a month
-          </p>
-          <p className="text-5xl sm:text-6xl font-black text-[#FFB547] mt-2">
+          <p className="mt-4 text-display-xl font-black tabular-nums text-amber" aria-live="polite">
             £{monthly.toLocaleString('en-GB')}
           </p>
-          <p className="text-xs text-[#8FB4E4] mt-3 max-w-md mx-auto leading-relaxed">
+          <output htmlFor="deals" className="mt-1 block text-lg font-bold text-white">
+            a month from {deals} {deals === 1 ? 'deal' : 'deals'}
+          </output>
+          <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-white">
             Illustrative, based on a ~£1,000 average commission and a 50% share
             of net commission actually received. Your earnings depend entirely
             on what you close.
@@ -507,34 +495,27 @@ export default function CareersClient() {
         </div>
       </section>
 
-      {/* The honest bit — this is the real filter, and it costs nothing. */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#1A1A2E] mb-3">
-            Before you apply
-          </h2>
-          <p className="text-xs text-[#4A4A5E] mb-7 leading-relaxed">
+      {/* The honest bit: this is the real filter, and it costs nothing. */}
+      <section id="before-you-apply" className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="honest-heading">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="honest-heading" className="text-display-lg font-black text-ink">Before you apply</h2>
+          <p className="mt-5 text-lg leading-relaxed text-ink">
             We would rather talk you out of it now than have you leave in three
             weeks. Read this properly.
           </p>
-          <ul className="space-y-3">
+          <Reveal stagger as="ul" className="mt-10 space-y-6">
             {honest.map((h) => (
-              <li key={h} className="flex gap-3 bg-white rounded-xl p-4 border-l-4 border-[#FFB547]">
-                <span className="text-xs text-[#1A1A2E] leading-relaxed">{h}</span>
-              </li>
+              <li key={h} className="text-xl font-bold leading-relaxed text-ink">{h}</li>
             ))}
-          </ul>
-          <p className="text-xs text-[#4A4A5E] mt-6 leading-relaxed">
+          </Reveal>
+          <p className="mt-10 text-lg leading-relaxed text-ink">
             Still here? Then it probably is for you. The people who do well at
             this are the ones who read that list and shrugged.
           </p>
 
           {!submitted && (
-            <a
-              href="#apply"
-              className="mt-8 inline-flex items-center gap-2 bg-[#0057C2] text-white font-black text-xs px-6 py-3.5 rounded-full uppercase tracking-wider hover:bg-[#003E8A] transition-colors"
-            >
-              Apply — takes a minute <ArrowRight size={14} aria-hidden="true" />
+            <a href="#apply" className="btn-blue mt-8">
+              Apply, it takes a minute <ArrowRight size={16} aria-hidden="true" />
             </a>
           )}
         </div>

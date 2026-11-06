@@ -39,15 +39,23 @@ export type LeadPayload = {
   /** Honeypot — must stay empty. Bots fill it; humans never see it. */
   website?: string
 
+  // Every key below is in $LEAD_FIELDS in public/api/submit-lead.php.
+  // Keys that the endpoint does not accept were removed on 6 Nov 2026
+  // (coverType, wasteStreams, monthlySpend, broadband*, wasteVolume, finance
+  // fields): sending them compiled fine but the data was silently dropped,
+  // which hid real bugs in four forms. Now a wrong key is a type error.
+
   // Energy
   energyType?: string
   currentSupplier?: string
   contractEndDate?: string
-  monthlySpend?: string
+  /** Free text, e.g. "£450 per month (monthly figure)". */
+  annualSpend?: string
+  meterNumber?: string
+  usage?: string
 
   // Insurance
   coverNeeded?: string
-  coverType?: string
   insProvider?: string
   renewalDate?: string
   employees?: string
@@ -55,23 +63,15 @@ export type LeadPayload = {
 
   // Waste
   wasteType?: string
-  wasteStreams?: string
   wasteProvider?: string
   wasteFrequency?: string
-  wasteVolume?: string
   wasteSpend?: string
+  binSize?: string
 
   // Broadband
-  broadbandSupplier?: string
-  broadbandSpeed?: string
-  broadbandContractEnd?: string
-  broadbandMonthlySpend?: string
+  broadbandType?: string
   broadbandNotes?: string
-
-  // Finance
-  financeType?: string
-  amount?: string
-  tradingHistory?: string
+  currentSpeed?: string
 
   // Partners
   partnerType?: string

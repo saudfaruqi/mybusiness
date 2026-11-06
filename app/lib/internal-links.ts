@@ -39,31 +39,31 @@ export interface InternalLink {
 /** The four money pages plus the hub. Everything should feed one of these. */
 export const SERVICES: Record<string, InternalLink> = {
   energy: {
-    href: '/energy',
+    href: '/energy/',
     label: 'Compare business energy',
     context: 'Gas and electricity from 30+ UK suppliers',
     kind: 'service',
   },
   waste: {
-    href: '/waste',
+    href: '/waste/',
     label: 'Compare commercial waste collection',
     context: 'General, recycling, food and hazardous waste',
     kind: 'service',
   },
   insurance: {
-    href: '/insurance',
+    href: '/insurance/',
     label: 'Compare business insurance',
     context: 'Liability, contents, and trade-specific cover',
     kind: 'service',
   },
   broadband: {
-    href: '/broadband',
+    href: '/broadband/',
     label: 'Compare business broadband and leased lines',
     context: 'Fibre, leased lines and connectivity',
     kind: 'service',
   },
   services: {
-    href: '/services',
+    href: '/services/',
     label: 'All business cost comparison services',
     context: 'One broker for every overhead',
     kind: 'service',
@@ -72,21 +72,21 @@ export const SERVICES: Record<string, InternalLink> = {
 
 /** Cluster hubs. Linking to a hub passes equity to a whole section. */
 export const tradesHub: InternalLink = {
-  href: '/trades',
+  href: '/trades/',
   label: 'Business costs by trade',
   context: 'Energy, waste, insurance and broadband, one trade at a time',
   kind: 'trade',
 }
 
 export const supplierHub: InternalLink = {
-  href: '/energy/suppliers',
+  href: '/energy/suppliers/',
   label: 'UK business energy suppliers',
   context: 'How each supplier handles contracts and renewals',
   kind: 'supplier',
 }
 
 export const coverHub: InternalLink = {
-  href: '/insurance',
+  href: '/insurance/',
   label: 'Business insurance by cover type',
   context: 'Contents, liability, indemnity, interruption and cyber',
   kind: 'cover',
@@ -95,19 +95,19 @@ export const coverHub: InternalLink = {
 /** Tools. These are the link-earning assets — surface them widely. */
 export const TOOLS: Record<string, InternalLink> = {
   binCost: {
-    href: '/waste/bin-cost-calculator',
+    href: '/waste/bin-cost-calculator/',
     label: 'Commercial waste cost calculator',
     context: 'Are you paying to move empty space?',
     kind: 'tool',
   },
   leasedLine: {
-    href: '/broadband/leased-line-cost-calculator',
+    href: '/broadband/leased-line-cost-calculator/',
     label: 'Leased line cost calculator',
     context: 'Is a leased line worth it over 36 months?',
     kind: 'tool',
   },
   contractEnd: {
-    href: '/energy/contract-end-date-checker',
+    href: '/energy/contract-end-date-checker/',
     label: 'Contract end date checker',
     context: 'When can you switch, and what does waiting cost?',
     kind: 'tool',
@@ -115,7 +115,7 @@ export const TOOLS: Record<string, InternalLink> = {
 }
 
 export const binHub: InternalLink = {
-  href: '/waste/bins',
+  href: '/waste/bins/',
   label: 'Commercial bin sizes and costs',
   context: '240L to 1100L compared',
   kind: 'bin',
@@ -127,7 +127,7 @@ export function tradeLink(slug: string): InternalLink | null {
   const t = getTradeBySlug(slug)
   if (!t) return null
   return {
-    href: `/trades/${t.slug}`,
+    href: `/trades/${t.slug}/`,
     label: t.name,
     context: t.cardBlurb,
     kind: 'trade',
@@ -138,7 +138,7 @@ export function locationLink(slug: string): InternalLink | null {
   const l = getLocationBySlug(slug)
   if (!l) return null
   return {
-    href: `/locations/${l.slug}`,
+    href: `/locations/${l.slug}/`,
     label: `Business costs in ${l.name}`,
     context: `${l.county} — local comparison`,
     kind: 'location',
@@ -149,7 +149,7 @@ export function supplierLink(slug: string): InternalLink | null {
   const s = getSupplierBySlug(slug)
   if (!s) return null
   return {
-    href: `/energy/suppliers/${s.slug}`,
+    href: `/energy/suppliers/${s.slug}/`,
     label: s.name,
     context: s.cardBlurb,
     kind: 'supplier',
@@ -160,7 +160,7 @@ export function binLink(slug: string): InternalLink | null {
   const b = getBinBySlug(slug)
   if (!b) return null
   return {
-    href: `/waste/bins/${b.slug}`,
+    href: `/waste/bins/${b.slug}/`,
     label: b.name,
     context: b.cardBlurb,
     kind: 'bin',
@@ -170,14 +170,14 @@ export function binLink(slug: string): InternalLink | null {
 export function coverLink(slug: string): InternalLink | null {
   const c = getCoverBySlug(slug)
   if (!c) return null
-  return { href: `/insurance/${c.slug}`, label: c.name, context: c.cardBlurb, kind: 'cover' }
+  return { href: `/insurance/${c.slug}/`, label: c.name, context: c.cardBlurb, kind: 'cover' }
 }
 
 export function guideLink(slug: string): InternalLink | null {
   const p = getPostBySlug(slug)
   if (!p) return null
   return {
-    href: `/blog/${p.slug}`,
+    href: `/blog/${p.slug}/`,
     label: p.title,
     context: p.description.slice(0, 90) + (p.description.length > 90 ? '…' : ''),
     kind: 'guide',
@@ -223,7 +223,7 @@ export function relatedFor(
       TOOLS.binCost,
       tradesHub,
       ...(hasCaseStudies() && getCaseStudiesForTrade(t.slug).length
-        ? [{ href: '/case-studies', label: 'Customer stories', context: 'Real businesses, real figures', kind: 'story' as LinkKind }]
+        ? [{ href: '/case-studies/', label: 'Customer stories', context: 'Real businesses, real figures', kind: 'story' as LinkKind }]
         : []),
     ])
   }

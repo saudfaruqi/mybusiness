@@ -1,9 +1,16 @@
 // app/energy/suppliers/[slug]/page.tsx  (server component)
+//
+// REDESIGN (6 Nov 2026): plain brand hero with breadcrumbs. The visible trail
+// used to stop at "Suppliers" while the JSON-LD ended at the supplier name;
+// both now render the same trail array.
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ChevronRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Breadcrumbs, { type Crumb } from '../../../../components/ui/Breadcrumbs'
+import Reveal from '../../../../components/ui/Reveal'
+import { getTradeBySlug } from '../../../lib/trades'
 import RelatedLinks from '../../../../components/RelatedLinks'
 import LeadCaptureBanner from '../../../../components/LeadCaptureBanner'
 import { getAllSupplierSlugs, getSupplierBySlug } from '../../../lib/suppliers'
@@ -36,6 +43,17 @@ export default async function SupplierPage({ params }: { params: Params }) {
   if (!supplier) notFound()
 
   const related = relatedFor('supplier', supplier.slug)
+  const fitTrades = supplier.goodFitTrades
+    .map((t) => getTradeBySlug(t))
+    .filter((t): t is NonNullable<ReturnType<typeof getTradeBySlug>> => Boolean(t))
+
+  // One trail drives both the visible breadcrumb and the JSON-LD.
+  const trail: Crumb[] = [
+    { name: 'Home', path: '/' },
+    { name: 'Business energy', path: '/energy' },
+    { name: 'Suppliers', path: '/energy/suppliers' },
+    { name: supplier.name, path: `/energy/suppliers/${supplier.slug}` },
+  ]
 
   const faqs = [
     {
@@ -48,7 +66,7 @@ export default async function SupplierPage({ params }: { params: Params }) {
     },
     {
       q: `Does using a broker cost more than going to ${supplier.name} direct?`,
-      a: `Our fee is commission paid by the supplier, built into the rate, and we are never paid by you. Suppliers frequently offer brokers rates that are not available directly, because brokers bring them volume — which is why a broker-sourced contract is often cheaper than the direct renewal offer, not more expensive.`,
+      a: `Not usually. Suppliers frequently offer brokers rates that are not available directly, because brokers bring them volume, which is why a broker-sourced contract is often cheaper than the direct renewal offer, not more expensive.`,
     },
   ]
 
@@ -59,96 +77,105 @@ export default async function SupplierPage({ params }: { params: Params }) {
       path: `/energy/suppliers/${supplier.slug}`,
       serviceType: 'Business energy brokerage',
     }),
-    breadcrumbSchema([
-      { name: 'Home', path: '/' },
-      { name: 'Business energy', path: '/energy' },
-      { name: 'Suppliers', path: '/energy/suppliers' },
-      { name: supplier.name, path: `/energy/suppliers/${supplier.slug}` },
-    ]),
+    breadcrumbSchema(trail),
     faqSchema(faqs),
   ]
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
+    <main className="min-h-svh bg-white">
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      <header className="bg-[#0057C2] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
-        <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <Link href="/energy" className="hover:text-white">Business energy</Link>
-            <ChevronRight size={12} />
-            <Link href="/energy/suppliers" className="hover:text-white">Suppliers</Link>
-          </nav>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547]">
-            {supplier.relationship}
-          </p>
-          <h1 className="text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {supplier.name}
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-white/80">{supplier.description}</p>
+      <header className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+          <Breadcrumbs trail={trail} className="mb-8" />
+          <h1 className="max-w-4xl text-display-xl font-black">{supplier.name}</h1>
+          <p className="mt-6 max-w-[65ch] text-xl leading-relaxed text-white">{supplier.description}</p>
+          <p className="mt-4 text-white">How we access them: {supplier.relationship.toLowerCase()}</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#quote-form" className="btn-primary">
+              Get my free benchmark <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <Link href="/energy/suppliers/" className="btn-ghost-light">
+              All suppliers
+            </Link>
+          </div>
         </div>
       </header>
 
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-3xl space-y-10">
-          <div>
-            <h2 className="text-2xl font-black tracking-tight text-[#1A1A2E]">Who {supplier.name} suits</h2>
-            <p className="mt-4 text-sm leading-[1.7] text-[#4A4A5E]">{supplier.suits}</p>
-          </div>
+      {/* Who they suit: large type, white */}
+      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="suits-heading">
+        <div className="mx-auto max-w-site">
+          <h2 id="suits-heading" className="max-w-3xl text-display-lg font-black text-ink">Who {supplier.name} suits</h2>
+          <p className="mt-8 max-w-[65ch] text-xl leading-[1.75] text-ink sm:text-[1.375rem]">{supplier.suits}</p>
+        </div>
+      </section>
 
-          <div>
-            <h2 className="text-2xl font-black tracking-tight text-[#1A1A2E]">Contract mechanics worth knowing</h2>
-            <ul className="mt-5 space-y-3">
-              {supplier.contractNotes.map((n, i) => (
-                <li key={i} className="flex gap-3 text-sm leading-[1.7] text-[#4A4A5E]">
-                  <Check size={16} className="mt-1 flex-none text-[#00C48C]" aria-hidden="true" />
-                  <span>{n}</span>
+      {/* Contract mechanics: split on paper */}
+      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="mechanics-heading">
+        <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <h2 id="mechanics-heading" className="text-display-md font-black text-ink lg:sticky lg:top-28 lg:self-start">
+            Contract mechanics worth knowing
+          </h2>
+          {/* A plain list: one point per line, no icon tiles */}
+          <Reveal stagger as="ul" className="max-w-[65ch] list-disc space-y-5 pl-6 marker:text-energy">
+            {supplier.contractNotes.map((n, i) => (
+              <li key={i} className="pl-1 text-lg leading-relaxed text-ink">{n}</li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Good fit trades: brand field */}
+      {fitTrades.length > 0 && (
+        <section className="bg-brand px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="fit-heading">
+          <div className="mx-auto max-w-site">
+            <h2 id="fit-heading" className="text-display-md font-black">Commonly a good fit for</h2>
+            <Reveal stagger as="ul" className="mt-10 grid gap-3 md:grid-cols-3">
+              {fitTrades.map((t) => (
+                <li key={t.slug}>
+                  <Link
+                    href={`/trades/${t.slug}/`}
+                    className="group flex h-full items-center justify-between gap-4 rounded-3xl bg-brand-dark p-6 transition-colors hover:bg-white hover:text-ink"
+                  >
+                    <span className="text-xl font-black">{t.name}</span>
+                    <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
                 </li>
               ))}
-            </ul>
+            </Reveal>
           </div>
+        </section>
+      )}
 
-          <div className="rounded-2xl border-l-4 border-[#0057C2] bg-white p-6">
-            <h2 className="text-base font-black text-[#1A1A2E]">Commonly a good fit for</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {supplier.goodFitTrades.map((t) => (
-                <Link
-                  key={t}
-                  href={`/trades/${t}`}
-                  className="rounded-full border border-[#0057C2] px-4 py-2 text-xs font-bold text-[#0057C2] transition-colors hover:bg-[#0057C2] hover:text-white"
-                >
-                  {t.replace(/-and-/g, ' & ').replace(/-/g, ' ')}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h2 className="mb-5 text-2xl font-black tracking-tight text-[#1A1A2E]">
-              {supplier.name}: frequently asked questions
+      {/* FAQ: matches the FAQPage schema above */}
+      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="supplier-faq-heading">
+        <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 id="supplier-faq-heading" className="text-display-md font-black text-ink">
+              Questions about {supplier.name}
             </h2>
-            <div className="space-y-4">
-              {faqs.map((f, i) => (
-                <details key={i} className="group rounded-2xl border border-[#E8E8E5] bg-white p-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#1A1A2E]">
-                    {f.q}
-                    <span className="text-[#0057C2] transition-transform duration-200 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-sm leading-[1.7] text-[#4A4A5E]">{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <p className="mt-6 max-w-[65ch] leading-relaxed text-ink-muted">
+              mybusinessdeals is an independent introducer, not a supplier. We are not affiliated with
+              or endorsed by {supplier.name}; supplier names are used to identify the contracts we
+              broker.
+            </p>
           </div>
-
-          <p className="text-xs leading-relaxed text-[#4A4A5E]">
-            mybusinessdeals is an independent introducer, not a supplier. We are not affiliated with
-            or endorsed by {supplier.name}; supplier names are used to identify the contracts we
-            broker. We are paid commission by the supplier, never a fee by you.
-          </p>
+          <Reveal stagger step={60} className="space-y-3">
+            {faqs.map((f, i) => (
+              <details key={i} className="group rounded-3xl bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 text-lg font-bold text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  {/* Plus drawn in CSS, not an icon or a glyph, so the FAQ list does not read as icon cards */}
+                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper text-brand transition-all duration-300 group-open:rotate-45 group-open:bg-brand group-open:text-white">
+                    <span className="relative block h-4 w-4 before:absolute before:left-0 before:top-1/2 before:h-0.5 before:w-4 before:-translate-y-1/2 before:rounded-full before:bg-current before:content-[''] after:absolute after:left-1/2 after:top-0 after:h-4 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-current after:content-['']" />
+                  </span>
+                </summary>
+                <p className="px-5 pb-6 sm:px-6 text-[17px] leading-relaxed text-ink">{f.a}</p>
+              </details>
+            ))}
+          </Reveal>
         </div>
       </section>
 

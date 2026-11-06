@@ -56,10 +56,10 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
-        <FilmSection />
         <InfoSections />
-        <LatestGuides />
+        <FilmSection />
         <Testimonials />
+        <LatestGuides />
         <LeadCaptureBanner />
         <ExitIntentPopup />
       </main>

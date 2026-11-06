@@ -2,15 +2,27 @@
 //
 // Location hub. Lists every town we cover and pushes crawl equity into each
 // location page below it.
+//
+// REDESIGN (6 Nov 2026): plain brand hero with breadcrumbs (same trail as the
+// JSON-LD), then towns grouped by county: county heading left, town links
+// right.
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ChevronRight, MapPin } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Breadcrumbs, { type Crumb } from '../../components/ui/Breadcrumbs'
+import Reveal from '../../components/ui/Reveal'
 import { getAllLocations } from '../lib/locations'
 import { SITE } from '../lib/site'
 import { breadcrumbSchema, serviceSchema } from '../lib/schema'
 
 const PATH = '/locations'
+
+// One trail drives both the visible breadcrumb and the JSON-LD.
+const TRAIL: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Locations', path: PATH },
+]
 
 export const metadata: Metadata = {
   title: 'Where We Work',
@@ -21,6 +33,11 @@ export const metadata: Metadata = {
 
 export default function LocationsHub() {
   const locations = getAllLocations()
+  // Group by county, keeping the data file's order.
+  const counties = Array.from(new Set(locations.map((l) => l.county))).map((county) => ({
+    county,
+    towns: locations.filter((l) => l.county === county),
+  }))
   const schema = [
     serviceSchema({
       name: 'Local business utility comparison',
@@ -28,57 +45,72 @@ export default function LocationsHub() {
         'Business energy, waste, insurance and broadband comparison for businesses across Greater Manchester and Lancashire.',
       path: PATH,
     }),
-    breadcrumbSchema([
-      { name: 'Home', path: '/' },
-      { name: 'Locations', path: PATH },
-    ]),
+    breadcrumbSchema(TRAIL),
   ]
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
+    <main className="min-h-svh bg-paper">
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      <header className="bg-[#0057C2] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
-        <div className="mx-auto max-w-5xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <span className="text-white/80">Locations</span>
-          </nav>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547]">Every Bill. Beaten.</p>
-          <h1 className="text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Where we work
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80">
+      <header className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+          <Breadcrumbs trail={TRAIL} className="mb-8" />
+          <h1 className="max-w-4xl text-display-xl font-black">Where we work</h1>
+          <p className="mt-6 max-w-[65ch] text-xl leading-relaxed text-white">
             We are based at {SITE.address.street}, {SITE.address.locality}, and we work with
-            businesses across Greater Manchester and Lancashire. We broker nationally — these are
+            businesses across Greater Manchester and Lancashire. We broker nationally. These are
             the areas where we also turn up in person.
           </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#towns" className="btn-primary">
+              Find your town <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a href={`tel:${SITE.phoneE164}`} className="btn-ghost-light">
+              Call {SITE.phone}
+            </a>
+          </div>
         </div>
       </header>
 
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-5xl">
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {locations.map((l) => (
-                <Link
-                  key={l.slug}
-                  href={`/locations/${l.slug}`}
-                  className="group flex flex-col rounded-2xl border-b-4 border-[#0057C2] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <MapPin size={18} className="mb-3 text-[#0057C2]" aria-hidden="true" />
-                  <h2 className="text-lg font-black leading-tight tracking-tight text-[#1A1A2E]">{l.name}</h2>
-                  <p className="mt-1 text-xs font-bold uppercase tracking-wide text-[#4A4A5E]">{l.county}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0057C2]">
-                    Local costs <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              ))}
+      <div id="towns" className="scroll-mt-24">
+        {counties.map((c, idx) => (
+          <section
+            key={c.county}
+            className={`${idx % 2 ? 'bg-white' : 'bg-paper'} px-5 sm:px-8 py-16 lg:py-24`}
+            aria-labelledby={`county-${idx}`}
+          >
+            <div className="mx-auto grid max-w-site gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+              <div>
+                <h2 id={`county-${idx}`} className="text-display-md font-black text-ink">{c.county}</h2>
+                <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-ink">
+                  {c.towns.length} {c.towns.length === 1 ? 'town' : 'towns'}. Each town page covers the local
+                  electricity and gas networks, the council&apos;s trade waste rules and the trades that cluster there.
+                </p>
+              </div>
+              <Reveal stagger step={40} as="ul" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {c.towns.map((l) => (
+                  <li key={l.slug}>
+                    <Link
+                      href={`/locations/${l.slug}/`}
+                      className={`group flex min-h-[72px] items-center justify-between gap-4 rounded-3xl px-6 py-5 transition-colors hover:bg-brand-soft ${
+                        idx % 2 ? 'bg-paper' : 'bg-white'
+                      }`}
+                    >
+                      <span>
+                        <span className="block text-xl font-black text-ink">{l.name}</span>
+                        <span className="mt-0.5 block text-ink-muted">{l.postcodeAreas.join(', ')}</span>
+                      </span>
+                      <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-brand transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </li>
+                ))}
+              </Reveal>
             </div>
-        </div>
-      </section>
+          </section>
+        ))}
+      </div>
     </main>
   )
 }

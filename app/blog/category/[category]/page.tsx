@@ -1,5 +1,8 @@
 // app/blog/category/[category]/page.tsx  (server component)
 //
+// REDESIGN (6 Nov 2026): plain brand hero, visible breadcrumbs that match
+// the BreadcrumbList JSON-LD (added here; the page had none), text tiles.
+//
 // Written for Next.js 15 (async params). On Next 14, change the `params`
 // types from `Promise<{ category: string }>` to `{ category: string }` and remove `await`.
 
@@ -7,7 +10,10 @@ import type { Metadata } from 'next'
 import { OG_IMAGE } from '../../../lib/site'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ChevronRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import Breadcrumbs, { type Crumb } from '../../../../components/ui/Breadcrumbs'
+import Reveal from '../../../../components/ui/Reveal'
+import { breadcrumbSchema } from '../../../lib/schema'
 import {
   SITE_URL,
   getAllCategorySlugs,
@@ -73,47 +79,82 @@ export default async function CategoryPage({ params }: { params: Params }) {
   if (!cat) notFound()
 
   const posts = getPostsByCategory(category)
+  const others = getAllCategorySlugs().filter((s) => s !== category)
+
+  // One trail drives both the visible breadcrumb and the JSON-LD.
+  const trail: Crumb[] = [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: cat.name, path: `/blog/category/${category}/` },
+  ]
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
-      <section className="bg-[#0057C2] px-6 pt-28 pb-14 lg:pt-36 lg:pb-16">
-        <div className="mx-auto max-w-6xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <Link href="/blog" className="hover:text-white">Blog</Link>
-            <ChevronRight size={12} />
-            <span className="text-white/80">{cat.name}</span>
-          </nav>
-          <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl">{cat.name}</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">{cat.description}</p>
+    <main className="min-h-svh bg-paper">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(trail)) }} />
+
+      <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="category-heading">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+          <Breadcrumbs trail={trail} className="mb-8" />
+          <h1 id="category-heading" className="max-w-4xl text-display-xl font-black">{cat.name}</h1>
+          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-white">{cat.description}</p>
+          <Reveal className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link href="/blog/" className="btn-primary">
+              Browse all guides <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link href="/contact/" className="btn-ghost-light">
+              Talk to an advisor
+            </Link>
+          </Reveal>
         </div>
       </section>
 
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="px-5 sm:px-8 py-20 lg:py-28" aria-label={`${cat.name} guides`}>
+        <div className="mx-auto max-w-site">
+          <Reveal stagger step={60} className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group flex flex-col rounded-2xl border-b-4 border-[#0057C2] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <h2 className="text-lg font-black leading-tight tracking-tight text-[#1A1A2E]">{post.title}</h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4A4A5E]">{post.description}</p>
-                <div className="mt-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-[#4A4A5E]/60">
-                  <span>{formatDate(post.updatedAt)}</span>
-                  <span>·</span>
-                  <span>{readingTime(post)} min</span>
-                </div>
-              </Link>
+              <article key={post.slug} className="card card-hover group relative flex flex-col p-5 sm:p-8 hover:bg-brand-soft">
+                <h2 className="text-xl font-black leading-tight text-ink sm:text-2xl">
+                  <Link href={`/blog/${post.slug}/`} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none">
+                    {/* Short title keeps the card heading to two lines; the full title is the guide's H1. */}
+                    {post.seoTitle ?? post.title}
+                  </Link>
+                </h2>
+                <p className="mt-3 flex-1 text-lg leading-relaxed text-ink">{post.description}</p>
+                <p className="mt-6 text-ink-muted">
+                  Updated {formatDate(post.updatedAt)} · {readingTime(post)} min read
+                </p>
+              </article>
             ))}
-          </div>
-          <Link href="/blog" className="mt-10 inline-block text-sm font-bold text-[#0057C2] hover:underline">
-            ← All guides
-          </Link>
+          </Reveal>
         </div>
       </section>
+
+      {/* Other categories: split, a plain list with each category's own description */}
+      <nav aria-labelledby="other-categories-heading" className="bg-white px-5 sm:px-8 py-20 lg:py-24">
+        <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-16">
+          <Reveal>
+            <h2 id="other-categories-heading" className="text-display-md font-black text-ink">More guide topics</h2>
+            <Link href="/blog/" className="link-arrow mt-6 min-h-[44px]">
+              <ArrowLeft size={16} aria-hidden="true" /> All guides
+            </Link>
+          </Reveal>
+          {others.length > 0 && (
+            <Reveal stagger step={60} as="ul" className="space-y-8">
+              {others.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={`/blog/category/${slug}/`}
+                    className="inline-flex min-h-[44px] items-center text-2xl font-black text-brand hover:text-brand-dark"
+                  >
+                    {getCategory(slug)?.name}
+                  </Link>
+                  <p className="mt-1 max-w-[65ch] text-lg leading-relaxed text-ink">{getCategory(slug)?.description}</p>
+                </li>
+              ))}
+            </Reveal>
+          )}
+        </div>
+      </nav>
     </main>
   )
 }

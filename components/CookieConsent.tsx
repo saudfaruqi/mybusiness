@@ -110,6 +110,9 @@ function clearAnalyticsCookies() {
   })
 }
 
+// Visual refresh 6 Nov 2026: panel is a dark ink surface (tone, no shadow or
+// border) with the site's pill buttons. Behaviour unchanged.
+
 /** Loads analytics unless the visitor has objected. Renders the opt-out
  *  panel only when the footer link asks for it — there is no banner. */
 export default function CookieConsent() {
@@ -155,24 +158,24 @@ export default function CookieConsent() {
       role="dialog"
       aria-modal="false"
       aria-label="Analytics settings"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl border border-[#E4E8EF] bg-white p-5 shadow-[0_12px_40px_rgba(0,22,56,0.18)] sm:inset-x-6 sm:bottom-6 sm:p-6"
+      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-3xl bg-ink p-5 text-white sm:inset-x-6 sm:bottom-6 sm:p-6"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <p className="flex-1 text-sm leading-relaxed text-[#4A4A5E]">
-          <span className="font-bold text-[#1A1A2E]">
+        <p className="flex-1 text-base leading-relaxed text-white">
+          <span className="font-bold text-white">
             Analytics is {off ? 'off' : 'on'} for this browser.
           </span>{' '}
           We use Google Analytics only to see which pages help businesses most, with advertising
           features switched off. {gpc && off ? 'Your browser’s privacy signal has turned it off. ' : ''}
-          <Link href="/privacy/" className="font-semibold text-[#0057C2] underline underline-offset-2">
+          <Link href="/privacy/" className="font-semibold text-amber underline underline-offset-2 hover:text-white">
             Privacy policy
           </Link>
         </p>
-        <div className="flex shrink-0 gap-2">
+        <div className="flex shrink-0 flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="rounded-xl border border-[#B9CFEE] bg-white px-4 py-2.5 text-sm font-bold text-[#0057C2] transition hover:border-[#0057C2]"
+            className="btn-ghost-light min-h-[44px] px-5 py-3 text-sm"
           >
             Close
           </button>
@@ -180,7 +183,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={turnOn}
-              className="rounded-xl bg-[#0057C2] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#003E8A]"
+              className="btn-primary min-h-[44px] px-5 py-3 text-sm"
             >
               Turn analytics on
             </button>
@@ -188,7 +191,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={turnOff}
-              className="rounded-xl bg-[#0057C2] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#003E8A]"
+              className="btn-primary min-h-[44px] px-5 py-3 text-sm"
             >
               Turn analytics off
             </button>

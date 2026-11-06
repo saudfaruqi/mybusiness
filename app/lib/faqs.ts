@@ -29,10 +29,6 @@ export const HOMEPAGE_FAQS: Faq[] = [
     a: 'When a fixed business energy contract ends without a new one agreed, your supplier moves you onto deemed or out-of-contract rates. These are typically the most expensive rates a supplier offers. Check your bill for the words "deemed", "variable", "rollover" or "out of contract".',
   },
   {
-    q: 'How is mybusinessdeals paid?',
-    a: 'We are paid a commission by the supplier when you take out a contract, never by you.',
-  },
-  {
     q: 'Do I have to switch supplier?',
     a: 'No. A benchmark review shows you what your rate should be against the current market. If your existing deal is competitive we will tell you so. Many of our best outcomes are renegotiated with a customer\u2019s existing supplier.',
   },
@@ -92,7 +88,7 @@ export const INSURANCE_FAQS: Faq[] = [
   },
   {
     q: 'Is your insurance comparison service free?',
-    a: 'Yes. We are paid a commission by the insurer or provider when you take out a policy, never by you.',
+    a: 'Yes. Comparing your cover with us is free.',
   },
 ]
 
@@ -177,7 +173,7 @@ export const PARTNER_FAQS: Faq[] = [
   },
   {
     q: 'What kind of clients should I refer?',
-    a: 'Any UK business — especially those out of contract, on rollover rates, or that have recently moved premises. If they get a business energy bill, they\u2019re a fit.',
+    a: 'Any UK business, especially those out of contract, on rollover rates, or that have recently moved premises. If they get a business energy bill, they\u2019re a fit.',
   },
   {
     q: 'Is my client relationship protected?',

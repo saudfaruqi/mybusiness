@@ -1,13 +1,28 @@
 'use client'
 
-import Image from 'next/image'
-import { useRef, useEffect, useState } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Phone, MessageSquare, Clock, ArrowRight, CircleCheckBig, Lock } from 'lucide-react'
-import { submitLead } from '../lib/submitLead'
+// app/contact/ContactClient.tsx
+//
+// REDESIGN + FIXES (6 Nov 2026)
+//  • Brand-blue hero (no photo on the critical path). H1 text unchanged.
+//  • Split layout: ways to reach us on the left, the form on the right.
+//    Plain house style: no eyebrows, badges, orbs, shadows or icon cards.
+//  • Real <form>: Enter submits, every field has a <label htmlFor>, and the
+//    consent box is a real checkbox (it was a clickable <div>, which a
+//    keyboard or screen-reader user could not tick, so they could not send).
+//  • `service` and `bestTime` are now sent as their own fields (both are in
+//    $LEAD_FIELDS) instead of only being folded into `message`, so the lead
+//    email subject names the service. The message keeps the same summary.
+//  • Honeypot `website` field added, matching the other forms.
+//  • A failed send now tells the visitor and gives the phone number; before,
+//    the button just stopped spinning and nothing happened.
+//  • Per-element GSAP timelines replaced by the shared <Reveal>.
 
-gsap.registerPlugin(ScrollTrigger)
+import { useState, type FormEvent } from 'react'
+import { Phone, ArrowRight, CircleCheckBig, Lock } from 'lucide-react'
+import { submitLead } from '../lib/submitLead'
+import { SITE } from '../lib/site'
+import Reveal from '../../components/ui/Reveal'
+import PlaceBand from '../../components/ui/PlaceBand'
 
 // ─── WhatsApp config ─────────────────────────────────────────────────────
 // ⚠️ STILL NEEDS A REAL NUMBER — the value below is your 0161 landline,
@@ -21,14 +36,16 @@ const WHATSAPP_NUMBER = '441614702343'
 const WHATSAPP_MESSAGE = "Hi, I'd like to find out more about a business deal."
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
-const contactCards = [
-  { icon: Phone, title: 'Call Us', desc: 'Mon–Fri, 9am–5pm', value: ' ', sub: '0161 470 2343', href: 'tel:01614702343' },
-  { icon: MessageSquare, title: 'WhatsApp', desc: 'Usually reply within 30 mins', value: 'Open WhatsApp →', sub: 'Message us anytime', href: WHATSAPP_LINK },
-  { icon: Clock, title: 'Business Hours', desc: 'Same-day callback guaranteed', value: 'Mon–Fri, 9am–5pm', sub: "When we're available", href: null as string | null },
+type Card = { title: string; desc: string; value: string; href: string | null }
+
+const contactCards: Card[] = [
+  { title: 'Call us', desc: 'Mon to Fri, 9am to 5pm', value: '0161 470 2343', href: 'tel:01614702343' },
+  { title: 'WhatsApp', desc: 'Usually reply within 30 mins. Message us anytime.', value: 'Open WhatsApp', href: WHATSAPP_LINK },
+  { title: 'Business hours', desc: 'Same-day callback guaranteed', value: 'Mon to Fri, 9am to 5pm', href: null },
 ]
 
-const services = ['Energy', 'Insurance', 'Waste Collection', 'Broadband', 'Not Sure — Help Me Choose']
-const times = ['Morning (9am–12pm)', 'Afternoon (12pm–3pm)', 'Late Afternoon (3pm–5pm)', 'Any Time']
+const services = ['Energy', 'Insurance', 'Waste Collection', 'Broadband', 'Not sure, help me choose']
+const times = ['Morning (9am–12pm)', 'Afternoon (12pm–3pm)', 'Late afternoon (3pm–5pm)', 'Any time']
 
 type ContactForm = {
   fullName: string
@@ -39,43 +56,25 @@ type ContactForm = {
   bestTime: string
   message: string
   gdpr: boolean
+  website: string // honeypot
+}
+
+const EMPTY: ContactForm = {
+  fullName: '', businessName: '', email: '', phone: '',
+  service: '', bestTime: '', message: '', gdpr: false, website: '',
 }
 
 export default function ContactClient() {
-  const h1Ref = useRef<HTMLHeadingElement>(null)
-  const subRef = useRef<HTMLParagraphElement>(null)
-  const heroRef = useRef<HTMLDivElement>(null)
-  const cardsTitleRef = useRef<HTMLHeadingElement>(null)
-  const cardsGridRef = useRef<HTMLDivElement>(null)
-  const formSectionRef = useRef<HTMLElement>(null)
-  const formRef = useRef<HTMLDivElement>(null)
-
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState<ContactForm>({
-    fullName: '', businessName: '', email: '', phone: '',
-    service: '', bestTime: '', message: '', gdpr: false,
-  })
+  const [sendError, setSendError] = useState('')
+  const [form, setForm] = useState<ContactForm>(EMPTY)
   const [errors, setErrors] = useState<Partial<Record<keyof ContactForm, string>>>({})
 
-  useEffect(() => {
-    const ctx1 = gsap.context(() => {
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .fromTo(heroRef.current, { opacity: 0.9 }, { opacity: 1, duration: 1.2 })
-        .fromTo(h1Ref.current, { y: 60, opacity: 0, clipPath: 'inset(100% 0 0 0)' }, { y: 0, opacity: 1, clipPath: 'inset(0% 0 0 0)', duration: 0.8 }, '-=0.3')
-        .fromTo(subRef.current, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, '-=0.4')
-    })
-    const ctx2 = gsap.context(() => {
-      gsap.fromTo(cardsTitleRef.current, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: cardsTitleRef.current, start: 'top 85%' } })
-      if (cardsGridRef.current) {
-        gsap.fromTo(cardsGridRef.current.children, { y: 60, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: cardsGridRef.current, start: 'top 80%' } })
-      }
-    })
-    const ctx3 = gsap.context(() => {
-      gsap.fromTo(formRef.current, { y: 50, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: formSectionRef.current, start: 'top 80%' } })
-    })
-    return () => { ctx1.revert(); ctx2.revert(); ctx3.revert() }
-  }, [])
+  const set = <K extends keyof ContactForm>(k: K, v: ContactForm[K]) => {
+    setForm(f => ({ ...f, [k]: v }))
+    if (errors[k]) setErrors(e => ({ ...e, [k]: undefined }))
+  }
 
   const validate = () => {
     const e: Partial<Record<keyof ContactForm, string>> = {}
@@ -87,9 +86,16 @@ export default function ContactClient() {
     return e
   }
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (ev: FormEvent) => {
+    ev.preventDefault()
+    setSendError('')
     const e = validate()
-    if (Object.keys(e).length > 0) { setErrors(e); return }
+    if (Object.keys(e).length > 0) {
+      setErrors(e)
+      const first = Object.keys(e)[0]
+      document.getElementById(`ct-${first}`)?.focus()
+      return
+    }
     setLoading(true)
     const ok = await submitLead({
       source: 'ContactPage',
@@ -97,181 +103,210 @@ export default function ContactClient() {
       businessName: form.businessName,
       email: form.email,
       phone: form.phone,
+      service: form.service,
+      ...(form.bestTime ? { bestTime: form.bestTime } : {}),
       message: `Service: ${form.service}${form.bestTime ? ` | Best time: ${form.bestTime}` : ''}${form.message ? ` | ${form.message}` : ''}`,
       gdpr: form.gdpr,
+      website: form.website,
     })
     setLoading(false)
     if (ok) setSubmitted(true)
+    else setSendError(`Something went wrong sending your enquiry. Please call us on ${SITE.phone}.`)
   }
 
-  const inputClass = (field: keyof ContactForm) =>
-    `w-full border-2 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none transition-colors bg-white placeholder:text-gray-400 text-[#1A1A2E] ${errors[field] ? 'border-red-400 focus:border-red-400' : 'border-gray-200 focus:border-[#0057C2]'}`
+  const fieldClass = (k: keyof ContactForm) =>
+    `field ${errors[k] ? 'border-waste focus:border-waste focus:ring-waste/15' : ''}`
+
+  const err = (k: keyof ContactForm) =>
+    errors[k] ? <p id={`ct-${k}-err`} className="mt-1.5 text-[13px] font-semibold text-waste">{errors[k]}</p> : null
+
+  const described = (k: keyof ContactForm) =>
+    errors[k] ? { 'aria-invalid': true, 'aria-describedby': `ct-${k}-err` } : {}
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2] overflow-hidden">
+    <main className="min-h-svh bg-white">
       {/* Hero */}
-      <section className="relative w-full min-h-[80vh] flex items-center px-4 sm:px-10 overflow-hidden">
-        <Image
-          src="/hero.png"
-          alt="Contact the mybusinessdeals team"
-          fill
-          priority
-          sizes="100vw"
-          className="absolute inset-0 object-cover"
-        />
-        <div ref={heroRef} />
-        <div className="absolute bottom-0 left-0 w-full h-[5px] bg-[#0057C2] z-20" />
-        <div className="relative z-20 max-w-6xl mx-auto w-full pl-2 lg:pl-0 pt-24 text-center">
-          <h1 ref={h1Ref} className="text-4xl lg:text-7xl font-black text-white leading-[0.95] mb-8 tracking-tighter">
-            Let's Find You<br />
-            <span className="relative inline-block">
-              A Better Deal.
-              <span className="absolute -bottom-1 left-0 w-full h-[4px] bg-[#FFB547]" />
-            </span>
+      <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="contact-heading">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+          <h1 id="contact-heading" className="max-w-3xl text-display-xl font-black">
+            Let&apos;s find you a better deal.
           </h1>
-          <p ref={subRef} className="lg:text-sm text-base text-center font-bold mb-8 text-white/85 max-w-4xl mx-auto tracking-wide leading-relaxed">
-            Fill in the form and one of our team will be in touch within 2 hours during office hours (Mon–Fri, 9am–5pm). No obligation, no spam. Just honest advice.
+          <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-white">
+            Fill in the form and one of our team will be in touch within 2 hours during office hours (Mon to Fri, 9am to 5pm). There is no obligation to switch.
           </p>
-        </div>
-      </section>
-
-      {/* Contact Cards */}
-      <section className="bg-[#E0ECFB] py-16 sm:py-20 px-6 lg:px-6" style={{ borderBottom: '4px solid #0057C2' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-10 sm:mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3 text-center">Reach Us Directly</p>
-            <h2 ref={cardsTitleRef} className="text-center text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">We're Here To Help.</h2>
-          </div>
-          <div ref={cardsGridRef} className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-            {contactCards.map((card, i) => {
-              const Icon = card.icon
-              const isLink = Boolean(card.href)
-              const isExternal = isLink && card.href!.startsWith('http')
-              const CardTag: any = isLink ? 'a' : 'div'
-              const cardProps = isLink
-                ? {
-                    href: card.href!,
-                    ...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
-                  }
-                : {}
-              return (
-                <CardTag
-                  key={i}
-                  {...cardProps}
-                  className={`group bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-[#0057C2] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 block ${isLink ? 'cursor-pointer' : ''}`}
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[#E0ECFB] flex items-center justify-center mb-5 transition-all duration-300 group-hover:bg-[#FFB547] group-hover:text-[#1A1A2E] text-[#0057C2]">
-                    <Icon size={18} strokeWidth={2.2} />
-                  </div>
-                  <h4 className="font-bold text-sm tracking-tight text-[#1A1A2E] mb-1">{card.title}</h4>
-                  <p className="text-[10px] text-[#4A4A5E] uppercase tracking-widest mb-3">{card.sub}</p>
-                  <p className="text-sm font-bold text-[#1A1A2E] mb-1">{card.value}</p>
-                  <p className="text-xs text-[#4A4A5E] tracking-wide">{card.desc}</p>
-                </CardTag>
-              )
-            })}
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#enquiry" className="btn-primary text-base px-7 py-[18px]">
+              Send your enquiry <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a href={`tel:${SITE.phoneE164}`} className="btn-ghost-light text-base px-7 py-[18px]">
+              <Phone size={17} aria-hidden="true" /> {SITE.phone}
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Form */}
-      <section ref={formSectionRef} className="bg-white py-16 sm:py-20 px-6 lg:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-10 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">Free Enquiry</p>
-            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">Send Your Enquiry</h2>
+      {/* The area we work in (not our office) */}
+      <PlaceBand photo="deansgate-bolton" />
+
+      {/* Reach us + form */}
+      <section id="enquiry" className="scroll-mt-20 bg-paper px-5 sm:px-8 py-20 lg:py-28">
+        <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          {/* Left: direct routes, plain type */}
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="text-display-lg font-black text-ink">Other ways to reach us</h2>
+            <Reveal stagger as="ul" className="mt-10 space-y-8">
+              {contactCards.map(card => {
+                const external = card.href?.startsWith('http')
+                return (
+                  <li key={card.title}>
+                    <p className="font-bold text-ink">{card.title}</p>
+                    {card.href ? (
+                      <a
+                        href={card.href}
+                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="mt-1 inline-flex min-h-[44px] items-center text-display-md font-black text-brand hover:text-brand-dark"
+                      >
+                        {card.value}
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-display-md font-black text-ink">{card.value}</p>
+                    )}
+                    <p className="mt-1 text-ink">{card.desc}</p>
+                  </li>
+                )
+              })}
+              <li>
+                <p className="font-bold text-ink">Where we are</p>
+                <p className="mt-2 max-w-[65ch] text-lg leading-relaxed text-ink">
+                  Our registered office is at {SITE.address.street}, {SITE.address.locality} {SITE.address.postcode}.
+                  We work with businesses across the North West and the rest of the UK.
+                </p>
+              </li>
+            </Reveal>
           </div>
-          <div ref={formRef} className="bg-[#F5F5F2] rounded-2xl p-8 sm:p-12 max-w-3xl mx-auto" style={{ borderTop: '4px solid #FFB547' }}>
+
+          {/* Right: form */}
+          <Reveal className="-mx-5 bg-white px-5 py-8 sm:mx-0 sm:rounded-3xl sm:p-10">
             {submitted ? (
-              <div className="text-center py-8">
-                <CircleCheckBig size={56} className="text-[#0057C2] mx-auto mb-5" />
-                <h2 className="text-3xl font-black tracking-tight text-[#1A1A2E] mb-3">You're All Set!</h2>
-                <p className="text-sm text-[#4A4A5E] tracking-wide mb-2 leading-relaxed max-w-sm mx-auto">
+              <div className="flex flex-col items-center py-8 text-center" role="status">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-energy-soft text-energy">
+                  <CircleCheckBig size={32} aria-hidden="true" />
+                </span>
+                <h2 className="mt-6 text-display-md font-black text-ink">You&apos;re all set</h2>
+                <p className="mt-3 max-w-sm leading-relaxed text-ink">
                   Thanks for getting in touch. One of our team will call you back within 2 hours during business hours.
                 </p>
-                <p className="text-xs text-[#4A4A5E] uppercase tracking-widest mb-8">
-                  If you need us sooner, give us a ring or drop us a WhatsApp — details above.
+                <p className="mt-2 max-w-sm text-sm text-ink-subtle">
+                  If you need us sooner, give us a ring or drop us a WhatsApp. The details are on this page.
                 </p>
                 <button
+                  type="button"
                   onClick={() => {
                     setSubmitted(false)
-                    setForm({ fullName: '', businessName: '', email: '', phone: '', service: '', bestTime: '', message: '', gdpr: false })
+                    setForm(EMPTY)
                     setErrors({})
                   }}
-                  className="bg-[#0057C2] text-white font-bold text-xs px-8 py-3 rounded-full tracking-wider hover:bg-[#003E8A] hover:scale-105 transition-all"
+                  className="btn-blue mt-8"
                 >
-                  Submit Another Enquiry
+                  Submit another enquiry
                 </button>
               </div>
             ) : (
-              <>
-                <p className="text-xs text-[#4A4A5E] text-center tracking-wide mb-8">
-                  Quick, simple, no obligation. Just honest options for your business.
+              <form onSubmit={handleSubmit} noValidate>
+                <h2 className="text-display-md font-black text-ink">Send your enquiry</h2>
+                <p className="mt-3 max-w-[65ch] text-lg leading-relaxed text-ink">
+                  Tell us which service you need and when suits you for a call. Fields marked * are required.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <Reveal stagger step={60} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <input type="text" placeholder="Full name *" value={form.fullName} onChange={e => setForm({ ...form, fullName: e.target.value })} className={inputClass('fullName')} />
-                    {errors.fullName && <p className="text-red-400 text-[10px] font-bold mt-1">{errors.fullName}</p>}
-                  </div>
-                  <input type="text" placeholder="Business name" value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} className={inputClass('businessName')} />
-                  <div>
-                    <input type="email" placeholder="Email address *" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className={inputClass('email')} />
-                    {errors.email && <p className="text-red-400 text-[10px] font-bold mt-1">{errors.email}</p>}
+                    <label htmlFor="ct-fullName" className="field-label">Full name *</label>
+                    <input id="ct-fullName" type="text" autoComplete="name" value={form.fullName}
+                      onChange={e => set('fullName', e.target.value)} className={fieldClass('fullName')} {...described('fullName')} />
+                    {err('fullName')}
                   </div>
                   <div>
-                    <input type="tel" placeholder="Phone number *" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className={inputClass('phone')} />
-                    {errors.phone && <p className="text-red-400 text-[10px] font-bold mt-1">{errors.phone}</p>}
+                    <label htmlFor="ct-businessName" className="field-label">Business name</label>
+                    <input id="ct-businessName" type="text" autoComplete="organization" value={form.businessName}
+                      onChange={e => set('businessName', e.target.value)} className="field" />
                   </div>
                   <div>
-                    <select value={form.service} onChange={e => setForm({ ...form, service: e.target.value })} className={inputClass('service')}>
-                      <option value="">Service needed *</option>
+                    <label htmlFor="ct-email" className="field-label">Email address *</label>
+                    <input id="ct-email" type="email" autoComplete="email" placeholder="you@business.co.uk" value={form.email}
+                      onChange={e => set('email', e.target.value)} className={fieldClass('email')} {...described('email')} />
+                    {err('email')}
+                  </div>
+                  <div>
+                    <label htmlFor="ct-phone" className="field-label">Phone number *</label>
+                    <input id="ct-phone" type="tel" inputMode="tel" autoComplete="tel" value={form.phone}
+                      onChange={e => set('phone', e.target.value)} className={fieldClass('phone')} {...described('phone')} />
+                    {err('phone')}
+                  </div>
+                  <div>
+                    <label htmlFor="ct-service" className="field-label">Service needed *</label>
+                    <select id="ct-service" value={form.service} onChange={e => set('service', e.target.value)}
+                      className={fieldClass('service')} {...described('service')}>
+                      <option value="">Select a service</option>
                       {services.map(s => <option key={s}>{s}</option>)}
                     </select>
-                    {errors.service && <p className="text-red-400 text-[10px] font-bold mt-1">{errors.service}</p>}
+                    {err('service')}
                   </div>
-                  <select value={form.bestTime} onChange={e => setForm({ ...form, bestTime: e.target.value })} className={inputClass('bestTime')}>
-                    <option value="">Best time to call</option>
-                    {times.map(t => <option key={t}>{t}</option>)}
-                  </select>
-                </div>
-                <textarea
-                  placeholder="Message (optional)"
-                  rows={4}
-                  value={form.message}
-                  onChange={e => setForm({ ...form, message: e.target.value })}
-                  className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#0057C2] transition-colors bg-white placeholder:text-gray-400 resize-none mt-4 text-[#1A1A2E]"
-                />
-                <div className="mt-4">
-                  <label className="flex items-start gap-3 cursor-pointer">
-                    <div
-                      onClick={() => setForm({ ...form, gdpr: !form.gdpr })}
-                      className={`w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${form.gdpr ? 'bg-[#FFB547] border-[#FFB547]' : 'border-gray-300 bg-white'}`}
-                    >
-                      {form.gdpr && <CircleCheckBig size={12} className="text-[#1A1A2E]" />}
-                    </div>
-                    <p className="text-[10px] font-medium tracking-wide text-[#4A4A5E] leading-relaxed">
-                      I agree to be contacted by mybusinessdeals regarding my enquiry. We'll never share your details with third parties for marketing purposes. View our{' '}
-                      <a href="/privacy/" className="text-[#0057C2] underline">Privacy Policy</a>. *
-                    </p>
+                  <div>
+                    <label htmlFor="ct-bestTime" className="field-label">Best time to call</label>
+                    <select id="ct-bestTime" value={form.bestTime} onChange={e => set('bestTime', e.target.value)} className="field">
+                      <option value="">No preference</option>
+                      {times.map(t => <option key={t}>{t}</option>)}
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label htmlFor="ct-message" className="field-label">
+                      Message <span className="font-normal text-ink-subtle">(optional)</span>
+                    </label>
+                    <textarea id="ct-message" rows={4} value={form.message}
+                      onChange={e => set('message', e.target.value)} className="field resize-none" />
+                  </div>
+
+                  {/* Honeypot: hidden from people and screen readers, filled by bots. */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="ct-website">Website</label>
+                    <input id="ct-website" type="text" tabIndex={-1} autoComplete="off"
+                      value={form.website} onChange={e => set('website', e.target.value)} />
+                  </div>
+                </Reveal>
+
+                <div className="mt-5">
+                  <label htmlFor="ct-gdpr" className="flex cursor-pointer items-start gap-3">
+                    <input
+                      id="ct-gdpr"
+                      type="checkbox"
+                      checked={form.gdpr}
+                      onChange={e => set('gdpr', e.target.checked)}
+                      className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-brand"
+                      {...described('gdpr')}
+                    />
+                    <span className="text-lg leading-relaxed text-ink">
+                      I agree to be contacted by mybusinessdeals regarding my enquiry. We&apos;ll never share your details with third parties for marketing purposes. View our{' '}
+                      <a href="/privacy/" className="font-semibold text-brand underline underline-offset-2">Privacy Policy</a>. *
+                    </span>
                   </label>
-                  {errors.gdpr && <p className="text-red-400 text-[10px] font-bold mt-1">{errors.gdpr}</p>}
+                  {err('gdpr')}
                 </div>
-                <button
-                  onClick={handleSubmit}
-                  disabled={loading}
-                  className="group relative w-full text-white bg-[#0057C2] font-bold text-sm px-8 py-4 rounded-full shadow-sm tracking-wider overflow-hidden hover:scale-[1.02] active:scale-95 transition-transform duration-200 mt-6 flex items-center justify-center gap-2 disabled:opacity-70"
-                >
-                  <span className="relative z-10">{loading ? 'Sending…' : 'Send My Enquiry'}</span>
-                  <ArrowRight size={16} className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-                  <span className="absolute inset-0 bg-[#003E8A] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
+
+                {sendError && (
+                  <p role="alert" className="mt-5 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
+                )}
+
+                <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base">
+                  {loading ? 'Sending…' : 'Send my enquiry'}
+                  {!loading && <ArrowRight size={18} aria-hidden="true" />}
                 </button>
-                <div className="flex items-center justify-center gap-2 mt-5 text-[#4A4A5E]">
-                  <Lock size={12} />
-                  <p className="text-[10px] font-bold uppercase tracking-widest">GDPR compliant. We'll only contact you about your enquiry.</p>
-                </div>
-              </>
+                <p className="mt-4 flex items-center justify-center gap-2 text-[13px] text-ink-subtle">
+                  <Lock size={12} aria-hidden="true" />
+                  GDPR compliant. We&apos;ll only contact you about your enquiry.
+                </p>
+              </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>

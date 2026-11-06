@@ -17,3 +17,12 @@ public/api/lead-errors.log
 # Local archives and macOS clutter.
 *.zip
 .DS_Store
+
+# Local tooling output (6 Nov 2026)
+.taste-skill/
+.claude/
+tsconfig.tsbuildinfo
+_xfer/
+# Original downloads of the openly licensed photos; the WebP versions in
+# public/images/local/ are what the site uses. Credits stay in credits.json.
+design/photos/*.jpg

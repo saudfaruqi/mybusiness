@@ -24,6 +24,7 @@
 
 import { useRef, useState } from 'react'
 import { Play } from 'lucide-react'
+import Reveal from './ui/Reveal'
 
 export default function FilmSection() {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -44,34 +45,26 @@ export default function FilmSection() {
   }
 
   return (
-    <section
-      aria-labelledby="film-heading"
-      className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F5F5F2]"
-    >
-      <div className="max-w-5xl mx-auto">
-        <p className="text-[11px] font-black uppercase tracking-[0.25em] text-[#0057C2] mb-3">
-          30 seconds
-        </p>
-        <h2
-          id="film-heading"
-          className="text-3xl sm:text-4xl font-black tracking-tight text-[#1A1A2E] mb-3"
-        >
-          What we actually do
-        </h2>
-        <p className="text-sm text-[#4A4A5E] max-w-xl leading-relaxed mb-8">
-          Energy, insurance, waste and broadband — benchmarked against the
-          market, in one comparison instead of twelve phone calls.
-        </p>
+    <section aria-labelledby="film-heading" className="bg-ink px-5 py-20 text-white sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-site">
+        <div className="grid gap-6 lg:grid-cols-[42%_1fr] lg:gap-0">
+          <h2 id="film-heading" className="text-display-lg font-black lg:pr-12">
+            The thirty-second version
+          </h2>
+          <p className="max-w-[46ch] self-end text-lg leading-relaxed text-white">
+            Energy, insurance, waste and broadband, benchmarked in one comparison instead of twelve phone calls.
+          </p>
+        </div>
 
         {/* Fixed aspect ratio box: the poster and the video occupy identical
             space, so swapping them causes no layout shift. */}
-        <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#003E8A] shadow-[0_24px_60px_-18px_rgba(0,62,138,0.45)]">
+        <Reveal className="relative mt-12 aspect-video w-full overflow-hidden bg-brand-dark">
           {!started && (
             <button
               type="button"
               onClick={start}
               aria-label="Play the mybusinessdeals film, 30 seconds"
-              className="group absolute inset-0 z-10 w-full h-full cursor-pointer"
+              className="group absolute inset-0 z-10 h-full w-full cursor-pointer"
             >
               {/* Plain <img>: the static export disables next/image resizing,
                   so the responsive WebP sizes are supplied by hand. */}
@@ -79,21 +72,21 @@ export default function FilmSection() {
               <img
                 src="/mbd-film-poster-1280.webp"
                 srcSet="/mbd-film-poster-800.webp 800w, /mbd-film-poster-1280.webp 1280w"
-                sizes="(max-width: 1024px) 100vw, 1024px"
+                sizes="(max-width: 1240px) 100vw, 1200px"
                 width={1280}
                 height={720}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              <span className="absolute inset-0 bg-[#00214d]/25 transition-colors duration-300 group-hover:bg-[#00214d]/10" />
+              <span className="absolute inset-0 bg-brand-deep/25 transition-colors duration-300 group-hover:bg-brand-deep/10" />
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex items-center justify-center w-20 h-20 rounded-full bg-[#FFB547] text-[#003E8A] shadow-lg transition-transform duration-300 group-hover:scale-110">
-                  <Play size={30} strokeWidth={2.4} className="ml-1" aria-hidden="true" />
+                <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-amber text-brand-dark transition-transform duration-300 group-hover:scale-110">
+                  <Play size={30} strokeWidth={2.4} className="relative ml-1" aria-hidden="true" />
                 </span>
               </span>
-              <span className="absolute bottom-5 right-6 text-[11px] font-bold tracking-widest text-white/80 uppercase">
+              <span className="absolute bottom-0 right-0 bg-ink px-3 py-1.5 text-[13px] font-bold text-white">
                 0:30
               </span>
             </button>
@@ -101,15 +94,14 @@ export default function FilmSection() {
 
           <video
             ref={videoRef}
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             controls={started}
             playsInline
             preload="none"
             poster="/mbd-film-poster-1280.webp"
           >
             {/* 720p is the only source: at this container width it is
-                indistinguishable from 1080p and a third of the weight.
-                Swap to mbd-film-1080.mp4 if this ever goes full-bleed. */}
+                indistinguishable from 1080p and a third of the weight. */}
             <source src="/mbd-film.mp4" type="video/mp4" />
             Your browser cannot play this video.{' '}
             <a href="/mbd-film.mp4" className="underline">
@@ -117,7 +109,7 @@ export default function FilmSection() {
             </a>
             .
           </video>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

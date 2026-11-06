@@ -89,10 +89,10 @@ export default function Testimonials() {
   if (!published.length) return null
 
   return (
-    <section className="bg-[#E0ECFB] py-16 sm:py-20 px-6 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+    <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-28 overflow-hidden">
+      <div className="mx-auto max-w-site">
         <div className="mb-12 sm:mb-16">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#2A80E8] mb-3 text-center">
+          <p className="text-[13px] font-bold uppercase tracking-[0.3em] text-[#2A80E8] mb-3 text-center">
             Real results
           </p>
           <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">
@@ -104,7 +104,7 @@ export default function Testimonials() {
           {published.map((t, i) => (
             <figure
               key={i}
-              className="group bg-white rounded-2xl p-6 sm:p-8 hover:border-[#FFB547] hover:shadow-md transition-all duration-300 hover:-translate-y-1 border border-transparent"
+              className="group bg-white rounded-3xl p-6 sm:p-8 shadow-card ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               <div
                 className="flex gap-0.5 mb-4"
@@ -128,11 +128,11 @@ export default function Testimonials() {
               <figcaption className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-bold text-[#1A1A2E]">{t.name}</p>
-                  <p className="text-xs text-[#4A4A5E]">
+                  <p className="text-[13px] text-[#4A4A5E]">
                     {t.business}, {t.location}
                   </p>
                 </div>
-                <span className="text-[9px] font-bold uppercase tracking-wider bg-[#FFB547] text-[#1A1A2E] px-2 py-1 rounded-full shrink-0">
+                <span className="text-[13px] font-bold uppercase tracking-wider bg-[#FFB547] text-[#1A1A2E] px-2 py-1 rounded-full shrink-0">
                   {t.service}
                 </span>
               </figcaption>

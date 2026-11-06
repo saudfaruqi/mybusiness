@@ -12,7 +12,9 @@
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Zap, Shield, Recycle, Wifi, UserCheck, ScrollText, PhoneOff, ArrowRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Reveal from '../../components/ui/Reveal'
+import PlaceBand from '../../components/ui/PlaceBand'
 import { SITE, SUPPLIER_COUNT, OG_IMAGE } from '../lib/site'
 import { serviceSchema, breadcrumbSchema } from '../lib/schema'
 
@@ -27,77 +29,71 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
     title: 'One Broker for Every Business Utility | mybusinessdeals',
     description:
-      `Compare business energy, insurance, waste and broadband in one place. Independent, whole-of-market, paid by suppliers — never by you.`,
+      `Compare business energy, insurance, waste and broadband in one place. Independent, whole-of-market, one named advisor.`,
     url: `${SITE.url}${PATH}/`,
     type: 'website',
   },
 }
 
+// Restyled 6 Nov 2026 to the new design. Accent classes are named tokens
+// (broadband's old one-off purple is now brand blue).
 const services = [
   {
     title: 'Business energy',
-    href: '/energy',
-    icon: Zap,
-    accent: '#00805C',
-    iconBg: '#ECFDF5',
+    href: '/energy/',
     blurb:
-      'Compare business gas and electricity from 30+ UK suppliers, and get off deemed or out-of-contract rates before they cost you.',
-    points: ['Whole-of-market benchmark', 'Renewal-date tracking', 'No price cap on business energy — we watch it for you'],
+      `Compare business gas and electricity from ${SUPPLIER_COUNT}+ UK suppliers, and get off deemed or out-of-contract rates before they cost you.`,
+    points: ['Whole-of-market benchmark', 'Renewal-date tracking', 'No price cap on business energy, so we watch it for you'],
   },
   {
     title: 'Business insurance',
-    href: '/insurance',
-    icon: Shield,
-    accent: '#0057C2',
-    iconBg: '#E0ECFB',
+    href: '/insurance/',
     blurb:
-      "Public liability, employers' liability, professional indemnity and commercial cover — compared on price and what's actually covered.",
+      "Public liability, employers' liability, professional indemnity and commercial cover, compared on price and what's actually covered.",
     points: ['Legally-required cover checked', 'Right limit for your contracts', 'Re-benchmarked at renewal'],
   },
   {
     title: 'Waste collection',
-    href: '/waste',
-    icon: Recycle,
-    accent: '#B5500F',
-    iconBg: '#FFF7ED',
+    href: '/waste/',
     blurb:
-      'Right-size your bins and collections so you stop paying for lifts you don’t need — with your Duty of Care handled correctly.',
+      'Right-size your bins and collections so you stop paying for lifts you don’t need, with your Duty of Care handled correctly.',
     points: ['General, recycling & hazardous', 'Duty of Care compliant', 'Flexible collection frequency'],
   },
   {
     title: 'Business broadband',
-    href: '/broadband',
-    icon: Wifi,
-    accent: '#7C3AED',
-    iconBg: '#F3E8FF',
+    href: '/broadband/',
     blurb:
-      'Business fibre, leased lines and connectivity compared — the right speed and SLA for how your business actually works.',
+      'Business fibre, leased lines and connectivity compared: the right speed and SLA for how your business actually works.',
     points: ['Broadband vs leased line', 'Guaranteed fix-time SLAs', 'Minimal-downtime switching'],
   },
 ]
 
 const differentiators = [
   {
-    icon: UserCheck,
     title: 'One named advisor',
     desc: 'The same person handles every renewal across every service. No call-centre queue, no repeating yourself.',
   },
   {
-    icon: ScrollText,
-    title: 'Paid by suppliers, never you',
-    desc: 'Our comparison is free. We earn a commission from the supplier only when you switch — disclosed to you in writing before you sign.',
+    title: 'Free to use',
+    desc: 'The comparison and the benchmark cost you nothing, and there is nothing to sign until you choose to switch.',
   },
   {
-    icon: PhoneOff,
     title: 'Independent & whole-of-market',
     desc: `We don't sell energy, insurance or anything else. We compare ${SUPPLIER_COUNT}+ providers and tell you if your current deal is already fair.`,
   },
 ]
 
 const steps = [
-  { n: '01', title: 'Send us a recent bill', desc: 'One bill per service tells us your rates, usage and renewal dates. No long forms.' },
-  { n: '02', title: 'We benchmark the market', desc: 'We compare your rates against the whole market and show you what businesses like yours actually pay.' },
-  { n: '03', title: 'You decide — switch or stay', desc: 'If your deal is already competitive, we tell you. If not, we handle the switch end to end.' },
+  { title: 'Send us a recent bill', desc: 'One bill per service tells us your rates, usage and renewal dates. No long forms.' },
+  { title: 'We benchmark the market', desc: 'We compare your rates against the whole market and show you what businesses like yours actually pay.' },
+  { title: 'You decide: switch or stay', desc: 'If your deal is already competitive, we tell you. If not, we handle the switch end to end.' },
+]
+
+const guides = [
+  { href: '/blog/business-energy-rates/', title: 'Business Energy Rates 2026: What UK Businesses Are Paying Per kWh' },
+  { href: '/blog/business-insurance-guide/', title: 'Business Insurance in the UK: Cover, Cost and Claims Explained' },
+  { href: '/blog/commercial-waste-collection-cost/', title: 'How Much Does Commercial Waste Collection Cost in the UK?' },
+  { href: '/blog/business-broadband-vs-leased-line/', title: 'Business Broadband vs Leased Line: Cost, Speed and Which You Need' },
 ]
 
 export default function Page() {
@@ -124,130 +120,99 @@ export default function Page() {
         />
       ))}
 
-      <main className="bg-[#F5F5F2]">
+      <main className="bg-white">
         {/* Hero */}
-        <section className="bg-[#0057C2] px-4 sm:px-6 lg:px-8 pt-28 lg:pt-36 pb-16 lg:pb-20">
-          <div className="max-w-5xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#FFB547] mb-5">
-              One broker, every utility
-            </p>
-            <h1 className="text-4xl lg:text-6xl font-black text-white leading-[1.03] tracking-tight mb-6">
-              Compare business energy, insurance, waste &amp;{' '}
-              <span className="text-[#F0EDD5]">broadband</span> in one place
+        <section className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+          <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20 lg:py-20">
+            <h1 className="text-[1.65rem] leading-[1.05] tracking-tight font-black sm:text-display-lg">
+              Compare business energy, insurance, waste &amp; broadband in one place
             </h1>
-            <p className="text-base lg:text-lg text-white/85 max-w-2xl mb-4 leading-relaxed">
+            <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-white">
               {SITE.name} is an independent, whole-of-market broker for UK businesses.
               We benchmark your business overheads across {SUPPLIER_COUNT}+ suppliers,
               handle the switch, and put the same named advisor on every renewal.
             </p>
-            <p className="text-sm text-white/70 max-w-2xl mb-10">
-              Independent. Whole-of-market. Paid by suppliers — never by you.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-[#FFB547] text-[#1A1A2E] font-black text-sm uppercase tracking-wider px-8 py-4 rounded-full hover:bg-[#e8a030] transition-colors"
-            >
-              Get my free benchmark review
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact/" className="btn-primary text-base px-7 py-[18px]">
+                Get my free benchmark review
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <a href="#services-hub" className="btn-ghost-light text-base px-7 py-[18px]">
+                See the four services
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* Services grid */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 lg:py-20" aria-labelledby="services-hub-heading">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">What we compare</p>
-              <h2 id="services-hub-heading" className="text-3xl sm:text-4xl font-black tracking-tight text-[#1A1A2E]">
-                Four business costs, one place to compare them
-              </h2>
-            </div>
+        <PlaceBand photo="bolton-town-hall" />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {services.map(svc => {
-                const Icon = svc.icon
-                return (
-                  <div
-                    key={svc.href}
-                    className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-b-4 flex flex-col"
-                    style={{ borderBottomColor: svc.accent }}
-                  >
-                    <div className="flex items-center gap-3 mb-4">
-                      <div
-                        className="flex items-center justify-center w-11 h-11 rounded-xl"
-                        style={{ backgroundColor: svc.iconBg, color: svc.accent }}
-                      >
-                        <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
-                      </div>
-                      <h3 className="font-black text-lg text-[#1A1A2E]">{svc.title}</h3>
-                    </div>
-                    <p className="text-sm text-[#4A4A5E] leading-relaxed mb-5">{svc.blurb}</p>
-                    <ul className="space-y-2 mb-6">
+        {/* Services: one wide row each, text only, separated by space */}
+        <section id="services-hub" className="bg-white px-5 sm:px-8 py-20 lg:py-28 scroll-mt-20" aria-labelledby="services-hub-heading">
+          <div className="mx-auto max-w-site">
+            <h2 id="services-hub-heading" className="max-w-3xl text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
+              Four business costs, one place to compare them
+            </h2>
+
+            <Reveal stagger className="mt-14 space-y-16 lg:mt-20 lg:space-y-20">
+              {services.map(svc => (
+                <article
+                  key={svc.href}
+                  className="grid gap-6 lg:grid-cols-[42%_1fr] lg:gap-0"
+                >
+                  <div className="lg:pr-12">
+                    <h3 className="text-display-md font-black text-ink">
+                      <Link href={svc.href} className="hover:text-brand">{svc.title}</Link>
+                    </h3>
+                  </div>
+                  <div className="flex flex-col gap-6">
+                    <p className="max-w-[60ch] text-lg leading-relaxed text-ink">{svc.blurb}</p>
+                    <ul className="list-disc space-y-2 pl-5 text-lg text-ink marker:text-ink-subtle">
                       {svc.points.map(p => (
-                        <li key={p} className="flex items-start gap-2 text-sm text-[#4A4A5E]">
-                          <Check size={16} className="mt-0.5 shrink-0" style={{ color: svc.accent }} aria-hidden="true" />
-                          {p}
-                        </li>
+                        <li key={p}>{p}</li>
                       ))}
                     </ul>
-                    <Link
-                      href={svc.href}
-                      className="mt-auto inline-flex items-center gap-2 text-sm font-black uppercase tracking-wide"
-                      style={{ color: svc.accent }}
-                    >
+                    <Link href={svc.href} className="btn-blue self-start">
                       Compare {svc.title.toLowerCase()}
-                      <ArrowRight size={14} aria-hidden="true" />
+                      <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                   </div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Why one broker */}
-        <section className="bg-[#0057C2] px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-                Why use one broker for everything
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {differentiators.map(d => {
-                const Icon = d.icon
-                return (
-                  <div key={d.title} className="bg-white rounded-2xl p-6 sm:p-8 text-center">
-                    <div className="flex justify-center mb-5">
-                      <div className="w-14 h-14 rounded-2xl bg-[#E0ECFB] flex items-center justify-center text-[#0057C2]">
-                        <Icon size={22} aria-hidden="true" />
-                      </div>
-                    </div>
-                    <h3 className="font-bold text-base mb-3 text-[#1A1A2E]">{d.title}</h3>
-                    <p className="text-sm text-[#4A4A5E] leading-relaxed">{d.desc}</p>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* How it works */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">Process</p>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#1A1A2E]">How it works</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {steps.map(s => (
-                <div key={s.n} className="bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-[#FFB547]">
-                  <span className="block text-6xl font-black text-[#5E8FD6] leading-none mb-4 select-none">{s.n}</span>
-                  <h3 className="font-bold text-base mb-3 text-[#1A1A2E]">{s.title}</h3>
-                  <p className="text-sm text-[#4A4A5E] leading-relaxed">{s.desc}</p>
-                </div>
+                </article>
               ))}
-            </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Why one broker: full-width brand field, three columns of text */}
+        <section className="bg-brand px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="why-one-heading">
+          <div className="mx-auto max-w-site">
+            <h2 id="why-one-heading" className="max-w-3xl text-[1.75rem] leading-tight font-black sm:text-display-lg">
+              Why use one broker for everything
+            </h2>
+            <Reveal stagger as="ul" className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+              {differentiators.map(d => (
+                <li key={d.title}>
+                  <h3 className="text-2xl font-black">{d.title}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-white">{d.desc}</p>
+                </li>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        {/* How it works: heading left, ordered list right */}
+        <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="how-heading">
+          <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <h2 id="how-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
+              How it works
+            </h2>
+            <Reveal stagger as="ol" className="space-y-10">
+              {steps.map(s => (
+                <li key={s.title}>
+                  <h3 className="text-2xl font-black text-ink">{s.title}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-ink">{s.desc}</p>
+                </li>
+              ))}
+            </Reveal>
           </div>
         </section>
 
@@ -255,57 +220,34 @@ export default function Page() {
             posts. This is the site's #2 authority page (after the homepage)
             and previously linked to nothing outside the four service pages
             themselves — nothing routed its authority into /blog at all. */}
-        <section className="px-4 sm:px-6 lg:px-8 py-16 lg:py-20 bg-[#F5F5F2]">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">Guides</p>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#1A1A2E]">
-                A cost guide for each service
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Link href="/blog/business-energy-rates" className="group block bg-white rounded-2xl border border-[#E5E5E0] p-6 hover:border-[#0057C2] transition-colors duration-200">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#00805C] mb-3">Energy</p>
-                <p className="font-bold text-sm text-[#1A1A2E] leading-snug group-hover:text-[#0057C2] transition-colors duration-200">
-                  Business Energy Rates 2026: What UK Businesses Are Paying Per kWh
-                </p>
-              </Link>
-              <Link href="/blog/business-insurance-guide" className="group block bg-white rounded-2xl border border-[#E5E5E0] p-6 hover:border-[#0057C2] transition-colors duration-200">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#0057C2] mb-3">Insurance</p>
-                <p className="font-bold text-sm text-[#1A1A2E] leading-snug group-hover:text-[#0057C2] transition-colors duration-200">
-                  Business Insurance in the UK: Cover, Cost and Claims Explained
-                </p>
-              </Link>
-              <Link href="/blog/commercial-waste-collection-cost" className="group block bg-white rounded-2xl border border-[#E5E5E0] p-6 hover:border-[#0057C2] transition-colors duration-200">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#B5500F] mb-3">Waste</p>
-                <p className="font-bold text-sm text-[#1A1A2E] leading-snug group-hover:text-[#0057C2] transition-colors duration-200">
-                  How Much Does Commercial Waste Collection Cost in the UK?
-                </p>
-              </Link>
-              <Link href="/blog/business-broadband-vs-leased-line" className="group block bg-white rounded-2xl border border-[#E5E5E0] p-6 hover:border-[#0057C2] transition-colors duration-200">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#0057C2] mb-3">Broadband</p>
-                <p className="font-bold text-sm text-[#1A1A2E] leading-snug group-hover:text-[#0057C2] transition-colors duration-200">
-                  Business Broadband vs Leased Line: Cost, Speed and Which You Need
-                </p>
-              </Link>
-            </div>
+        <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="guides-heading">
+          <div className="mx-auto max-w-site">
+            <h2 id="guides-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
+              A cost guide for each service
+            </h2>
+            <Reveal stagger as="ul" className="mt-12 grid gap-x-12 gap-y-6 md:grid-cols-2">
+              {guides.map(g => (
+                <li key={g.href}>
+                  <Link href={g.href} className="inline-flex min-h-[44px] items-center text-xl font-bold leading-snug text-ink underline decoration-line underline-offset-4 hover:text-brand hover:decoration-brand">
+                    {g.title}
+                  </Link>
+                </li>
+              ))}
+            </Reveal>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="px-4 sm:px-6 lg:px-8 pb-20">
-          <div className="max-w-4xl mx-auto text-center bg-white rounded-3xl p-10 sm:p-14 border-t-4 border-[#FFB547]">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#1A1A2E] mb-4">
+        {/* CTA: full-width soft brand field */}
+        <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-28">
+          <div className="mx-auto max-w-site">
+            <h2 className="max-w-3xl text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
               See what your business should be paying
             </h2>
-            <p className="text-sm text-[#4A4A5E] max-w-lg mx-auto mb-8 leading-relaxed">
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink">
               Send us a recent bill for any of the four and we&rsquo;ll benchmark it against the
               market. Whether or not you switch through us, you&rsquo;ll know exactly where you stand.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-[#0057C2] text-white font-black text-sm uppercase tracking-wider px-8 py-4 rounded-full hover:bg-[#003E8A] transition-colors"
-            >
+            <Link href="/contact/" className="btn-blue mt-8">
               Get in touch
               <ArrowRight size={16} aria-hidden="true" />
             </Link>

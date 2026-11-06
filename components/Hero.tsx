@@ -2,144 +2,112 @@
 
 // components/Hero.tsx
 //
-// SEO + CONTENT CHANGES
-//  1. H1 now carries the primary keyword. "Cut through the noise. Get better
-//     deals." is good brand copy but contains no term anyone searches for —
-//     it's been demoted to the eyebrow so you keep the voice and gain the
-//     ranking signal.
-//  2. Sub-headline now leads with the differentiator (whole-of-market,
-//     named advisor) instead of "all in one place", which is parity with
-//     Bionic's offer, not a differentiator.
-//  3. <img> → next/image with priority: this is your LCP element. Raw <img>
-//     with no dimensions causes layout shift and ships an unoptimised PNG.
-//  4. GSAP no longer hides the H1 behind opacity:0. Googlebot renders but
-//     does not scroll — animating text in from invisible risks your primary
-//     heading being captured empty. Text is visible by default; motion only
-//     enhances, and respects prefers-reduced-motion.
+// Homepage hero (third pass, 6 Nov 2026).
+//  • Split: brand-blue copy column on the left, a full-height photograph of
+//    Bolton on the right running to the edge of the screen, with the renewal
+//    planner sitting on the photograph.
+//  • Phone: copy, then the photograph, with the planner overlapping it.
+//  • Text is never hidden for animation: everything paints on first render
+//    and is only nudged into place. The photo is the LCP image, so it loads
+//    eagerly with high priority.
+//  • No gradients, badges or labels above the heading.
 
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
-import Image from 'next/image'
-import { CircleCheck, ArrowRight, Zap } from 'lucide-react'
-import Link from 'next/link'
+import { ArrowRight, Phone, Check } from 'lucide-react'
+import { SITE, SUPPLIER_COUNT } from '../app/lib/site'
+import { PHOTOS } from '../app/lib/photos'
+import RenewalPanel from './home/RenewalPlanner'
 
-const services = ['Energy', 'Insurance', 'Waste', 'Broadband']
+gsap.registerPlugin(useGSAP)
 
-const scrollTo = (id: string) => {
-  const el = document.getElementById(id)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
+const photo = PHOTOS['swan-lane-mill']
+
+const facts = [
+  `${SUPPLIER_COUNT}+ suppliers compared`,
+  'No fee to you',
+  'One named advisor',
+]
 
 export default function Hero() {
-  const containerRef = useRef<HTMLElement>(null)
-  const [activeIdx, setActiveIdx] = useState(0)
+  const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!reduced) {
-      // Enhance only — never start content at opacity 0.
-      gsap.from('.hero-bg', { scale: 1.15, duration: 2, ease: 'power2.out' })
-      gsap.from('.hero-rise', {
-        y: 40,
-        opacity: 0,
-        stagger: 0.08,
-        duration: 0.9,
-        ease: 'expo.out',
-      })
-    }
-
-    const interval = setInterval(() => {
-      setActiveIdx(i => (i + 1) % services.length)
-    }, 2500)
-    return () => clearInterval(interval)
-  }, { scope: containerRef })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Position only. Nothing starts invisible.
+    gsap.from('.hero-rise', { y: 26, duration: 0.9, ease: 'expo.out', stagger: 0.06 })
+    gsap.from('.hero-panel', { y: 40, duration: 1.1, ease: 'expo.out', delay: 0.15 })
+    gsap.fromTo('.hero-photo', { scale: 1.06 }, { scale: 1, duration: 2.2, ease: 'power2.out' })
+  }, { scope: root })
 
   return (
     <section
-      ref={containerRef}
-      className="relative w-full min-h-screen flex items-center overflow-hidden"
+      ref={root}
+      className="bg-brand pt-[68px] text-white lg:pt-[80px]"
+      aria-labelledby="hero-heading"
     >
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/hero.png"
-          alt="UK business owner reviewing utility bills"
-          fill
-          priority
-          sizes="100vw"
-          className="hero-bg object-cover"
-        />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full py-20">
-        <div className="max-w-3xl">
-          <p className="hero-rise text-xs font-bold uppercase tracking-[0.3em] text-[#FFB547] mb-5">
-            mybusinessdeals · Independent UK broker
-          </p>
-
-          <h1 className="hero-rise text-4xl lg:text-6xl font-black text-white leading-[1.02] tracking-tight mb-6">
-            Compare business energy, insurance,{' '}
-            <span className="text-[#F0EDD5]">waste &amp; broadband</span>
-          </h1>
-
-          <p className="hero-rise text-lg lg:text-xl text-white/90 max-w-xl mb-4 font-medium leading-relaxed">
-            Independent and whole-of-market
-          </p>
-          <p className="hero-rise text-sm text-white/70 max-w-xl mb-10">
-            One named advisor. Same person at every renewal. No call centre.
-          </p>
-
-          <div className="hero-rise flex flex-wrap gap-3 mb-12">
-            {services.map((svc, i) => (
-              <button
-                key={svc}
-                type="button"
-                aria-pressed={activeIdx === i}
-                className={`relative px-5 py-2 rounded-full border transition-all duration-500 overflow-hidden ${
-                  activeIdx === i
-                    ? 'bg-[#FFB547] border-[#FFB547] text-[#1A1A2E] scale-105'
-                    : 'bg-white text-[#1A1A2E] border-gray-200 hover:border-[#FFB547]'
-                }`}
-                onClick={() => setActiveIdx(i)}
-              >
-                <span className="relative z-10 text-xs font-bold tracking-widest flex items-center gap-2">
-                  {activeIdx === i && <CircleCheck size={14} aria-hidden="true" />}
-                  {svc}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="hero-rise flex flex-col sm:flex-row gap-4">
-            <button
-              onClick={() => scrollTo('quote-form')}
-              className="group relative bg-[#0057C2] text-white px-10 py-5 rounded-sm font-bold text-sm tracking-widest overflow-hidden transition-transform active:scale-95"
-            >
-              <span className="relative z-10 flex items-center gap-3">
-                Get my free benchmark review
-                <ArrowRight
-                  size={18}
-                  aria-hidden="true"
-                  className="group-hover:translate-x-2 transition-transform"
-                />
-              </span>
-              <div className="absolute inset-0 bg-[#003E8A] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-            </button>
-            <button
-              onClick={() => scrollTo('how-it-works')}
-              className="px-10 py-5 rounded-sm border-2 border-white/40 text-white font-bold text-sm tracking-widest hover:bg-white hover:text-[#1A1A2E] transition-colors"
-            >
-              How it works
-            </button>
-          </div>
-          <Link
-            href="/energy/instant-quote/"
-            className="hero-rise group mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white hover:text-[#1A1A2E]"
+      <div className="grid lg:min-h-[min(calc(100svh-80px),860px)] lg:grid-cols-[1.05fr_0.95fr]">
+        {/* Copy column, aligned to the site's content edge on wide screens. */}
+        <div className="flex flex-col justify-center px-5 pb-12 pt-10 sm:px-8 lg:py-20 lg:pl-[max(2rem,calc((100vw-76rem)/2+2rem))] lg:pr-16">
+          <h1
+            id="hero-heading"
+            className="hero-rise text-[clamp(2.3rem,3.9vw,3.85rem)] font-black leading-[1.02] tracking-[-0.035em]"
           >
-            <Zap size={16} aria-hidden="true" className="text-[#FFB547]" />
-            Business energy? See live prices in 3 minutes
-            <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-          </Link>
+            Compare business energy, insurance, waste &amp; broadband
+          </h1>
+          <p className="hero-rise mt-6 max-w-[42ch] text-lg leading-relaxed sm:text-xl">
+            An independent UK broker. One named advisor checks your bills against {SUPPLIER_COUNT}+ suppliers
+            and looks after every renewal.
+          </p>
+
+          <div className="hero-rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#quote-form" className="btn-primary px-7 text-base">
+              Get my free benchmark <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a
+              href={`tel:${SITE.phoneE164}`}
+              className="inline-flex min-h-[44px] items-center gap-2 text-lg font-bold underline decoration-amber decoration-2 underline-offset-4 hover:text-amber"
+            >
+              <Phone size={18} aria-hidden="true" /> {SITE.phone}
+            </a>
+          </div>
+
+          <ul className="hero-rise mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-semibold sm:text-base">
+            {facts.map(f => (
+              <li key={f} className="flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber text-ink">
+                  <Check size={13} strokeWidth={3} aria-hidden="true" />
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Photograph column with the planner on it. */}
+        <div className="relative px-5 pb-10 sm:px-8 lg:p-0">
+          <div className="relative h-[240px] overflow-hidden sm:h-[320px] lg:absolute lg:inset-0 lg:h-auto">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photo.src1400}
+              srcSet={`${photo.src800} 800w, ${photo.src1400} 1400w`}
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              width={photo.w}
+              height={photo.h}
+              alt={photo.alt}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="hero-photo h-full w-full object-cover object-[50%_30%]"
+            />
+          </div>
+          <div className="hero-panel relative z-10 -mt-14 sm:-mt-24 lg:absolute lg:bottom-10 lg:left-10 lg:right-auto lg:mt-0 lg:w-[min(440px,calc(100%-5rem))]">
+            {/* taste-skill-ignore: the planner genuinely floats over the photograph */}
+            <div className="shadow-[0_30px_60px_-24px_rgba(0,20,60,0.55)]">
+              <RenewalPanel />
+            </div>
+          </div>
         </div>
       </div>
     </section>

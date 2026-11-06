@@ -101,14 +101,15 @@ async function call<T>(path: string, init?: { method?: string; body?: unknown })
 }
 
 const PROGRESS: Partial<Record<Step, number>> = { fuel: 1, address: 2, meters: 3, business: 4, contact: 5, code: 5, usage: 5 }
-const STEP_NAMES = ['Fuel', 'Address', 'Meters', 'Business', 'Your details']
+const STEP_NAMES = ['Your energy', 'Your address', 'Your meters', 'Your business', 'Your details']
 
-const field =
-  'w-full rounded-xl border border-[#E8E8E5] bg-white px-4 py-3 text-base font-semibold text-[#1A1A2E] outline-none transition-colors placeholder:font-normal placeholder:text-[#9A9AAA] focus:border-[#0057C2] sm:text-sm'
-const label = 'mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-[#4A4A5E]'
-const primary =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-[#0057C2] px-6 py-3.5 text-sm font-black text-white transition-colors hover:bg-[#004AA6] disabled:cursor-not-allowed disabled:opacity-50'
-const quiet = 'inline-flex items-center gap-1.5 text-sm font-bold text-[#0057C2] hover:underline disabled:opacity-50'
+// Styling uses the shared design-system classes from app/globals.css
+// (redesign, 6 Nov 2026). Logic, validation and the CRM payloads are unchanged.
+const field = 'field font-semibold'
+const label = 'field-label'
+const primary = 'btn-blue disabled:cursor-not-allowed'
+const quiet = 'inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-brand hover:text-brand-dark hover:underline underline-offset-4 disabled:opacity-50'
+const h2 = 'text-display-md font-black text-ink'
 
 function todayISO(): string {
   const d = new Date()
@@ -535,24 +536,12 @@ export default function WebsiteQuoteForm() {
   const types = cfg?.business_types || []
 
   return (
-    <div ref={topRef} className="rounded-3xl border border-[#E8E8E5] bg-white p-5 shadow-sm sm:p-8">
-      {progress && (
-        <div className="mb-7">
-          <div className="mb-2 flex items-center justify-between text-[10px] font-black uppercase tracking-[0.2em] text-[#4A4A5E]">
-            <span>Step {progress} of 5</span>
-            <span className="text-[#0057C2]">{STEP_NAMES[progress - 1]}</span>
-          </div>
-          <div className="flex gap-1.5" aria-hidden="true">
-            {STEP_NAMES.map((n, i) => (
-              <div key={n} className={`h-1.5 flex-1 rounded-full ${i < progress ? 'bg-[#0057C2]' : 'bg-[#E8E8E5]'}`} />
-            ))}
-          </div>
-        </div>
-      )}
+    <div ref={topRef} className="card p-5 sm:p-8">
+      {progress && <Progress current={progress} />}
 
       {step === 'loading' && (
-        <div className="flex items-center justify-center gap-3 py-16 text-sm font-semibold text-[#4A4A5E]">
-          <Loader2 size={18} className="animate-spin text-[#0057C2]" aria-hidden="true" /> Loading…
+        <div className="flex items-center justify-center gap-3 py-16 font-semibold text-ink-muted" role="status">
+          <Loader2 size={20} className="animate-spin text-brand" aria-hidden="true" /> Loading…
         </div>
       )}
 
@@ -561,53 +550,56 @@ export default function WebsiteQuoteForm() {
 
       {step === 'expired' && (
         <div className="py-6 text-center">
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E]">This quote has timed out</h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4A4A5E]">
+          <h2 className={h2}>This quote has timed out</h2>
+          <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink">
             For your security, unfinished quotes close after a few hours. It only takes a couple of minutes to start again.
           </p>
-          <button type="button" className={`${primary} mt-6`} onClick={restart}>Start again <ArrowRight size={16} /></button>
+          <button type="button" className="btn-primary mt-6" onClick={restart}>Start again <ArrowRight size={16} aria-hidden="true" /></button>
         </div>
       )}
 
       {step === 'fuel' && (
         <div>
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">What would you like prices for?</h2>
-          <p className="mt-2 text-sm text-[#4A4A5E]">For your business premises, not your home.</p>
+          <h2 className={h2}>What would you like prices for?</h2>
+          <p className="mt-2 text-ink">For your business premises, not your home.</p>
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {([
-              ['electricity', 'Electricity', <Zap key="z" size={22} />],
-              ['gas', 'Gas', <Flame key="f" size={22} />],
-              ['both', 'Both', <span key="b" className="flex"><Zap size={22} /><Flame size={22} /></span>],
-            ] as [Fuel, string, React.ReactNode][]).map(([value, text, icon]) => (
-              <button key={value} type="button" disabled={busy}
-                onClick={() => chooseFuel(value)}
-                className={`flex items-center gap-3 rounded-2xl border-2 px-5 py-4 text-left text-base font-black transition-colors sm:flex-col sm:items-start sm:py-5 ${
-                  fuel === value ? 'border-[#0057C2] bg-[#E0ECFB] text-[#0057C2]' : 'border-[#E8E8E5] text-[#1A1A2E] hover:border-[#0057C2]'
-                }`}>
-                <span className="text-[#0057C2]">{icon}</span>
-                {text}
-                {busy && fuel === value && <Loader2 size={16} className="ml-auto animate-spin sm:ml-0" aria-hidden="true" />}
-              </button>
-            ))}
+              ['electricity', 'Electricity', <Zap key="z" size={22} aria-hidden="true" />],
+              ['gas', 'Gas', <Flame key="f" size={22} aria-hidden="true" />],
+              ['both', 'Both', <span key="b" className="flex" aria-hidden="true"><Zap size={22} /><Flame size={22} /></span>],
+            ] as [Fuel, string, React.ReactNode][]).map(([value, text, icon]) => {
+              const on = fuel === value
+              return (
+                <button key={value} type="button" disabled={busy} aria-pressed={on}
+                  onClick={() => chooseFuel(value)}
+                  className={`flex min-h-[64px] items-center gap-3 rounded-2xl px-5 py-4 text-left text-lg font-black transition-colors duration-200 disabled:opacity-70 ${
+                    on ? 'bg-brand text-white' : 'bg-paper text-ink hover:bg-brand-soft'
+                  }`}>
+                  <span className={on ? 'text-white' : 'text-brand'}>{icon}</span>
+                  {text}
+                  {busy && on && <Loader2 size={18} className="ml-auto animate-spin sm:ml-0" aria-hidden="true" />}
+                </button>
+              )
+            })}
           </div>
           <div ref={widgetRef} className="mt-5 flex justify-center empty:mt-0" />
           {checkState === 'tick' && !botToken && (
-            <p className="mt-2 text-center text-xs font-semibold text-[#0057C2]">
+            <p className="mt-2 text-center text-sm font-semibold text-brand">
               Tick the box above so we know you&apos;re a person, not a bot.
             </p>
           )}
           {checkState === 'failed' && (
-            <div role="alert" className="mt-4 rounded-xl bg-[#FDECEA] px-4 py-3 text-sm text-[#9B2C20]">
-              <p className="font-semibold">The security check isn&apos;t loading in this browser.</p>
-              <p className="mt-1">
+            <div role="alert" className="mt-4 rounded-2xl bg-waste-soft px-4 py-3 text-sm text-ink">
+              <p className="font-bold text-waste">The security check isn&apos;t loading in this browser.</p>
+              <p className="mt-1 text-ink">
                 Try again, or open this page in Chrome or Safari with private browsing off. You can also call us on{' '}
-                <a href={PHONE_HREF} className="font-bold underline">{PHONE}</a>.
+                <a href={PHONE_HREF} className="font-bold text-ink underline">{PHONE}</a>.
               </p>
-              <button type="button" className={`${quiet} mt-2`} onClick={retryCheck}>Try the check again</button>
+              <button type="button" className={`${quiet} mt-1`} onClick={retryCheck}>Try the check again</button>
             </div>
           )}
-          <p className="mt-5 flex items-center gap-2 text-xs text-[#4A4A5E]">
-            <ShieldCheck size={14} className="text-[#00C48C]" aria-hidden="true" />
+          <p className="mt-6 flex items-center gap-2 text-sm text-ink-subtle">
+            <ShieldCheck size={16} className="text-energy" aria-hidden="true" />
             Protected by Cloudflare. We never sell your details.
           </p>
         </div>
@@ -615,24 +607,24 @@ export default function WebsiteQuoteForm() {
 
       {step === 'address' && (
         <div>
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">Where is your business?</h2>
+          <h2 className={h2}>Where is your business?</h2>
           {!byNumber ? (
             <>
-              <form onSubmit={findAddresses} className="mt-5">
+              <form onSubmit={findAddresses} className="mt-6">
                 <label className={label} htmlFor="wq-postcode">Business postcode</label>
                 <div className="flex gap-2">
                   <input id="wq-postcode" className={`${field} uppercase`} autoComplete="postal-code" inputMode="text"
                     maxLength={9} placeholder="e.g. BL1 4QR" value={postcode}
                     onChange={(e) => setPostcode(e.target.value.toUpperCase())} />
-                  <button type="submit" className={`${primary} shrink-0 px-5`} disabled={busy}>
-                    {busy && !addresses ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
+                  <button type="submit" className={`${primary} shrink-0 rounded-xl px-5`} disabled={busy} aria-label="Find addresses">
+                    {busy && !addresses ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Search size={16} aria-hidden="true" />}
                     <span className="hidden sm:inline">Find</span>
                   </button>
                 </div>
               </form>
 
               {addresses && addresses.length === 0 && (
-                <p className="mt-5 rounded-2xl bg-[#FFF6E8] p-4 text-sm text-[#1A1A2E]">
+                <p className="mt-5 rounded-2xl bg-amber-soft p-4 text-sm leading-relaxed text-ink">
                   We couldn&apos;t find a {fuel === 'both' ? 'business' : fuel} supply at {postcode}. Check the postcode,
                   or search by the meter number on your bill instead.
                 </p>
@@ -648,24 +640,24 @@ export default function WebsiteQuoteForm() {
                 </div>
               )}
 
-              <button type="button" className={`${quiet} mt-5`} onClick={() => { setByNumber(true); setError('') }}>
+              <button type="button" className={`${quiet} mt-3`} onClick={() => { setByNumber(true); setError('') }}>
                 Search by meter number instead
               </button>
             </>
           ) : (
             <>
-              <form onSubmit={findByNumber} className="mt-5">
+              <form onSubmit={findByNumber} className="mt-6">
                 <label className={label} htmlFor="wq-meter">
                   {fuel === 'gas' ? 'Gas meter number (MPRN)' : 'Meter number (MPAN or MPRN)'}
                 </label>
                 <input id="wq-meter" className={field} inputMode="numeric" autoComplete="off" maxLength={40}
                   placeholder={fuel === 'gas' ? 'e.g. 1234567890' : 'The 13-digit number on your bill'}
                   value={meterNumber} onChange={(e) => setMeterNumber(e.target.value)} />
-                <p className="mt-2 text-xs text-[#4A4A5E]">
+                <p className="mt-2 text-[13px] leading-relaxed text-ink-subtle">
                   Electricity: the 13-digit &quot;supply number&quot; or MPAN. Gas: the 6 to 10-digit MPRN.
                 </p>
               </form>
-              <button type="button" className={`${quiet} mt-5`} onClick={() => { setByNumber(false); setError('') }}>
+              <button type="button" className={`${quiet} mt-3`} onClick={() => { setByNumber(false); setError('') }}>
                 Search by postcode instead
               </button>
             </>
@@ -679,44 +671,44 @@ export default function WebsiteQuoteForm() {
 
       {step === 'meters' && (
         <div>
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">
+          <h2 className={h2}>
             {noneFound ? 'We couldn’t find the meters' : 'Are these your meters?'}
           </h2>
           {siteAddress && (
-            <p className="mt-2 flex items-start gap-2 text-sm text-[#4A4A5E]">
-              <MapPin size={15} className="mt-0.5 shrink-0 text-[#0057C2]" aria-hidden="true" /> {siteAddress}
+            <p className="mt-3 flex items-start gap-2 text-ink">
+              <MapPin size={16} className="mt-1 shrink-0 text-brand" aria-hidden="true" /> {siteAddress}
             </p>
           )}
 
           {noneFound ? (
-            <div className="mt-5 rounded-2xl bg-[#FFF6E8] p-4 text-sm leading-relaxed text-[#1A1A2E]">
+            <div className="mt-5 rounded-2xl bg-amber-soft p-4 text-sm leading-relaxed text-ink">
               No {fuel === 'both' ? '' : fuel + ' '}meters are registered at that address. Try your meter number from
               your bill instead, or call us on <a href={PHONE_HREF} className="font-bold underline">{PHONE}</a>.
-              <div className="mt-3">
+              <div className="mt-1">
                 <button type="button" className={quiet} onClick={() => { setByNumber(true); go('address') }}>
                   Search by meter number
                 </button>
               </div>
             </div>
           ) : (
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-6 space-y-3">
               {meters.map((m) => {
                 const on = chosen.includes(m.id)
                 return (
                   <li key={m.id}>
-                    <label className={`flex cursor-pointer items-start gap-4 rounded-2xl border-2 p-4 transition-colors ${
-                      on ? 'border-[#0057C2] bg-[#F4F8FE]' : 'border-[#E8E8E5]'}`}>
-                      <input type="checkbox" className="mt-1 h-5 w-5 accent-[#0057C2]" checked={on}
+                    <label className={`flex cursor-pointer items-start gap-4 rounded-2xl p-4 transition-colors ${
+                      on ? 'bg-brand-soft' : 'bg-paper hover:bg-brand-soft/60'}`}>
+                      <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-brand" checked={on}
                         onChange={() => setChosen((c) => on ? c.filter((x) => x !== m.id) : [...c, m.id])} />
                       <span className="flex-1">
-                        <span className="flex items-center gap-2 text-sm font-black text-[#1A1A2E]">
+                        <span className="flex flex-wrap items-center gap-2 font-black text-ink">
                           {m.fuel === 'electricity'
-                            ? <Zap size={16} className="text-[#0057C2]" aria-hidden="true" />
-                            : <Flame size={16} className="text-[#E8590C]" aria-hidden="true" />}
+                            ? <Zap size={16} className="text-brand" aria-hidden="true" />
+                            : <Flame size={16} className="text-waste" aria-hidden="true" />}
                           {m.fuel === 'electricity' ? 'Electricity' : 'Gas'}
-                          <span className="font-mono text-xs font-semibold text-[#4A4A5E]">{m.number}</span>
+                          <span className="tabular-nums text-sm font-semibold text-ink-muted">{m.number}</span>
                         </span>
-                        <span className="mt-1 block text-xs leading-relaxed text-[#4A4A5E]">
+                        <span className="mt-1 block text-sm leading-relaxed text-ink">
                           {m.supplier ? `Supplied by ${m.supplier}` : 'Supplier not shown'}
                           {m.serial_end ? ` · meter serial ends ${m.serial_end}` : ''}
                           {m.smart ? ' · smart meter' : ''}
@@ -730,7 +722,7 @@ export default function WebsiteQuoteForm() {
             </ul>
           )}
           {!noneFound && (
-            <p className="mt-4 text-xs text-[#4A4A5E]">
+            <p className="mt-4 text-sm text-ink-subtle">
               Untick any meter that isn&apos;t yours. Meter numbers are partly hidden to keep them private.
             </p>
           )}
@@ -740,20 +732,20 @@ export default function WebsiteQuoteForm() {
 
       {step === 'business' && (
         <div>
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">About your business</h2>
+          <h2 className={h2}>About your business</h2>
           {callInstead && (
-            <p className="mt-4 rounded-2xl bg-[#E0ECFB] p-4 text-sm leading-relaxed text-[#1A1A2E]">{callInstead}</p>
+            <p className="mt-4 rounded-2xl bg-brand-soft p-4 text-sm leading-relaxed text-ink">{callInstead}</p>
           )}
 
           {!manualBiz ? (
-            <div className="mt-5">
+            <div className="mt-6">
               <form onSubmit={searchBusinesses}>
                 <label className={label} htmlFor="wq-biz">Business name</label>
                 <div className="flex gap-2">
                   <input id="wq-biz" className={field} autoComplete="organization" placeholder="Start typing your business name"
                     value={bizQuery} onChange={(e) => setBizQuery(e.target.value)} />
-                  <button type="submit" className={`${primary} shrink-0 px-5`} disabled={busy}>
-                    {busy ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
+                  <button type="submit" className={`${primary} shrink-0 rounded-xl px-5`} disabled={busy} aria-label="Search businesses">
+                    {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Search size={16} aria-hidden="true" />}
                     <span className="hidden sm:inline">Search</span>
                   </button>
                 </div>
@@ -762,16 +754,16 @@ export default function WebsiteQuoteForm() {
                 <ul className="mt-4 space-y-2" role="radiogroup" aria-label="Your business">
                   {businesses.map((b) => (
                     <li key={b.id}>
-                      <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 ${
-                        businessId === b.id ? 'border-[#0057C2] bg-[#F4F8FE]' : 'border-[#E8E8E5]'}`}>
-                        <input type="radio" name="wq-business" className="mt-1 h-4 w-4 accent-[#0057C2]"
+                      <label className={`flex cursor-pointer items-start gap-3 rounded-2xl p-4 transition-colors ${
+                        businessId === b.id ? 'bg-brand-soft' : 'bg-paper hover:bg-brand-soft/60'}`}>
+                        <input type="radio" name="wq-business" className="mt-1 h-5 w-5 shrink-0 accent-brand"
                           checked={businessId === b.id} onChange={() => setBusinessId(b.id)} />
                         <span>
-                          <span className="flex flex-wrap items-center gap-2 text-sm font-black text-[#1A1A2E]">
-                            <Building2 size={15} className="text-[#0057C2]" aria-hidden="true" /> {b.name}
-                            {b.here && <span className="rounded-full bg-[#E9FBF5] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#00875F]">At this postcode</span>}
+                          <span className="flex flex-wrap items-center gap-2 font-black text-ink">
+                            <Building2 size={16} className="text-brand" aria-hidden="true" /> {b.name}
+                            {b.here && <span className="text-sm font-bold text-energy">(at this postcode)</span>}
                           </span>
-                          <span className="mt-1 block text-xs text-[#4A4A5E]">
+                          <span className="mt-1 block text-sm text-ink">
                             {b.number ? `Company ${b.number}` : ''}{b.number && b.address ? ' · ' : ''}{b.address}
                           </span>
                         </span>
@@ -780,13 +772,13 @@ export default function WebsiteQuoteForm() {
                   ))}
                 </ul>
               )}
-              <button type="button" className={`${quiet} mt-4`}
+              <button type="button" className={`${quiet} mt-3`}
                 onClick={() => { setManualBiz(true); setBizName(bizQuery); setBusinessId(''); setError('') }}>
                 My business isn&apos;t listed (sole trader or partnership)
               </button>
             </div>
           ) : (
-            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label className={label} htmlFor="wq-bizname">Business name</label>
                 <input id="wq-bizname" className={field} autoComplete="organization" value={bizName}
@@ -805,25 +797,25 @@ export default function WebsiteQuoteForm() {
             </div>
           )}
 
-          <div className="mt-7 border-t border-[#E8E8E5] pt-6">
+          <div className="mt-6 rounded-2xl bg-paper p-5">
             <label className={label} htmlFor="wq-end">When does your current contract end?</label>
-            <input id="wq-end" type="date" className={`${field} sm:max-w-xs`} value={endDate} disabled={outOfContract}
+            <input id="wq-end" type="date" className={`${field} sm:max-w-xs disabled:bg-brand-soft/40 disabled:text-ink-subtle`} value={endDate} disabled={outOfContract}
               min={todayISO().slice(0, 4) + '-01-01'} onChange={(e) => setEndDate(e.target.value)} />
-            <label className="mt-3 flex cursor-pointer items-center gap-3 text-sm font-semibold text-[#1A1A2E]">
-              <input type="checkbox" className="h-5 w-5 accent-[#0057C2]" checked={outOfContract}
+            <label className="mt-3 flex min-h-[44px] cursor-pointer items-center gap-3 font-semibold text-ink">
+              <input type="checkbox" className="h-5 w-5 shrink-0 accent-brand" checked={outOfContract}
                 onChange={(e) => { setOutOfContract(e.target.checked); if (e.target.checked) setEndDate('') }} />
               I&apos;m out of contract, or I don&apos;t know
             </label>
-            <p className="mt-2 text-xs text-[#4A4A5E]">It&apos;s on your bill or renewal letter. Prices start from this date.</p>
+            <p className="mt-1 text-sm text-ink-subtle">It&apos;s on your bill or renewal letter. Prices start from this date.</p>
           </div>
 
           {hasElectricity && cfg?.usage_consent_text && (
-            <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl bg-[#F5F5F2] p-4 text-sm leading-relaxed text-[#1A1A2E]">
-              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#0057C2]" checked={consent}
+            <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl bg-paper p-5 text-sm leading-relaxed text-ink">
+              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-brand" checked={consent}
                 onChange={(e) => setConsent(e.target.checked)} />
               <span>
                 {cfg.usage_consent_text}
-                <span className="mt-1 block text-xs text-[#4A4A5E]">Optional, but it makes your prices more accurate.</span>
+                <span className="mt-1 block text-[13px] text-ink-subtle">Optional, but it makes your prices more accurate.</span>
               </span>
             </label>
           )}
@@ -834,8 +826,8 @@ export default function WebsiteQuoteForm() {
 
       {step === 'contact' && (
         <form onSubmit={sendCode}>
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">Where should we send your prices?</h2>
-          <p className="mt-2 text-sm text-[#4A4A5E]">We&apos;ll email you a code to confirm it&apos;s you, then show your prices straight away.</p>
+          <h2 className={h2}>Where should we send your prices?</h2>
+          <p className="mt-2 text-ink">We&apos;ll email you a code to confirm it&apos;s you, then show your prices straight away.</p>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label className={label} htmlFor="wq-name">Your name</label>
@@ -852,14 +844,14 @@ export default function WebsiteQuoteForm() {
                 value={phone} onChange={(e) => setPhone(e.target.value)} />
             </div>
           </div>
-          <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-[#1A1A2E]">
-            <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#0057C2]" checked={optIn}
+          <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-ink">
+            <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-brand" checked={optIn}
               onChange={(e) => setOptIn(e.target.checked)} />
             <span>Email me if prices drop or before my contract ends. You can unsubscribe at any time.</span>
           </label>
-          <p className="mt-4 text-xs leading-relaxed text-[#4A4A5E]">
-            By continuing you agree to our <a href="/terms/" className="underline">terms</a> and{' '}
-            <a href="/privacy/" className="underline">privacy policy</a>. An advisor may call to help you finish your switch.
+          <p className="mt-4 text-[13px] leading-relaxed text-ink-subtle">
+            By continuing you agree to our <a href="/terms/" className="underline hover:text-brand">terms</a> and{' '}
+            <a href="/privacy/" className="underline hover:text-brand">privacy policy</a>. An advisor may call to help you finish your switch.
           </p>
           <Nav busy={busy} onBack={() => go('business')} onNext={() => sendCode()} nextLabel="Email my code" submit />
         </form>
@@ -867,16 +859,16 @@ export default function WebsiteQuoteForm() {
 
       {step === 'code' && (
         <form onSubmit={verify}>
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">Check your email</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#4A4A5E]">
-            We&apos;ve sent a 6-digit code to <strong className="text-[#1A1A2E]">{sentTo}</strong>. It works for 10 minutes.
+          <h2 className={h2}>Check your email</h2>
+          <p className="mt-2 leading-relaxed text-ink">
+            We&apos;ve sent a 6-digit code to <strong className="text-ink">{sentTo}</strong>. It works for 10 minutes.
             Can&apos;t see it? Check your spam folder.
           </p>
           <label className={`${label} mt-6`} htmlFor="wq-code">Your code</label>
-          <input id="wq-code" className={`${field} max-w-[14rem] text-center font-mono text-2xl tracking-[0.4em] sm:text-2xl`}
+          <input id="wq-code" className={`${field} max-w-[14rem] text-center font-mono !text-2xl tracking-[0.4em]`}
             inputMode="numeric" autoComplete="one-time-code" maxLength={7} placeholder="••••••" value={code}
             onChange={(e) => setCode(e.target.value.replace(/[^\d ]/g, ''))} />
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <div className="mt-3 flex flex-wrap gap-x-6">
             <button type="button" className={quiet} disabled={busy} onClick={() => sendCode()}>Send a new code</button>
             <button type="button" className={quiet} disabled={busy} onClick={() => go('contact')}>Change my email</button>
           </div>
@@ -885,17 +877,19 @@ export default function WebsiteQuoteForm() {
       )}
 
       {step === 'usage' && (
-        <div>
-          <h2 className="text-xl font-black tracking-tight text-[#1A1A2E] sm:text-2xl">Your yearly usage</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#4A4A5E]">
+        // A real <form>: the Nav button below is type="submit", which did
+        // nothing while this step was a plain <div> (no form to submit).
+        <form onSubmit={(e) => { e.preventDefault(); submitUsage() }}>
+          <h2 className={h2}>Your yearly usage</h2>
+          <p className="mt-2 leading-relaxed text-ink">
             The industry records didn’t have the yearly kWh for these meters, so we can’t price them accurately without it.
             It’s on your bill (annual consumption).
           </p>
-          <div className="mt-5 space-y-4">
+          <div className="mt-6 space-y-4">
             {usageMeters.map((m) => (
               <div key={m.number}>
                 <label htmlFor={`usage-${m.number}`} className={label}>
-                  {m.fuel === 'gas' ? 'Gas' : 'Electricity'} <span className="font-mono normal-case tracking-normal">{m.number}</span> — kWh a year
+                  {m.fuel === 'gas' ? 'Gas' : 'Electricity'} <span className="tabular-nums font-normal text-ink-muted">{m.number}</span>: kWh a year
                 </label>
                 <input id={`usage-${m.number}`} type="number" min={1} inputMode="numeric" className={field}
                   value={usageValues[m.number] || ''}
@@ -906,26 +900,28 @@ export default function WebsiteQuoteForm() {
           </div>
           <Nav busy={busy} onNext={submitUsage} nextLabel="Show my prices" submit
             nextDisabled={usageMeters.some((m) => !Number(usageValues[m.number]))} />
-        </div>
+        </form>
       )}
 
       {step === 'pricing' && (
         <div className="py-10 text-center" aria-live="polite">
           {!slow ? (
             <>
-              <Loader2 size={36} className="mx-auto animate-spin text-[#0057C2]" aria-hidden="true" />
-              <h2 className="mt-5 text-xl font-black tracking-tight text-[#1A1A2E]">Getting your prices from the suppliers…</h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4A4A5E]">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-soft">
+                <Loader2 size={30} className="animate-spin text-brand" aria-hidden="true" />
+              </span>
+              <h2 className={`mt-6 ${h2}`}>Getting your prices from the suppliers…</h2>
+              <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink">
                 This usually takes under a minute. Keep this page open and we&apos;ll take you straight to them.
               </p>
             </>
           ) : (
             <>
-              <h2 className="text-xl font-black tracking-tight text-[#1A1A2E]">This is taking longer than usual</h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4A4A5E]">
+              <h2 className={h2}>This is taking longer than usual</h2>
+              <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink">
                 The suppliers are slow to reply right now. We&apos;ll email your prices to {sentTo} as soon as they&apos;re
                 ready, so you can close this page. Or call us on{' '}
-                <a href={PHONE_HREF} className="font-bold text-[#0057C2] underline">{PHONE}</a>.
+                <a href={PHONE_HREF} className="font-bold text-brand underline">{PHONE}</a>.
               </p>
             </>
           )}
@@ -936,10 +932,39 @@ export default function WebsiteQuoteForm() {
 
       {(error || notice) && (
         <p role={error ? 'alert' : 'status'}
-          className={`mt-5 rounded-xl px-4 py-3 text-sm font-semibold ${error ? 'bg-[#FDECEA] text-[#9B2C20]' : 'bg-[#E0ECFB] text-[#0057C2]'}`}>
+          className={`mt-5 rounded-2xl px-4 py-3 text-sm font-semibold ${error ? 'bg-waste-soft text-waste' : 'bg-brand-soft text-brand'}`}>
           {error || notice}
         </p>
       )}
+    </div>
+  )
+}
+
+// Progress in words, not numbered badges (house rule, 6 Nov 2026): the step
+// names read as a sentence, the current one in ink, and a flat bar fills.
+function Progress({ current }: { current: number }) {
+  const pct = (current / STEP_NAMES.length) * 100
+  return (
+    <div className="mb-8">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" aria-label="Quote progress">
+        {STEP_NAMES.map((n, i) => {
+          const pos = i + 1
+          const now = pos === current
+          const done = pos < current
+          return (
+            <li key={n} className="flex items-center gap-2" aria-current={now ? 'step' : undefined}>
+              <span className={now ? 'font-black text-ink' : done ? 'font-semibold text-brand' : 'text-ink-muted'}>
+                {n}
+                {done && <span className="sr-only"> (done)</span>}
+              </span>
+              {pos < STEP_NAMES.length && <span aria-hidden="true" className="text-ink-subtle">then</span>}
+            </li>
+          )
+        })}
+      </ol>
+      <div aria-hidden="true" className="mt-3 h-1.5 rounded-full bg-paper">
+        <div className="h-full rounded-full bg-brand transition-[width] duration-500 ease-out" style={{ width: `${pct}%` }} />
+      </div>
     </div>
   )
 }
@@ -948,14 +973,13 @@ function Nav({ busy, onBack, onNext, nextLabel = 'Continue', nextDisabled, submi
   busy: boolean; onBack?: () => void; onNext: () => void; nextLabel?: string; nextDisabled?: boolean; submit?: boolean
 }) {
   return (
-    <div className="mt-8 flex items-center justify-between gap-4">
+    <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
       {onBack ? (
-        <button type="button" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#4A4A5E] hover:text-[#1A1A2E]"
-          onClick={onBack} disabled={busy}>
-          <ArrowLeft size={16} /> Back
+        <button type="button" className="btn-ghost" onClick={onBack} disabled={busy}>
+          <ArrowLeft size={16} aria-hidden="true" /> Back
         </button>
-      ) : <span />}
-      <button type={submit ? 'submit' : 'button'} className={primary} disabled={busy || nextDisabled}
+      ) : <span className="hidden sm:block" />}
+      <button type={submit ? 'submit' : 'button'} className="btn-primary disabled:cursor-not-allowed" disabled={busy || nextDisabled}
         onClick={submit ? undefined : onNext}>
         {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
         {nextLabel} {!busy && <ArrowRight size={16} aria-hidden="true" />}
@@ -967,13 +991,13 @@ function Nav({ busy, onBack, onNext, nextLabel = 'Continue', nextDisabled, submi
 function CallCard({ title, text, done }: { title: string; text: string; done?: boolean }) {
   return (
     <div className="py-6 text-center">
-      <div className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${done ? 'bg-[#E9FBF5]' : 'bg-[#E0ECFB]'}`}>
-        {done ? <Check size={22} className="text-[#00C48C]" /> : <Phone size={20} className="text-[#0057C2]" />}
+      <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${done ? 'bg-energy-soft text-energy' : 'bg-brand-soft text-brand'}`}>
+        {done ? <Check size={28} aria-hidden="true" /> : <Phone size={26} aria-hidden="true" />}
       </div>
-      <h2 className="mt-4 text-xl font-black tracking-tight text-[#1A1A2E]">{title}</h2>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4A4A5E]">{text}</p>
-      <a href={PHONE_HREF} className={`${primary} mt-6`}><Phone size={16} /> Call {PHONE}</a>
-      <p className="mt-3 text-xs text-[#4A4A5E]">Monday to Friday, 9am to 5pm</p>
+      <h2 className="mt-5 text-display-md font-black text-ink">{title}</h2>
+      <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink">{text}</p>
+      <a href={PHONE_HREF} className="btn-blue mt-6"><Phone size={16} aria-hidden="true" /> Call {PHONE}</a>
+      <p className="mt-3 text-ink">Monday to Friday, 9am to 5pm</p>
     </div>
   )
 }

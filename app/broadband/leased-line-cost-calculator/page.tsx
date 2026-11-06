@@ -7,7 +7,8 @@
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
+import Reveal from '../../../components/ui/Reveal'
 import LeasedLineTcoCalculator from '../../../components/calculators/LeasedLineTcoCalculator'
 import RelatedLinks from '../../../components/RelatedLinks'
 import { SERVICES, tradesHub, guideLink } from '../../lib/internal-links'
@@ -34,15 +35,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: 'How much does a leased line cost in the UK?',
-    a: 'Typically £200–£600+ a month depending on bandwidth, contract length and your location, against £25–£60 a month for business broadband. Installation is often included on a 36-month term, but excess construction charges apply where new civils are needed — and those can turn a £0 install into a five-figure one, so always ask before signing.',
+    a: 'Typically £200–£600+ a month depending on bandwidth, contract length and your location, against £25–£60 a month for business broadband. Installation is often included on a 36-month term, but excess construction charges apply where new civils are needed, and those can turn a £0 install into a five-figure one, so always ask before signing.',
   },
   {
     q: 'What actually makes a leased line different?',
-    a: 'It is dedicated and uncontended, so you are not sharing capacity with other businesses, and it is symmetric — upload matches download. It also comes with a contractual fix-time SLA rather than best-efforts support. Speed is the least important of those three for most businesses; the SLA is usually what you are really buying.',
+    a: 'It is dedicated and uncontended, so you are not sharing capacity with other businesses, and it is symmetric: upload matches download. It also comes with a contractual fix-time SLA rather than best-efforts support. Speed is the least important of those three for most businesses; the SLA is usually what you are really buying.',
   },
   {
     q: 'Is full fibre good enough instead?',
-    a: 'For most single-site small businesses, yes — particularly with a 4G or 5G failover, which costs around £20 a month and keeps card payments and core systems running through most outages. The case for a leased line strengthens when downtime stops trading entirely, when you need guaranteed upload, or across multiple sites on a shared platform.',
+    a: 'For most single-site small businesses, yes, particularly with a 4G or 5G failover, which costs around £20 a month and keeps card payments and core systems running through most outages. The case for a leased line strengthens when downtime stops trading entirely, when you need guaranteed upload, or across multiple sites on a shared platform.',
   },
   {
     q: 'How long does a leased line take to install?',
@@ -80,52 +81,63 @@ export default function LeasedLineCalculatorPage() {
   ].filter(Boolean)
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
+    <main className="min-h-svh bg-white">
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      <header className="bg-[#0057C2] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
-        <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
+      <header className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-16 lg:py-24">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-white/80">
             <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <Link href="/broadband" className="hover:text-white">Business broadband</Link>
-            <ChevronRight size={12} />
-            <span className="text-white/80">Leased line calculator</span>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link href="/broadband/" className="hover:text-white">Business broadband</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span className="text-white" aria-current="page">Leased line calculator</span>
           </nav>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547]">Free tool</p>
-          <h1 className="text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Leased line cost calculator
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-white/80">
-            A leased line costs several times what business broadband costs. Whether it is worth it
-            has almost nothing to do with speed and everything to do with what an hour of downtime
-            costs you. This works out both sides over a full 36-month term.
-          </p>
+          <div className="max-w-3xl">
+            <h1 className="text-display-xl font-black">
+              Leased line cost calculator
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-white">
+              A leased line costs several times what business broadband costs. Whether it is worth it
+              has almost nothing to do with speed and everything to do with what an hour of downtime
+              costs you. This works out both sides over a full 36-month term.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#calculator" className="btn-primary text-base px-7 py-[18px]">
+                Work out my costs
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <Link href="/broadband/" className="btn-ghost-light text-base px-7 py-[18px]">
+                Compare business broadband
+              </Link>
+            </div>
+          </div>
         </div>
       </header>
 
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-3xl">
+      <section id="calculator" className="bg-paper px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
+        <div className="mx-auto max-w-site">
           <LeasedLineTcoCalculator />
+        </div>
+      </section>
 
-          <div className="mt-12">
-            <h2 className="mb-6 text-2xl font-black tracking-tight text-[#1A1A2E]">
-              Leased lines: common questions
-            </h2>
-            <div className="space-y-4">
-              {FAQS.map((f, i) => (
-                <details key={i} className="group rounded-2xl border border-[#E8E8E5] bg-white p-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#1A1A2E]">
-                    {f.q}
-                    <span className="text-[#0057C2] transition-transform duration-200 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-sm leading-[1.7] text-[#4A4A5E]">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="tool-faq-heading">
+        <div className="mx-auto max-w-site">
+          <h2 id="tool-faq-heading" className="text-display-lg font-black text-ink">Leased line questions</h2>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">
+            Rather talk it through? Speak to an advisor, Monday to Friday, 9am to 5pm, on{' '}
+            <a href={`tel:${SITE.phoneE164}`} className="whitespace-nowrap font-bold underline underline-offset-4 hover:text-brand">{SITE.phone}</a>.
+          </p>
+          <dl className="mt-14 grid gap-12 lg:gap-14">
+            {FAQS.map((f) => (
+              <Reveal key={f.q} className="grid gap-3 lg:grid-cols-[42%_1fr]">
+                <dt className="text-xl font-black leading-snug text-ink lg:pr-12">{f.q}</dt>
+                <dd className="max-w-[62ch] text-lg leading-relaxed text-ink">{f.a}</dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 

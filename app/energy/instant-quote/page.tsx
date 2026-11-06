@@ -11,8 +11,9 @@
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ChevronRight, ShieldCheck, Clock, BadgePoundSterling } from 'lucide-react'
+import { ArrowRight, ChevronRight, Phone } from 'lucide-react'
 import WebsiteQuoteForm from '../../../components/quote/WebsiteQuoteForm'
+import Reveal from '../../../components/ui/Reveal'
 import { SITE, OG_IMAGE } from '../../lib/site'
 
 const PATH = '/energy/instant-quote'
@@ -31,50 +32,98 @@ export const metadata: Metadata = {
   },
 }
 
+// What each of the form's five steps asks for, in the form's own words
+// (STEP_NAMES in components/quote/WebsiteQuoteForm.tsx).
+const STEPS = [
+  { name: 'Your energy', text: 'Electricity, gas or both, for your business premises, not your home.' },
+  { name: 'Your address', text: 'Your business postcode. We find the meters registered at your address.' },
+  { name: 'Your meters', text: 'Choose the meters you want prices for, and we check them with the suppliers.' },
+  { name: 'Your business', text: 'A few details about the business and your contract end date. It is on your bill or renewal letter, and prices start from that date.' },
+  { name: 'Your details', text: 'Where to send your prices. Then you see real prices you can lock in.' },
+]
+
 const POINTS = [
-  { icon: Clock, text: 'Takes about 3 minutes' },
-  { icon: BadgePoundSterling, text: 'Free, with no obligation' },
-  { icon: ShieldCheck, text: 'Prices straight from UK suppliers' },
+  'Takes about 3 minutes',
+  'Free, with no obligation',
+  'Prices straight from UK suppliers',
 ]
 
 export default function InstantQuotePage() {
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
-      <header className="bg-[#0057C2] px-4 pt-28 pb-10 sm:px-6 lg:pt-36 lg:pb-14">
-        <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
+    <main className="min-h-svh bg-paper">
+      <header className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+        <div className="mx-auto max-w-site px-5 sm:px-8 pt-14 pb-28 sm:pt-16 lg:pt-20 lg:pb-36">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-white/80">
             <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <Link href="/energy" className="hover:text-white">Business energy</Link>
-            <ChevronRight size={12} />
-            <span className="text-white/80">Get prices</span>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link href="/energy/" className="hover:text-white">Business energy</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span className="text-white" aria-current="page">Get prices</span>
           </nav>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547]">Live prices</p>
-          <h1 className="text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
-            See your business energy prices
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80">
-            We find your meters from your postcode, check them with the suppliers, and show you real prices
-            you can lock in. No forms to post, no waiting for a callback.
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            {POINTS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2 text-sm font-semibold text-white/90">
-                <Icon size={16} className="text-[#FFB547]" aria-hidden="true" />
-                {text}
-              </li>
-            ))}
-          </ul>
+          <div className="max-w-3xl">
+            <h1 className="text-display-xl font-black">
+              See your business energy prices
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-white">
+              We find your meters from your postcode, check them with the suppliers, and show you real prices
+              you can lock in. No forms to post, no waiting for a callback.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#quote" className="btn-primary text-base px-7 py-[18px]">
+                Start my quote <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a href={`tel:${SITE.phoneE164}`} className="btn-ghost-light text-base px-7 py-[18px]">
+                <Phone size={17} aria-hidden="true" /> Call {SITE.phone}
+              </a>
+            </div>
+          </div>
         </div>
       </header>
 
-      <section className="px-4 py-10 sm:px-6 sm:py-12">
-        <div className="mx-auto max-w-3xl">
-          <WebsiteQuoteForm />
-          <p className="mt-6 text-center text-xs leading-relaxed text-[#4A4A5E]">
-            My Business Deals is a trading name of My Energy Deals Ltd (company 15509088). See our{' '}
-            <Link href="/privacy" className="font-bold text-[#0057C2] underline">privacy policy</Link>.
-          </p>
+      <section id="quote" className="relative px-5 sm:px-8 pb-20 lg:pb-28 scroll-mt-24">
+        <div className="mx-auto -mt-20 grid max-w-site gap-8 lg:-mt-24 lg:grid-cols-[1fr_320px] lg:gap-10">
+          <div className="min-w-0">
+            <WebsiteQuoteForm />
+          </div>
+
+          <aside className="space-y-4 lg:pt-0">
+            <div className="card p-6">
+              <p className="text-lg font-black text-ink">What to expect</p>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-lg text-ink marker:text-brand">
+                {POINTS.map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl bg-brand-soft p-6">
+              <p className="text-lg font-black text-ink">Rather talk it through?</p>
+              <p className="mt-1 text-lg text-ink">Speak to an advisor, Monday to Friday, 9am to 5pm.</p>
+              <a href={`tel:${SITE.phoneE164}`} className="btn-blue mt-5 w-full">
+                <Phone size={16} aria-hidden="true" /> {SITE.phone}
+              </a>
+            </div>
+            <p className="px-1 leading-relaxed text-ink">
+              How we use your details: see our{' '}
+              <Link href="/privacy/" className="font-bold text-brand underline underline-offset-2">privacy policy</Link>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      {/* The five steps, in order */}
+      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="steps-heading">
+        <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
+          <Reveal className="lg:pr-12">
+            <h2 id="steps-heading" className="text-display-lg font-black text-ink">What the five steps ask</h2>
+          </Reveal>
+          <Reveal stagger as="ol" className="grid gap-8">
+            {STEPS.map((st) => (
+              <li key={st.name}>
+                <p className="text-xl font-black text-ink">{st.name}</p>
+                <p className="mt-2 max-w-[56ch] text-lg leading-relaxed text-ink">{st.text}</p>
+              </li>
+            ))}
+          </Reveal>
         </div>
       </section>
     </main>

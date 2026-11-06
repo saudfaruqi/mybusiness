@@ -8,6 +8,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
+import Reveal from '../../../components/ui/Reveal'
 import BinCostCalculator from '../../../components/calculators/BinCostCalculator'
 import RelatedLinks from '../../../components/RelatedLinks'
 import { SERVICES, binHub, tradesHub, guideLink } from '../../lib/internal-links'
@@ -38,11 +39,11 @@ const FAQS = [
   },
   {
     q: 'What is a good price per bin lift?',
-    a: 'Typically £5–£30 per bin per collection depending on size, frequency, waste type and location. But the price per lift is the wrong thing to optimise on its own — a cheap lift on an over-sized bin still costs more than a fair lift on a right-sized one. Aim for a bin that is roughly three-quarters to completely full when it is emptied.',
+    a: 'Typically £5–£30 per bin per collection depending on size, frequency, waste type and location. But the price per lift is the wrong thing to optimise on its own. A cheap lift on an over-sized bin still costs more than a fair lift on a right-sized one. Aim for a bin that is roughly three-quarters to completely full when it is emptied.',
   },
   {
     q: 'Can I just reduce my collection frequency?',
-    a: 'Often yes, and it is usually the single biggest saving available. The constraint is storage space, odour and hygiene — food waste in particular cannot sit indefinitely. Segregating food waste and flattening cardboard usually frees up enough general waste capacity to drop a collection without any of those problems.',
+    a: 'Often yes, and it is usually the single biggest saving available. The constraint is storage space, odour and hygiene, and food waste in particular cannot sit indefinitely. Segregating food waste and flattening cardboard usually frees up enough general waste capacity to drop a collection without any of those problems.',
   },
   {
     q: 'What happens if my bin is overflowing?',
@@ -75,52 +76,52 @@ export default function BinCostCalculatorPage() {
   const related = [SERVICES.waste, binHub, guideLink('commercial-waste-collection-cost'), tradesHub, SERVICES.services].filter(Boolean)
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
+    <main className="min-h-svh bg-white">
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      <header className="bg-[#0057C2] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
-        <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <Link href="/waste" className="hover:text-white">Waste collection</Link>
-            <ChevronRight size={12} />
-            <span className="text-white/80">Cost calculator</span>
+      <header className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-[14px] font-semibold text-white">
+            <Link href="/" className="hover:underline">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link href="/waste/" className="hover:underline">Waste collection</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">Cost calculator</span>
           </nav>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547]">Free tool</p>
-          <h1 className="text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="max-w-4xl text-[2.1rem] leading-[1.05] tracking-tight font-black sm:text-display-xl">
             Commercial waste cost calculator
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-white/80">
-            Commercial waste is priced per lift, not per kilo — so a half-full bin emptied weekly
-            costs exactly the same as a full one. This works out what you are paying a year, and how
-            much of it is spent moving air.
+          <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-white">
+            Commercial waste is priced per lift, not per kilo, so a half-full bin emptied weekly
+            costs exactly the same as a full one. This free tool works out what you are paying a
+            year, and how much of it is spent moving air.
           </p>
         </div>
       </header>
 
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-3xl">
+      <section className="bg-white px-5 sm:px-8 py-16 lg:py-24">
+        <div className="mx-auto max-w-4xl">
           <BinCostCalculator />
+        </div>
+      </section>
 
-          <div className="mt-12">
-            <h2 className="mb-6 text-2xl font-black tracking-tight text-[#1A1A2E]">
-              Questions about commercial waste pricing
-            </h2>
-            <div className="space-y-4">
-              {FAQS.map((f, i) => (
-                <details key={i} className="group rounded-2xl border border-[#E8E8E5] bg-white p-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#1A1A2E]">
-                    {f.q}
-                    <span className="text-[#0057C2] transition-transform duration-200 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-sm leading-[1.7] text-[#4A4A5E]">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="calc-faq-heading">
+        <div className="mx-auto max-w-site">
+          <h2 id="calc-faq-heading" className="text-display-lg font-black text-ink">Waste pricing questions</h2>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">
+            Rather talk it through? Speak to an advisor, Monday to Friday, 9am to 5pm, on{' '}
+            <a href={`tel:${SITE.phoneE164}`} className="whitespace-nowrap font-bold underline underline-offset-4 hover:text-brand">{SITE.phone}</a>.
+          </p>
+          <dl className="mt-14 grid gap-12 lg:gap-14">
+            {FAQS.map((f) => (
+              <Reveal key={f.q} className="grid gap-3 lg:grid-cols-[42%_1fr]">
+                <dt className="text-xl font-black leading-snug text-ink lg:pr-12">{f.q}</dt>
+                <dd className="max-w-[62ch] text-lg leading-relaxed text-ink">{f.a}</dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 

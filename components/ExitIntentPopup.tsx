@@ -23,10 +23,16 @@
 //  • TYPE FIX: `contractEnd` is not a LeadPayload field — the correct name is
 //    `contractEndDate`, which the API route already handles.
 //  • Added the honeypot field so bot submissions are dropped server-side.
+//
+// Visual refresh 6 Nov 2026 (plain house style): no backdrop blur, shadows,
+// eyebrow or accent stripe; the modal is a real <form> so Enter submits;
+// visible labels; 44px close targets; a failed send now says so instead of
+// doing nothing. Trigger, mobile-banner and dismissal logic unchanged.
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, type FormEvent } from 'react'
 import { X, ArrowRight, Lock } from 'lucide-react'
 import { submitLead } from '../app/lib/submitLead'
+import { SITE } from '../app/lib/site'
 
 const SERVICE_OPTIONS = [
   { label: 'Service required?', value: '' },
@@ -53,6 +59,7 @@ export default function ExitIntentPopup() {
   const [isMobile, setIsMobile] = useState(false)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [formData, setFormData] = useState({
     name: '', phone: '', service: '', contractEndDate: '', website: '',
   })
@@ -92,8 +99,10 @@ export default function ExitIntentPopup() {
     return () => document.removeEventListener('mouseleave', onLeave)
   }, [])
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e?: FormEvent) => {
+    e?.preventDefault()
     if (!formData.phone && !formData.name) return
+    setFailed(false)
     setLoading(true)
     const ok = await submitLead({
       source: formData.service
@@ -107,35 +116,38 @@ export default function ExitIntentPopup() {
     })
     setLoading(false)
     if (ok) { setSubmitted(true); setTimeout(dismiss, 2500) }
+    else setFailed(true)
   }
 
   if (!visible) return null
 
-  const fieldCls =
-    'w-full bg-[#F5F5F2] border border-[#E0ECFB] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#0057C2] transition-colors text-[#1A1A2E] placeholder:text-[#4A4A5E]'
-
   // ── MOBILE: compact bottom banner (no interstitial penalty) ──────────────
   if (isMobile) {
     return (
-      <div className="fixed bottom-0 left-0 right-0 z-[100] bg-white border-t-4 border-[#FFB547] shadow-2xl px-4 py-3">
+      <div className="fixed bottom-0 left-0 right-0 z-[100] bg-ink px-4 py-3 text-white">
         <div className="flex items-center gap-3">
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-[#1A1A2E] leading-tight">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-bold leading-tight">
               Paying too much?
             </p>
-            <p className="text-xs text-[#4A4A5E] truncate">
+            <p className="truncate text-[13px] text-white">
               Free benchmark in 2 minutes.
             </p>
           </div>
           <a
             href="#quote-form"
             onClick={dismiss}
-            className="shrink-0 bg-[#0057C2] text-white text-xs font-bold px-4 py-2.5 rounded-full"
+            className="btn-primary shrink-0 min-h-[44px] px-4 py-3 text-sm"
           >
             Check my rate
           </a>
-          <button onClick={dismiss} aria-label="Close" className="shrink-0 p-1 text-[#4A4A5E]">
-            <X size={18} />
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label="Close"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/10"
+          >
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -150,42 +162,36 @@ export default function ExitIntentPopup() {
       aria-modal="true"
       aria-labelledby="popup-title"
     >
-      <div className="absolute inset-0 bg-[#1A1A2E]/75 backdrop-blur-sm" onClick={dismiss} />
+      <div className="absolute inset-0 bg-ink/80" onClick={dismiss} />
 
-      <div
-        className="relative bg-white rounded-2xl max-w-md w-full p-8 sm:p-10 shadow-2xl"
-        style={{ borderTop: '4px solid #FFB547' }}
-      >
+      <div className="relative w-full max-w-md rounded-3xl bg-white p-8 sm:p-10">
         <button
+          type="button"
           onClick={dismiss}
-          className="absolute top-4 right-4 text-[#4A4A5E] hover:text-[#1A1A2E] transition-colors"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-paper"
           aria-label="Close"
         >
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
 
-        <p className="text-xs font-bold uppercase tracking-[0.25em] mb-3 text-[#0057C2]">
-          Before you go
-        </p>
-
-        <h2 id="popup-title" className="text-2xl sm:text-3xl font-black mb-3 leading-tight text-[#1A1A2E]">
-          Find out what your rate should be
+        <h2 id="popup-title" className="pr-8 text-display-md font-black text-ink">
+          Before you go, see what your rate should be
         </h2>
 
-        <p className="text-sm text-[#4A4A5E] leading-relaxed mb-7">
+        <p className="mt-3 mb-7 leading-relaxed text-ink">
           A free two-minute benchmark against the current market. No obligation
           to switch.
         </p>
 
         {submitted ? (
-          <div className="text-center py-4">
-            <p className="text-[#0057C2] font-bold text-sm">
-              Thanks — we&apos;ll be in touch shortly.
+          <div className="rounded-2xl bg-energy-soft p-5 text-center" role="status">
+            <p className="font-bold text-ink">
+              Thanks, we&apos;ll be in touch shortly.
             </p>
           </div>
         ) : (
-          <>
-            <div className="space-y-3 mb-5">
+          <form onSubmit={handleSubmit}>
+            <div className="relative mb-5 space-y-3">
               {/* Honeypot */}
               <div aria-hidden="true" className="absolute w-px h-px overflow-hidden -left-[9999px]">
                 <label htmlFor="p-website">Website</label>
@@ -194,62 +200,71 @@ export default function ExitIntentPopup() {
                   onChange={e => setFormData({ ...formData, website: e.target.value })} />
               </div>
 
-              <label htmlFor="p-name" className="sr-only">Your name</label>
-              <input id="p-name" type="text" autoComplete="name" placeholder="Your name"
-                value={formData.name}
-                onChange={e => setFormData({ ...formData, name: e.target.value })}
-                className={fieldCls} />
+              <div>
+                <label htmlFor="p-name" className="field-label">Your name</label>
+                <input id="p-name" type="text" autoComplete="name"
+                  value={formData.name}
+                  onChange={e => setFormData({ ...formData, name: e.target.value })}
+                  className="field" />
+              </div>
 
-              <label htmlFor="p-phone" className="sr-only">Phone number</label>
-              <input id="p-phone" type="tel" autoComplete="tel" placeholder="Phone number"
-                value={formData.phone}
-                onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                className={fieldCls} />
+              <div>
+                <label htmlFor="p-phone" className="field-label">Phone number</label>
+                <input id="p-phone" type="tel" inputMode="tel" autoComplete="tel"
+                  value={formData.phone}
+                  onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                  className="field" />
+              </div>
 
-              <label htmlFor="p-service" className="sr-only">Service required</label>
-              <select id="p-service" value={formData.service}
-                onChange={e => setFormData({ ...formData, service: e.target.value })}
-                className={`${fieldCls} text-[#4A4A5E]`}>
-                {SERVICE_OPTIONS.map(o => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-
-              <label htmlFor="p-ced" className="sr-only">Contract end date</label>
-              <select id="p-ced" value={formData.contractEndDate}
-                onChange={e => setFormData({ ...formData, contractEndDate: e.target.value })}
-                className={`${fieldCls} text-[#4A4A5E]`}>
-                {CED_OPTIONS.map(o => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="p-service" className="field-label">Service</label>
+                  <select id="p-service" value={formData.service}
+                    onChange={e => setFormData({ ...formData, service: e.target.value })}
+                    className="field">
+                    {SERVICE_OPTIONS.map(o => (
+                      <option key={o.value} value={o.value}>{o.value ? o.label : 'Select'}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="p-ced" className="field-label">Contract ends</label>
+                  <select id="p-ced" value={formData.contractEndDate}
+                    onChange={e => setFormData({ ...formData, contractEndDate: e.target.value })}
+                    className="field">
+                    {CED_OPTIONS.map(o => (
+                      <option key={o.value} value={o.value}>{o.value ? o.label : 'Select'}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </div>
 
-            <button
-              onClick={handleSubmit}
-              disabled={loading}
-              className="group w-full relative text-white font-bold text-sm px-8 py-4 rounded-full overflow-hidden hover:scale-[1.02] active:scale-95 transition-transform duration-200 flex items-center justify-center gap-2 mb-4 disabled:opacity-70 bg-[#0057C2]"
-            >
-              <span className="relative z-10">
-                {loading ? 'Sending…' : 'Get my free benchmark'}
-              </span>
-              <ArrowRight size={15} aria-hidden="true"
-                className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
+            {failed && (
+              <p role="alert" className="mb-4 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">
+                Something went wrong. Please call us on {SITE.phone}.
+              </p>
+            )}
+
+            <button type="submit" disabled={loading} className="btn-primary mb-2 w-full py-[18px] text-base">
+              {loading ? 'Sending…' : 'Get my free benchmark'}
+              {!loading && <ArrowRight size={16} aria-hidden="true" />}
             </button>
 
             <button
+              type="button"
               onClick={dismiss}
-              className="w-full text-center text-xs text-[#4A4A5E] hover:text-[#1A1A2E] transition-colors"
+              className="min-h-[44px] w-full text-center text-sm text-ink hover:text-brand"
             >
               No thanks
             </button>
-          </>
+          </form>
         )}
 
-        <div className="flex items-center justify-center gap-2 mt-5 text-[#4A4A5E]">
-          <Lock size={11} aria-hidden="true" />
-          <p className="text-xs">We&apos;ll only contact you about your quote.</p>
-        </div>
+        <p className="mt-4 flex items-center justify-center gap-2 text-[13px] text-ink-muted">
+          <Lock size={12} aria-hidden="true" />
+          We&apos;ll only contact you about your quote.
+        </p>
       </div>
     </div>
   )

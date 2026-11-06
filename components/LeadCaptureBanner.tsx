@@ -2,31 +2,24 @@
 
 // components/LeadCaptureBanner.tsx
 //
-// CONVERSION CHANGES — this is the biggest commercial fix in the set.
+// REDESIGN + FIXES (6 Nov 2026)
+//  • BUG FIX: the contract end date was sent as `contractEnd`, a field the
+//    PHP endpoint does not accept (its LEAD_FIELDS list has
+//    `contractEndDate`). Every homepage lead arrived without the single most
+//    valuable qualifier. It now sends `contractEndDate`.
+//  • Real <form> element: Enter submits, the browser's own required-field and
+//    email checks work, and password managers / autofill behave.
+//  • Honeypot `website` field added, same as the other forms, so bot
+//    submissions are dropped server-side.
+//  • Split layout: what happens next on the left, the form on the right.
 //
-//  1. ADDED CONTRACT END DATE. The single most valuable field in an energy
-//     brokerage. It turns an anonymous enquiry into a dated, calendar-ready
-//     lead with a built-in follow-up trigger, and it lets you tier the lead
-//     the moment it lands. "Not sure" is an option so it never blocks a
-//     submission — and "not sure" is itself a strong signal (they're likely
-//     out of contract).
-//  2. ADDED CURRENT SUPPLIER — free qualification, one tap.
-//  3. Removed the conflicting promise. The form said "No cold calls" and the
-//     success state said "Expect a call within 2 hours". Now it says what
-//     actually happens: you asked, we'll ring you.
-//  4. Added name + email so you can run the email sequence. Phone alone
-//     limits you to one channel.
-//  5. Added labels for accessibility — placeholder-only forms fail screen
-//     readers and hurt completion rates.
-//  6. Honest heading: "5 minutes" was a claim about your process, not theirs.
+// Kept from before: contract end date bands, optional supplier, phone OR
+// email required, honest success message.
 
-import { useRef, useEffect, useState } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CircleCheckBig, ArrowRight, Lock } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { CircleCheckBig, ArrowRight } from 'lucide-react'
 import { submitLead } from '../app/lib/submitLead'
-
-gsap.registerPlugin(ScrollTrigger)
+import { SITE } from '../app/lib/site'
 
 const SERVICE_OPTIONS = [
   { label: 'Select a service', value: '' },
@@ -36,8 +29,8 @@ const SERVICE_OPTIONS = [
   { label: 'Broadband', value: 'Broadband' },
 ]
 
-// Contract end date — the qualifier. Bands, not a date picker: far higher
-// completion, and precise enough to tier the lead.
+// Bands, not a date picker: far higher completion, and precise enough to
+// tier the lead.
 const CED_OPTIONS = [
   { label: 'When does your contract end?', value: '' },
   { label: 'Already out of contract', value: 'OutOfContract' },
@@ -54,8 +47,9 @@ type BannerForm = {
   email: string
   phone: string
   service: string
-  contractEnd: string
+  contractEndDate: string
   currentSupplier: string
+  website: string // honeypot
 }
 
 const EMPTY: BannerForm = {
@@ -64,40 +58,39 @@ const EMPTY: BannerForm = {
   email: '',
   phone: '',
   service: '',
-  contractEnd: '',
+  contractEndDate: '',
   currentSupplier: '',
+  website: '',
 }
 
-const inputCls =
-  'w-full border-0 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFB547] bg-white placeholder:text-gray-400 text-[#1A1A2E]'
-const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5'
+const nextSteps = [
+  'We read your details and pull current market rates.',
+  'An advisor calls within 2 working hours, Monday to Friday.',
+  'You get a straight benchmark. Switch or stay, your call.',
+]
 
 export default function LeadCaptureBanner() {
-  const sectionRef = useRef<HTMLElement>(null)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [form, setForm] = useState<BannerForm>(EMPTY)
 
+  // The homepage renewal planner pre-fills the contract-end band.
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-    const ctx = gsap.context(() => {
-      gsap.from(sectionRef.current, {
-        y: 30,
-        duration: 0.7,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
-      })
-    })
-    return () => ctx.revert()
+    const onPick = (e: Event) => {
+      const band = (e as CustomEvent<string>).detail
+      if (band) setForm(f => ({ ...f, contractEndDate: band, service: f.service || 'Energy' }))
+    }
+    window.addEventListener('mbd:contract-end', onPick)
+    return () => window.removeEventListener('mbd:contract-end', onPick)
   }, [])
 
   const set = (k: keyof BannerForm) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => setForm({ ...form, [k]: e.target.value })
+  ) => setForm(f => ({ ...f, [k]: e.target.value }))
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
     setError('')
     if (!form.phone.trim() && !form.email.trim()) {
       setError('Please give us a phone number or an email address.')
@@ -105,132 +98,125 @@ export default function LeadCaptureBanner() {
     }
     setLoading(true)
 
-    const source = form.service
-      ? `LeadCaptureBanner_${form.service}`
-      : 'LeadCaptureBanner'
-
     const ok = await submitLead({
-      source,
+      source: form.service ? `LeadCaptureBanner_${form.service}` : 'LeadCaptureBanner',
       businessName: form.businessName,
       name: form.name,
       email: form.email,
       phone: form.phone,
+      website: form.website,
       ...(form.service ? { service: form.service } : {}),
-      ...(form.contractEnd ? { contractEnd: form.contractEnd } : {}),
+      ...(form.contractEndDate ? { contractEndDate: form.contractEndDate } : {}),
       ...(form.currentSupplier ? { currentSupplier: form.currentSupplier } : {}),
     })
 
     setLoading(false)
     if (ok) setSubmitted(true)
-    else setError('Something went wrong. Please call us on 0161 470 2343.')
+    else setError(`Something went wrong. Please call us on ${SITE.phone}.`)
   }
 
   return (
-    <section ref={sectionRef} id="quote-form" className="py-16 sm:py-20 px-6">
-      <div className="max-w-4xl mx-auto text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3">
-          Free benchmark review
-        </p>
-        <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#1A1A2E] mb-4">
-          See what your rate should be
-        </h2>
-        <p className="text-sm text-[#4A4A5E] mb-10 max-w-lg mx-auto leading-relaxed">
-          No obligation. You&apos;ll leave knowing exactly what the market is
-          paying — whether or not you switch through us.
-        </p>
+    // Full width on every screen, one level of padding, no card inside a
+    // card (the old version squeezed the form into a narrow column on phones).
+    <section id="quote-form" className="bg-ink px-5 py-16 text-white sm:px-8 lg:py-28" aria-labelledby="quote-heading">
+      <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
+          {/* Left: promise + what happens next */}
+          <div className="lg:pr-14">
+            <h2 id="quote-heading" className="text-display-lg font-black">
+              See what your rate should be
+            </h2>
+            <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-white">
+              No obligation. You&apos;ll know what the market is paying, whether or not you switch through us.
+            </p>
 
-        {submitted ? (
-          <div className="bg-[#1A1A2E] rounded-2xl p-8 text-center max-w-md mx-auto">
-            <CircleCheckBig size={40} className="text-[#FFB547] mx-auto mb-4" aria-hidden="true" />
-            <h3 className="font-bold text-lg text-white mb-2">Thanks — we&apos;ve got it</h3>
-            <p className="text-sm text-white/60">
-              One of our advisors will call you within 2 working hours to run
-              your benchmark.
+            <ol className="mt-8 hidden list-decimal space-y-3 pl-5 text-white marker:font-bold marker:text-amber lg:block">
+              {nextSteps.map(t => <li key={t} className="pl-1 leading-snug">{t}</li>)}
+            </ol>
+
+            <p className="mt-8 text-white">
+              Rather talk now?{' '}
+              <a href={`tel:${SITE.phoneE164}`} className="inline-flex min-h-[44px] items-center font-bold underline decoration-amber decoration-2 underline-offset-4">
+                {SITE.phone}
+              </a>
             </p>
           </div>
-        ) : (
-          <div className="bg-[#1A1A2E] rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto text-left">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label htmlFor="businessName" className={labelCls}>Business name</label>
-                <input id="businessName" type="text" autoComplete="organization"
-                  placeholder="Your business" value={form.businessName}
-                  onChange={set('businessName')} className={inputCls} />
-              </div>
-              <div>
-                <label htmlFor="name" className={labelCls}>Your name</label>
-                <input id="name" type="text" autoComplete="name"
-                  placeholder="Full name" value={form.name}
-                  onChange={set('name')} className={inputCls} />
-              </div>
-              <div>
-                <label htmlFor="phone" className={labelCls}>Phone</label>
-                <input id="phone" type="tel" autoComplete="tel"
-                  placeholder="Best number to reach you" value={form.phone}
-                  onChange={set('phone')} className={inputCls} />
-              </div>
-              <div>
-                <label htmlFor="email" className={labelCls}>Email</label>
-                <input id="email" type="email" autoComplete="email"
-                  placeholder="you@business.co.uk" value={form.email}
-                  onChange={set('email')} className={inputCls} />
-              </div>
-              <div>
-                <label htmlFor="service" className={labelCls}>Service</label>
-                <select id="service" value={form.service} onChange={set('service')}
-                  className={`${inputCls} text-[#4A4A5E]`}>
-                  {SERVICE_OPTIONS.map(o => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label htmlFor="contractEnd" className={labelCls}>Contract end date</label>
-                <select id="contractEnd" value={form.contractEnd} onChange={set('contractEnd')}
-                  className={`${inputCls} text-[#4A4A5E]`}>
-                  {CED_OPTIONS.map(o => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="currentSupplier" className={labelCls}>
-                  Current supplier <span className="font-normal normal-case tracking-normal">(optional)</span>
-                </label>
-                <input id="currentSupplier" type="text"
-                  placeholder="e.g. British Gas, EDF, Opus" value={form.currentSupplier}
-                  onChange={set('currentSupplier')} className={inputCls} />
-              </div>
-            </div>
 
-            {error && (
-              <p role="alert" className="text-xs text-[#FFB547] mb-3">{error}</p>
-            )}
-
-            <button
-              onClick={handleSubmit}
-              disabled={loading}
-              className="group w-full relative text-[#1A1A2E] bg-[#FFB547] font-bold text-sm px-8 py-4 rounded-xl tracking-wider overflow-hidden hover:scale-[1.01] active:scale-95 transition-transform duration-200 flex items-center justify-center gap-2 disabled:opacity-70"
-            >
-              <span className="relative z-10">
-                {loading ? 'Sending…' : 'Get my free benchmark'}
+          {/* Right: form */}
+          {submitted ? (
+            <div className="flex flex-col items-start justify-center bg-white p-8 text-ink sm:p-10" role="status">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-energy-soft text-energy">
+                <CircleCheckBig size={32} aria-hidden="true" />
               </span>
-              {!loading && (
-                <ArrowRight size={16} aria-hidden="true"
-                  className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-              )}
-              <span className="absolute inset-0 bg-[#e8a030] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-xl" />
-            </button>
-
-            <div className="flex items-center justify-center gap-2 mt-4 text-white/40">
-              <Lock size={11} aria-hidden="true" />
-              <p className="text-[11px]">
-                We never sell your details. We&apos;ll only contact you about
-                your quote.
+              <h3 className="mt-6 text-2xl font-black">Thanks, we&apos;ve got it</h3>
+              <p className="mt-2 max-w-sm text-ink-muted">
+                One of our advisors will call you within 2 working hours to run your benchmark.
               </p>
             </div>
-          </div>
-        )}
+          ) : (
+            <form onSubmit={handleSubmit} className="relative">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="lc-businessName" className="field-label text-white">Business name</label>
+                  <input id="lc-businessName" type="text" autoComplete="organization" placeholder="Your business"
+                    value={form.businessName} onChange={set('businessName')} className="field" />
+                </div>
+                <div>
+                  <label htmlFor="lc-name" className="field-label text-white">Your name</label>
+                  <input id="lc-name" type="text" autoComplete="name" placeholder="Full name"
+                    value={form.name} onChange={set('name')} className="field" />
+                </div>
+                <div>
+                  <label htmlFor="lc-phone" className="field-label text-white">Phone</label>
+                  <input id="lc-phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="Best number to reach you"
+                    value={form.phone} onChange={set('phone')} className="field" />
+                </div>
+                <div>
+                  <label htmlFor="lc-email" className="field-label text-white">Email</label>
+                  <input id="lc-email" type="email" autoComplete="email" placeholder="you@business.co.uk"
+                    value={form.email} onChange={set('email')} className="field" />
+                </div>
+                <div>
+                  <label htmlFor="lc-service" className="field-label text-white">Service</label>
+                  <select id="lc-service" value={form.service} onChange={set('service')} className="field">
+                    {SERVICE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="lc-contractEnd" className="field-label text-white">Contract end date</label>
+                  <select id="lc-contractEnd" value={form.contractEndDate} onChange={set('contractEndDate')} className="field">
+                    {CED_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="lc-currentSupplier" className="field-label text-white">
+                    Current supplier <span className="font-normal text-white/70">(optional)</span>
+                  </label>
+                  <input id="lc-currentSupplier" type="text" placeholder="e.g. British Gas, EDF, Opus"
+                    value={form.currentSupplier} onChange={set('currentSupplier')} className="field" />
+                </div>
+
+                {/* Honeypot: hidden from people and screen readers, filled by bots. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="lc-website">Website</label>
+                  <input id="lc-website" type="text" tabIndex={-1} autoComplete="off"
+                    value={form.website} onChange={set('website')} />
+                </div>
+              </div>
+
+              {error && (
+                <p role="alert" className="mt-4 bg-amber-soft px-4 py-3 text-[15px] font-semibold text-ink">{error}</p>
+              )}
+
+              <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base sm:w-auto sm:px-10">
+                {loading ? 'Sending…' : 'Get my free benchmark'}
+                {!loading && <ArrowRight size={18} aria-hidden="true" />}
+              </button>
+
+              <p className="mt-4 text-[14px] text-white/75">
+                We never sell your details. We&apos;ll only contact you about your quote.
+              </p>
+            </form>
+          )}
       </div>
     </section>
   )

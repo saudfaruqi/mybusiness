@@ -13,7 +13,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#0057C2",
+  themeColor: "#0057C2", // brand blue, matches the header
 };
 
 export const metadata: Metadata = {
@@ -123,7 +123,12 @@ export default function RootLayout({
       </head>
       <body>
         <Navbar />
-        {children}
+        {/* Skip-link target for every page (the link lives in Navbar). Only
+            the homepage had an id="main" before, so on every other page the
+            skip link went nowhere. tabIndex lets it take focus. */}
+        <div id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
         <Footer />
         <CookieConsent />
       </body>

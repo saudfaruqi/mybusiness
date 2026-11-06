@@ -6,7 +6,8 @@
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
+import Reveal from '../../../components/ui/Reveal'
 import ContractEndDateChecker from '../../../components/calculators/ContractEndDateChecker'
 import RelatedLinks from '../../../components/RelatedLinks'
 import { SERVICES, supplierHub, tradesHub, guideLink } from '../../lib/internal-links'
@@ -33,15 +34,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: 'When can I switch business energy supplier without a penalty?',
-    a: 'Generally you can agree a new contract up to about six months before your current one ends, with the new supply starting on your existing end date — no early termination charge, because you are not leaving early. Switching mid-term usually does trigger a charge. The date that matters is your contract end date, not the date your renewal letter arrives.',
+    a: 'Generally you can agree a new contract up to about six months before your current one ends, with the new supply starting on your existing end date. There is no early termination charge, because you are not leaving early. Switching mid-term usually does trigger a charge. The date that matters is your contract end date, not the date your renewal letter arrives.',
   },
   {
     q: 'What are deemed rates and why do they cost so much?',
-    a: 'Deemed or out-of-contract rates are what you pay when no contract is in place — after one ends, or when you move into premises without agreeing terms. They commonly run 33–45p per kWh for electricity against 23–30p on a negotiated fixed contract, because the supplier is pricing the risk of a customer who could leave at any moment. There is no notice period on deemed rates, so you can move as soon as a new contract is agreed.',
+    a: 'Deemed or out-of-contract rates are what you pay when no contract is in place: after one ends, or when you move into premises without agreeing terms. They commonly run 33–45p per kWh for electricity against 23–30p on a negotiated fixed contract, because the supplier is pricing the risk of a customer who could leave at any moment. There is no notice period on deemed rates, so you can move as soon as a new contract is agreed.',
   },
   {
     q: 'Where do I find my contract end date?',
-    a: 'It is usually on your bill, and always on your original welcome letter or contract. If you cannot find either, ring your supplier and ask — they are required to tell you. Write it down somewhere you will see it six months before it lands, because missing it is the single most common avoidable cost in business energy.',
+    a: 'It is usually on your bill, and always on your original welcome letter or contract. If you cannot find either, ring your supplier and ask. They are required to tell you. Write it down somewhere you will see it six months before it lands, because missing it is the single most common avoidable cost in business energy.',
   },
   {
     q: 'What is a notice period and does it still apply?',
@@ -80,52 +81,63 @@ export default function ContractEndDateCheckerPage() {
   ].filter(Boolean)
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
+    <main className="min-h-svh bg-white">
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      <header className="bg-[#0057C2] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
-        <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
+      <header className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-16 lg:py-24">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-white/80">
             <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <Link href="/energy" className="hover:text-white">Business energy</Link>
-            <ChevronRight size={12} />
-            <span className="text-white/80">Contract end date checker</span>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link href="/energy/" className="hover:text-white">Business energy</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span className="text-white" aria-current="page">Contract end date checker</span>
           </nav>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547]">Free tool</p>
-          <h1 className="text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="text-[2.1rem] leading-[1.05] tracking-tight font-black sm:text-display-xl">
             Business energy contract end date checker
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-white/80">
-            Most businesses that end up on deemed rates did not choose them — they missed a date.
-            Enter yours and see exactly when your switching window opens, when notice is due, and
-            what waiting would cost.
-          </p>
+          <div className="max-w-3xl">
+            <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-white">
+              Most businesses that end up on deemed rates did not choose them. They missed a date.
+              Enter yours and see exactly when your switching window opens, when notice is due, and
+              what waiting would cost.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#calculator" className="btn-primary text-base px-7 py-[18px]">
+                Check my dates
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <Link href="/energy/" className="btn-ghost-light text-base px-7 py-[18px]">
+                Compare business energy
+              </Link>
+            </div>
+          </div>
         </div>
       </header>
 
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-3xl">
+      <section id="calculator" className="bg-paper px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
+        <div className="mx-auto max-w-site">
           <ContractEndDateChecker />
+        </div>
+      </section>
 
-          <div className="mt-12">
-            <h2 className="mb-6 text-2xl font-black tracking-tight text-[#1A1A2E]">
-              Switching windows: common questions
-            </h2>
-            <div className="space-y-4">
-              {FAQS.map((f, i) => (
-                <details key={i} className="group rounded-2xl border border-[#E8E8E5] bg-white p-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#1A1A2E]">
-                    {f.q}
-                    <span className="text-[#0057C2] transition-transform duration-200 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-sm leading-[1.7] text-[#4A4A5E]">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="tool-faq-heading">
+        <div className="mx-auto max-w-site">
+          <h2 id="tool-faq-heading" className="text-display-lg font-black text-ink">Switching window questions</h2>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">
+            Rather talk it through? Speak to an advisor, Monday to Friday, 9am to 5pm, on{' '}
+            <a href={`tel:${SITE.phoneE164}`} className="whitespace-nowrap font-bold underline underline-offset-4 hover:text-brand">{SITE.phone}</a>.
+          </p>
+          <dl className="mt-14 grid gap-12 lg:gap-14">
+            {FAQS.map((f) => (
+              <Reveal key={f.q} className="grid gap-3 lg:grid-cols-[42%_1fr]">
+                <dt className="text-xl font-black leading-snug text-ink lg:pr-12">{f.q}</dt>
+                <dd className="max-w-[62ch] text-lg leading-relaxed text-ink">{f.a}</dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 

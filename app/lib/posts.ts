@@ -3,9 +3,10 @@
 // Add new posts to the POSTS array below. Everything else (routes, sitemap,
 // schema, table of contents, reading time) is derived automatically.
 //
-// NOTE: align SITE_URL with your app/lib/site.ts if you already export it there.
+// SITE_URL comes from lib/site.ts so the two can never drift apart.
 
-export const SITE_URL = 'https://www.mybusinessdeals.co.uk'
+import { SITE } from './site'
+export const SITE_URL = SITE.url
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /*  Types                                                                       */
@@ -86,6 +87,14 @@ export const CATEGORIES: Record<string, { name: string; description: string }> =
     name: 'Insurance',
     description: 'Cover types, legal requirements, and how business insurance premiums are priced.',
   },
+  'waste': {
+    name: 'Waste',
+    description: 'Commercial waste rules, recycling requirements and collection costs for UK businesses.',
+  },
+  'broadband': {
+    name: 'Broadband',
+    description: 'Business broadband, leased lines, phone lines and the digital switchover.',
+  },
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -94,17 +103,14 @@ export const CATEGORIES: Record<string, { name: string; description: string }> =
 // Swap to a named expert (with real credentials) for stronger E-E-A-T on
 // money topics — Google rewards a real, accountable author here.
 
-const TEAM: Author = {
-  name: 'The mybusinessdeals Energy Team',
-  role: 'Independent business energy brokers',
-  bio: 'The mybusinessdeals energy team benchmarks UK business gas and electricity contracts against the whole market.',
-}
+import { TEAM } from './post-authors'
+import { NEW_POSTS } from './guides'
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /*  Posts                                                                       */
 /* ────────────────────────────────────────────────────────────────────────── */
 
-const POSTS: Post[] = [
+const BASE_POSTS: Post[] = [
   {
     slug: 'business-energy-rates',
     title: 'Business Energy Rates 2026: What UK Businesses Are Paying Per kWh',
@@ -1750,6 +1756,10 @@ const POSTS: Post[] = [
 /* ────────────────────────────────────────────────────────────────────────── */
 /*  Helpers (derived — do not edit)                                             */
 /* ────────────────────────────────────────────────────────────────────────── */
+
+// Guides added from 6 Nov 2026 live one per file in lib/guides/ so they can
+// be written and reviewed independently. They join the main list here.
+const POSTS: Post[] = [...BASE_POSTS, ...NEW_POSTS]
 
 export function slugify(input: string): string {
   return input

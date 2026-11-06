@@ -14,10 +14,14 @@
 // SEO: noindex (a 404 must never be indexed) and no canonical — the root
 // layout's canonical points at the homepage, which on an error page tells
 // Google the wrong thing, so it is explicitly removed here.
+//
+// REDESIGN (6 Nov 2026): plain house style. Brand-blue header (clears the
+// fixed nav), destinations as a plain list of large links, pill buttons.
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE } from './lib/site'
+import Reveal from '../components/ui/Reveal'
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -37,50 +41,50 @@ const DESTINATIONS = [
 
 export default function NotFound() {
   return (
-    <section className="bg-[#F6F8FC]">
-      <div className="mx-auto max-w-5xl px-5 pb-16 pt-32 sm:pb-24 sm:pt-40">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0057C2]">
-          Error 404
-        </p>
-        <h1 className="mt-3 text-3xl font-black leading-tight text-[#1A1A2E] sm:text-5xl">
-          This page has moved or doesn&rsquo;t exist.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#4A4A5E] sm:text-lg">
-          The link may be out of date, or the address may have a typo. Here&rsquo;s where most
-          people are heading — or call us and we&rsquo;ll point you straight to it.
-        </p>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={`tel:${SITE.phoneE164}`}
-            className="inline-flex items-center justify-center rounded-xl bg-[#0057C2] px-6 py-3.5 text-base font-bold text-white transition hover:bg-[#003E8A]"
-          >
-            Call {SITE.phone}
-          </a>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center rounded-xl border border-[#B9CFEE] bg-white px-6 py-3.5 text-base font-bold text-[#0057C2] transition hover:border-[#0057C2]"
-          >
-            Go to the homepage
-          </Link>
+    <main className="bg-white">
+      <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="nf-heading">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+          <h1 id="nf-heading" className="max-w-3xl text-display-xl font-black">
+            Page not found
+          </h1>
+          <p className="mt-6 max-w-[65ch] text-xl leading-relaxed text-white">
+            Error 404. The link may be old or the address mistyped.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href={`tel:${SITE.phoneE164}`} className="btn-primary text-base px-7 py-[18px]">
+              Call {SITE.phone}
+            </a>
+            <Link href="/" className="btn-ghost-light text-base px-7 py-[18px]">
+              Go to the homepage
+            </Link>
+          </div>
         </div>
+      </section>
 
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="px-5 sm:px-8 py-16 lg:py-24" aria-labelledby="nf-popular-heading">
+        <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-16">
+        <Reveal>
+          <h2 id="nf-popular-heading" className="text-display-md font-black text-ink">Where most people are heading</h2>
+          <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink">
+            If a link on another site or in an email brought you here, tell us where you found it at{' '}
+            <a href={`mailto:${SITE.email}`} className="font-semibold text-brand underline underline-offset-4">{SITE.email}</a>{' '}
+            so we can put it right.
+          </p>
+        </Reveal>
+        <Reveal stagger step={60} as="ul" className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {DESTINATIONS.map((d) => (
             <li key={d.href}>
-              <Link
-                href={d.href}
-                className="group block h-full rounded-2xl border border-[#E4E8EF] bg-white p-5 transition hover:border-[#0057C2] hover:shadow-sm"
-              >
-                <span className="block text-base font-extrabold text-[#1A1A2E] group-hover:text-[#0057C2]">
-                  {d.label} <span aria-hidden="true">&rarr;</span>
+              <Link href={d.href} className="group block">
+                <span className="block text-2xl font-black text-brand group-hover:text-brand-dark">
+                  {d.label} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
                 </span>
-                <span className="mt-1 block text-sm leading-relaxed text-[#4A4A5E]">{d.text}</span>
+                <span className="mt-1 block text-lg leading-relaxed text-ink">{d.text}</span>
               </Link>
             </li>
           ))}
-        </ul>
-      </div>
-    </section>
+        </Reveal>
+        </div>
+      </section>
+    </main>
   )
 }

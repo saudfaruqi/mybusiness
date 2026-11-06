@@ -1,140 +1,85 @@
-'use client'
-
 // components/Services.tsx
 //
-// FIXES
-//  2. Descriptions rewritten to carry the terms people actually search:
-//     "business gas and electricity", "public and employers' liability",
-//     "commercial waste collection", "business fibre and leased lines".
-//     The old copy ("Reduce your business energy bills without the hassle")
-//     is pleasant but contains no searchable phrase.
-//  3. Cards are now real <Link> elements, not <div onClick>. A div with a
-//     click handler is invisible to crawlers — Google follows <a href>. This
-//     was costing you internal link equity to every service page, and it was
-//     unreachable by keyboard.
-//  4. Wallet icon is used for the card (previously imported but
-//     unused).
-//  5. h3 → h2 for section semantics with h3 cards, giving a clean hierarchy.
+// "What we compare", as one paragraph instead of a grid of icon cards
+// (redesign, 6 Nov 2026). Each service name is a real crawlable link to its
+// page, followed by a small inline photograph of the kind of Bolton business
+// that buys it. The tools sit underneath as a plain list, so the homepage
+// still links to every service page and every free tool.
+//
+// Server component: no client JS.
 
-import { useRef, useEffect } from 'react'
 import Link from 'next/link'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Zap, Shield, Recycle, Wifi, Wallet, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { PHOTOS, type Photo } from '../app/lib/photos'
+import { SUPPLIER_COUNT } from '../app/lib/site'
+import Reveal from './ui/Reveal'
 
-gsap.registerPlugin(ScrollTrigger)
+function Slot({ p }: { p: Photo }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={p.src800}
+      width={p.w}
+      height={p.h}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      className="mx-[0.12em] inline-block h-[0.95em] w-[1.5em] translate-y-[0.12em] rounded-[0.18em] object-cover align-baseline transition-transform duration-300 group-hover:scale-110 sm:w-[1.9em]"
+    />
+  )
+}
 
-const services = [
-  {
-    title: 'Energy',
-    desc: 'Compare business gas and electricity rates from 30+ UK suppliers.',
-    icon: Zap,
-    href: '/energy',
-    accent: '#00805C',
-    iconBg: '#ECFDF5',
-  },
-  {
-    title: 'Insurance',
-    desc: "Public liability, employers' liability and commercial cover, compared.",
-    icon: Shield,
-    href: '/insurance',
-    accent: '#0057C2',
-    iconBg: '#E0ECFB',
-  },
-  {
-    title: 'Waste',
-    desc: 'Cut commercial waste collection costs with a smarter contract.',
-    icon: Recycle,
-    href: '/waste',
-    accent: '#B5500F',
-    iconBg: '#FFF7ED',
-  },
-  {
-    title: 'Broadband',
-    desc: 'Business fibre, leased lines and connectivity — compared in minutes.',
-    icon: Wifi,
-    href: '/broadband',
-    accent: '#0057C2',
-    iconBg: '#E0ECFB',
-  },
+const svc = 'group font-black text-ink underline decoration-amber decoration-[0.08em] underline-offset-[0.14em] hover:text-brand'
+
+const tools = [
+  { name: 'Live business energy prices', href: '/energy/instant-quote/' },
+  { name: 'Contract end date checker', href: '/energy/contract-end-date-checker/' },
+  { name: 'Waste bin cost calculator', href: '/waste/bin-cost-calculator/' },
+  { name: 'Leased line cost calculator', href: '/broadband/leased-line-cost-calculator/' },
 ]
 
 export default function Services() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-    const ctx = gsap.context(() => {
-      if (gridRef.current) {
-        gsap.from(gridRef.current.children, {
-          y: 40,
-          duration: 0.55,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: gridRef.current, start: 'top 80%' },
-        })
-      }
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <section
-      ref={sectionRef}
-      id="main"
-      className="px-4 sm:px-6 lg:px-8 py-12 lg:py-20 bg-[#F5F5F2]"
-      aria-labelledby="services-heading"
-    >
-      <div className="max-w-6xl mx-auto">
-        <h2
-          id="services-heading"
-          className="text-xs text-center font-black uppercase tracking-[0.3em] text-[#4A4A5E] mb-6 sm:mb-8"
-        >
-          What we compare
-        </h2>
+    <section className="bg-white px-5 py-20 sm:px-8 lg:py-32" aria-labelledby="services-heading">
+      <h2 id="services-heading" className="sr-only">What we compare</h2>
+      <div className="mx-auto max-w-site">
+        <Reveal>
+          <p className="max-w-[46ch] text-[clamp(1.4rem,2.5vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
+            We compare{' '}
+            <Link href="/energy/" className={svc}>business energy<Slot p={PHOTOS['swan-lane-mill']} /></Link>{' '}
+            for mills and workshops,{' '}
+            <Link href="/insurance/" className={svc}>insurance<Slot p={PHOTOS['man-and-scythe-churchgate']} /></Link>{' '}
+            for pubs and shops,{' '}
+            <Link href="/waste/" className={svc}>waste collection<Slot p={PHOTOS['bolton-market-hall']} /></Link>{' '}
+            for traders, and{' '}
+            <Link href="/broadband/" className={svc}>broadband<Slot p={PHOTOS['deansgate-bolton']} /></Link>{' '}
+            for anyone still on an old line.
+          </p>
+        </Reveal>
 
-        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map(svc => {
-            const Icon = svc.icon
-            return (
-              <Link
-                key={svc.href}
-                href={svc.href}
-                className="group bg-white p-5 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border-b-4 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2]"
-                style={{ borderBottomColor: svc.accent }}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl transition-transform duration-300 group-hover:scale-110"
-                    style={{ backgroundColor: svc.iconBg, color: svc.accent }}
-                  >
-                    <Icon size={18} strokeWidth={2.2} aria-hidden="true" />
-                  </div>
-                  <h3 className="font-black text-base text-[#1A1A2E] leading-tight">
-                    {svc.title}
-                  </h3>
-                </div>
-
-                <p className="text-sm text-[#4A4A5E] mb-5 leading-relaxed flex-1">
-                  {svc.desc}
-                </p>
-
-                <span
-                  className="text-sm font-black flex items-center gap-2 uppercase tracking-wide"
-                  style={{ color: svc.accent }}
+        <div className="mt-16 grid gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
+          <div className="lg:pr-12">
+            <p className="max-w-[36ch] text-lg leading-relaxed text-ink">
+              Every quote is checked against {SUPPLIER_COUNT}+ suppliers. Start with a free tool if you would
+              rather look first.
+            </p>
+            <Link href="/services/" className="link-arrow mt-5 min-h-[44px]">
+              Compare all services <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <Reveal stagger as="ul" className="grid gap-2 sm:grid-cols-2">
+            {tools.map(t => (
+              <li key={t.href}>
+                <Link
+                  href={t.href}
+                  className="group flex min-h-[64px] items-center justify-between gap-4 bg-paper px-5 py-4 text-lg font-bold text-ink transition-colors hover:bg-brand-soft hover:text-brand"
                 >
-                  Compare now
-                  <ArrowRight
-                    size={15}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-1.5"
-                  />
-                </span>
-              </Link>
-            )
-          })}
+                  {t.name}
+                  <ArrowRight size={18} aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </Reveal>
         </div>
       </div>
     </section>

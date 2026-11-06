@@ -16,7 +16,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { AlertTriangle, ArrowRight, Check, Trash2 } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Check } from 'lucide-react'
 
 /** Indicative per-lift prices. Same source as the blog's £5–£30 range. */
 const BIN_TYPES = [
@@ -78,11 +78,11 @@ export default function BinCostCalculator() {
     if (fill.pct >= 110) {
       verdict = 'under'
       advice =
-        'Your bin is overflowing before collection. Overfilled bins commonly attract side-waste or penalty charges, and a lid that will not close is the usual trigger. Going up a size, or adding a lift, is almost always cheaper than paying those charges — and a bigger bin on the same frequency usually costs less per litre.'
+        'Your bin is overflowing before collection. Overfilled bins commonly attract side-waste or penalty charges, and a lid that will not close is the usual trigger. Going up a size, or adding a lift, is almost always cheaper than paying those charges, and a bigger bin on the same frequency usually costs less per litre.'
     } else if (fill.pct >= 75) {
       verdict = 'good'
       advice =
-        'This is roughly the right shape. A bin that is between three quarters and completely full at collection is what you are aiming for — you are paying per lift, so a full bin is a lift well spent.'
+        'This is roughly the right shape. A bin that is between three quarters and completely full at collection is what you are aiming for. You are paying per lift, so a full bin is a lift well spent.'
     } else {
       verdict = 'over'
       const cheaperBin = BIN_TYPES[Math.max(0, binIndex - 1)]
@@ -114,18 +114,15 @@ export default function BinCostCalculator() {
     }
   }, [binIndex, quantity, freqIndex, fillIndex, knownPrice])
 
-  const field =
-    'w-full rounded-xl border border-[#E8E8E5] bg-white px-4 py-3 text-sm font-semibold text-[#1A1A2E] outline-none transition-colors focus:border-[#0057C2]'
-  const label = 'mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-[#4A4A5E]'
+  // Shared form classes from app/globals.css.
+  const field = 'field font-semibold'
+  const label = 'field-label'
 
   return (
-    <div className="rounded-3xl border border-[#E8E8E5] bg-white p-6 shadow-sm sm:p-8">
-      <div className="mb-6 flex items-center gap-2">
-        <Trash2 size={18} className="text-[#0057C2]" aria-hidden="true" />
-        <h2 className="text-lg font-black tracking-tight text-[#1A1A2E]">
-          Work out what your bins actually cost
-        </h2>
-      </div>
+    <div className="rounded-4xl bg-paper p-5 sm:p-10 max-sm:-mx-5 max-sm:rounded-none">
+      <h2 className="mb-8 text-2xl font-black text-ink sm:text-display-md">
+        Work out what your bins actually cost
+      </h2>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
@@ -197,7 +194,7 @@ export default function BinCostCalculator() {
             value={knownPrice}
             onChange={(e) => setKnownPrice(e.target.value)}
           />
-          <p className="mt-2 text-xs text-[#4A4A5E]">
+          <p className="mt-2 text-sm text-ink-muted">
             It is on your invoice, usually as a lift or collection charge. Enter it for a figure
             based on your actual contract rather than a market range.
           </p>
@@ -205,32 +202,26 @@ export default function BinCostCalculator() {
       </div>
 
       {/* Result */}
-      <div className="mt-8 rounded-2xl bg-[#003E8A] p-6 text-white">
-        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60">
-          Estimated annual cost
-        </p>
-        <p className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
+      <div className="mt-8 rounded-3xl bg-brand-dark p-6 text-white sm:p-8" aria-live="polite">
+        <p className="text-display-md font-black tabular-nums">
           {result.usingOwnPrice
             ? gbp(result.annualLow)
             : `${gbp(result.annualLow)} – ${gbp(result.annualHigh)}`}
         </p>
-        <p className="mt-2 text-sm text-white/70">
-          {result.liftsPerYear.toLocaleString('en-GB')} lifts a year
+        <p className="mt-2 text-white">
+          Estimated annual cost, for {result.liftsPerYear.toLocaleString('en-GB')} lifts a year
           {result.usingOwnPrice ? ' at your stated rate' : ' at typical market rates'}.
         </p>
 
         {result.verdict === 'over' && result.potentialHigh > 0 && (
-          <div className="mt-5 border-t border-white/20 pt-5">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FFB547]">
-              Possibly recoverable
-            </p>
-            <p className="mt-1 text-2xl font-black tracking-tight text-[#FFB547]">
+          <div className="mt-6 rounded-2xl bg-brand-deep p-5">
+            <p className="text-2xl font-black tabular-nums text-amber">
               {result.usingOwnPrice
                 ? gbp(result.potentialLow)
                 : `${gbp(result.potentialLow)} – ${gbp(result.potentialHigh)}`}{' '}
-              <span className="text-sm font-bold">a year</span>
+              <span className="text-base font-bold">a year, possibly recoverable</span>
             </p>
-            <p className="mt-1 text-sm text-white/70">
+            <p className="mt-1 text-white">
               The share of your lift charges spent moving empty space.
             </p>
           </div>
@@ -239,17 +230,15 @@ export default function BinCostCalculator() {
 
       {/* Verdict */}
       <div
-        className={`mt-5 rounded-2xl border-l-4 p-5 ${
-          result.verdict === 'good'
-            ? 'border-[#00C48C] bg-[#E9FBF5]'
-            : 'border-[#FFB547] bg-[#FFF6E8]'
+        className={`mt-4 rounded-3xl p-6 ${
+          result.verdict === 'good' ? 'bg-energy-soft' : 'bg-amber-soft'
         }`}
       >
-        <p className="flex items-center gap-2 text-sm font-black text-[#1A1A2E]">
+        <p className="flex items-center gap-2 text-lg font-black text-ink">
           {result.verdict === 'good' ? (
-            <Check size={16} className="text-[#00C48C]" aria-hidden="true" />
+            <Check size={18} className="text-energy" aria-hidden="true" />
           ) : (
-            <AlertTriangle size={16} className="text-[#FFB547]" aria-hidden="true" />
+            <AlertTriangle size={18} className="text-waste" aria-hidden="true" />
           )}
           {result.verdict === 'good'
             ? 'This looks about right'
@@ -257,32 +246,26 @@ export default function BinCostCalculator() {
               ? 'You are under-serviced'
               : 'You are over-serviced'}
         </p>
-        <p className="mt-2 text-sm leading-[1.7] text-[#4A4A5E]">{result.advice}</p>
+        <p className="mt-2 leading-relaxed text-ink">{result.advice}</p>
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0057C2] px-6 py-3 text-xs font-bold tracking-wider text-white transition-transform hover:scale-105"
-        >
+        <Link href="/contact/" className="btn-primary">
           Get this checked against the market
-          <ArrowRight size={13} />
+          <ArrowRight size={16} aria-hidden="true" />
         </Link>
-        <Link
-          href="/waste/bins"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0057C2] px-6 py-3 text-xs font-bold tracking-wider text-[#0057C2] transition-colors hover:bg-[#0057C2] hover:text-white"
-        >
+        <Link href="/waste/bins/" className="btn-ghost">
           Compare bin sizes
         </Link>
       </div>
 
-      <p className="mt-5 text-xs leading-relaxed text-[#4A4A5E]">
+      <p className="mt-6 text-sm leading-relaxed text-ink-muted">
         Estimates only. Commercial waste is quoted per site on volume, waste type, access and
         location, and prices vary by carrier and region. Market ranges here are the same £5–£30 per
         lift figures published in our{' '}
         <Link
-          href="/blog/commercial-waste-collection-cost"
-          className="font-semibold text-[#0057C2] underline decoration-[#0057C2]/30 underline-offset-2"
+          href="/blog/commercial-waste-collection-cost/"
+          className="font-semibold text-brand underline underline-offset-2"
         >
           commercial waste cost guide
         </Link>

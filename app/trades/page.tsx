@@ -4,15 +4,27 @@
 // ("business costs by trade", "business utility comparison by industry") and
 // act as the internal-linking hub that pushes crawl equity into every trade
 // page below it.
+//
+// REDESIGN (6 Nov 2026): plain brand hero, visible breadcrumbs from the same
+// trail as the BreadcrumbList JSON-LD, text tiles, full-width ink "Not listed?"
+// field.
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Breadcrumbs, { type Crumb } from '../../components/ui/Breadcrumbs'
+import Reveal from '../../components/ui/Reveal'
 import { getAllTrades } from '../lib/trades'
 import { SITE, OG_IMAGE } from '../lib/site'
 import { breadcrumbSchema, serviceSchema } from '../lib/schema'
 
 const PATH = '/trades'
+
+// One trail drives both the visible breadcrumb and the JSON-LD.
+const TRAIL: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Trades', path: PATH },
+]
 
 export const metadata: Metadata = {
   title: 'Business Costs by Trade',
@@ -39,10 +51,7 @@ export default function TradesHub() {
       path: PATH,
       serviceType: 'Business utility brokerage',
     }),
-    breadcrumbSchema([
-      { name: 'Home', path: '/' },
-      { name: 'Trades', path: PATH },
-    ]),
+    breadcrumbSchema(TRAIL),
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -57,56 +66,71 @@ export default function TradesHub() {
   ]
 
   return (
-    <main className="min-h-screen bg-[#F5F5F2]">
+    <main className="min-h-svh bg-paper">
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
 
-      <header className="bg-[#0057C2] px-6 pt-28 pb-12 lg:pt-36 lg:pb-16">
-        <div className="mx-auto max-w-5xl">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/60">
-            <Link href="/" className="hover:text-white">Home</Link>
-            <ChevronRight size={12} />
-            <span className="text-white/80">Trades</span>
-          </nav>
-          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.25em] text-[#FFB547]">Every Bill. Beaten.</p>
-          <h1 className="text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Business costs by trade
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80">
+      <header className="bg-brand text-white pt-[68px] lg:pt-[80px]">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+          <Breadcrumbs trail={TRAIL} className="mb-8" />
+          <h1 className="max-w-4xl text-display-xl font-black">Business costs by trade</h1>
+          <p className="mt-6 max-w-[65ch] text-xl leading-relaxed text-white">
             A café and a care home get billed by the same suppliers and pay for completely different
             things. These pages cover energy, waste, insurance and connectivity together, for one
-            trade at a time — the cost drivers that are actually yours.
+            trade at a time: the cost drivers that are actually yours.
           </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#trade-list" className="btn-primary">
+              Find your trade <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <Link href="/contact/" className="btn-ghost-light">
+              Tell us what you run
+            </Link>
+          </div>
         </div>
       </header>
 
-      <section className="px-6 py-12">
-        <div className="mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section id="trade-list" className="scroll-mt-24 px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="trade-list-heading">
+        <div className="mx-auto max-w-site">
+          <h2 id="trade-list-heading" className="text-display-lg font-black text-ink">
+            Choose your trade
+          </h2>
+          <Reveal stagger step={40} as="ul" className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {trades.map((t) => (
-              <Link
-                key={t.slug}
-                href={`/trades/${t.slug}`}
-                className="group flex flex-col rounded-2xl border-b-4 border-[#0057C2] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <h2 className="text-lg font-black leading-tight tracking-tight text-[#1A1A2E]">{t.name}</h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4A4A5E]">{t.cardBlurb}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0057C2]">
-                  View costs <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </Link>
+              <li key={t.slug}>
+                <Link
+                  href={`/trades/${t.slug}/`}
+                  className="group flex h-full flex-col rounded-3xl bg-white p-6 sm:p-7 transition-colors hover:bg-brand-soft"
+                >
+                  <span className="flex items-start justify-between gap-4">
+                    <span className="text-xl font-black leading-snug text-ink">{t.name}</span>
+                    <ArrowRight size={18} aria-hidden="true" className="mt-1 shrink-0 text-brand transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                  <span className="mt-3 text-lg leading-relaxed text-ink">{t.cardBlurb}</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </Reveal>
+        </div>
+      </section>
 
-          <div className="mt-12 rounded-2xl border-l-4 border-[#0057C2] bg-white p-6">
-            <h2 className="text-base font-black text-[#1A1A2E]">Not listed?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#4A4A5E]">
+      <section className="bg-ink px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="not-listed-heading">
+        <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-20">
+          <div className="max-w-2xl">
+            <h2 id="not-listed-heading" className="text-display-lg font-black">Not listed?</h2>
+            <p className="mt-5 text-lg leading-relaxed text-white">
               We broker for every trade, not just the ones with a page. Start with{' '}
-              <Link href="/services" className="font-semibold text-[#0057C2] underline decoration-[#0057C2]/30 underline-offset-2">all our comparison services</Link>{' '}
-              or <Link href="/contact" className="font-semibold text-[#0057C2] underline decoration-[#0057C2]/30 underline-offset-2">tell us what you run</Link>{' '}
+              <Link href="/services/" className="font-semibold text-white underline underline-offset-4 hover:text-amber">all our comparison services</Link>{' '}
+              or <Link href="/contact/" className="font-semibold text-white underline underline-offset-4 hover:text-amber">tell us what you run</Link>{' '}
               and we will benchmark whatever you are paying now.
             </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <Link href="/contact/" className="btn-primary">
+              Tell us what you run <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link href="/services/" className="btn-ghost-light">All services</Link>
           </div>
         </div>
       </section>

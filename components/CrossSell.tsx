@@ -9,95 +9,67 @@
 // treats in-content contextual links as a stronger relevance signal than nav
 // links. This renders a "compare more" strip near the bottom of each vertical
 // page, linking to the other four.
+//
+// REDESIGN (6 Nov 2026): white text tiles on paper (tone, no shadows), the
+// icon sits beside the title rather than on top, trailing-slash hrefs. `exclude` still accepts
+// either '/energy' or '/energy/'.
 
 import Link from 'next/link'
-import { Zap, Shield, Recycle, Wifi, Wallet, ArrowRight } from 'lucide-react'
+import Reveal from './ui/Reveal'
+import { SUPPLIER_COUNT } from '../app/lib/site'
 
 const ALL_SERVICES = [
   {
     title: 'Energy',
-    desc: 'Compare business gas and electricity rates from 30+ UK suppliers.',
-    icon: Zap,
-    href: '/energy',
-    accent: '#00805C',
-    iconBg: '#ECFDF5',
+    desc: `Compare business gas and electricity rates from ${SUPPLIER_COUNT}+ UK suppliers.`,
+    href: '/energy/',
+    text: 'text-energy',
   },
   {
     title: 'Insurance',
     desc: "Public liability, employers' liability and commercial cover, compared.",
-    icon: Shield,
-    href: '/insurance',
-    accent: '#0057C2',
-    iconBg: '#E0ECFB',
+    href: '/insurance/',
+    text: 'text-brand',
   },
   {
     title: 'Waste',
     desc: 'Cut commercial waste collection costs with a smarter contract.',
-    icon: Recycle,
-    href: '/waste',
-    accent: '#B5500F',
-    iconBg: '#FFF7ED',
+    href: '/waste/',
+    text: 'text-waste',
   },
   {
     title: 'Broadband',
-    desc: 'Business fibre, leased lines and connectivity — compared in minutes.',
-    icon: Wifi,
-    href: '/broadband',
-    accent: '#0057C2',
-    iconBg: '#E0ECFB',
+    desc: 'Business fibre, leased lines and connectivity, compared in minutes.',
+    href: '/broadband/',
+    text: 'text-brand',
   },
 ] as const
 
+const norm = (h: string) => (h.endsWith('/') ? h : `${h}/`)
+
 export default function CrossSell({ exclude }: { exclude: string }) {
-  const items = ALL_SERVICES.filter((s) => s.href !== exclude)
+  const items = ALL_SERVICES.filter((s) => s.href !== norm(exclude))
 
   return (
-    <section className="bg-white py-16 sm:py-20 px-6" aria-labelledby="cross-sell-heading">
-      <div className="max-w-6xl mx-auto">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#4A4A5E] mb-3 text-center">
-          Also compare
-        </p>
-        <h2
-          id="cross-sell-heading"
-          className="text-center text-3xl sm:text-4xl font-black tracking-tight text-[#1A1A2E] mb-10"
-        >
+    <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="cross-sell-heading">
+      <div className="mx-auto max-w-site">
+        <h2 id="cross-sell-heading" className="max-w-2xl text-display-lg font-black text-ink">
           More of your business costs
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Reveal stagger className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {items.map((svc) => {
-            const Icon = svc.icon
             return (
-              <Link
-                key={svc.href}
-                href={svc.href}
-                className="group bg-[#F5F5F2] p-5 rounded-2xl hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border-b-4 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057C2]"
-                style={{ borderBottomColor: svc.accent }}
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div
-                    className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-xl transition-transform duration-300 group-hover:scale-110"
-                    style={{ backgroundColor: svc.iconBg, color: svc.accent }}
-                  >
-                    <Icon size={16} strokeWidth={2.2} aria-hidden="true" />
-                  </div>
-                  <h3 className="font-black text-sm text-[#1A1A2E]">{svc.title}</h3>
-                </div>
-                <p className="text-xs text-[#4A4A5E] mb-4 leading-relaxed flex-1">{svc.desc}</p>
-                <span
-                  className="text-xs font-black flex items-center gap-1.5 uppercase tracking-wide"
-                  style={{ color: svc.accent }}
-                >
-                  Compare now
-                  <ArrowRight
-                    size={12}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
+              <Link key={svc.href} href={svc.href} className="card card-hover group flex flex-col p-7 hover:bg-brand-soft">
+                <h3 className={`text-2xl font-black ${svc.text}`}>{svc.title}</h3>
+                <span className="mt-3 flex-1 text-lg leading-relaxed text-ink">{svc.desc}</span>
+                <span className="mt-6 inline-flex items-center gap-1.5 font-bold text-brand">
+                  Compare {svc.title.toLowerCase()}
+                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </span>
               </Link>
             )
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
