@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       "Compare Business Energy, Waste & Insurance",
   },
   description:
-    "Independent UK broker for business energy, insurance, waste and broadband. Free benchmark review.",
+    "Compare business energy from 30+ UK suppliers and see live prices in 3 minutes. Insurance, waste and broadband too.",
 
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],

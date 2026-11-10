@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   description:
     'The terms on which mybusinessdeals provides its business utility comparison and introduction service, including how we are paid.',
   alternates: { canonical: `${SITE.url}/terms` },
+  // Not indexed: it stays in the footer for customers (as Ofgem requires), but
+  // in Google it was taking the brand search's only sitelink slot.
+  robots: { index: false, follow: true },
 }
 
 const UPDATED = '23 July 2026'

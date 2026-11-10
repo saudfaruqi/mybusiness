@@ -136,9 +136,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry("/about", "monthly", 0.6),
 
       // Legal / trust
-      entry("/complaints", "yearly", 0.3),
-      entry("/privacy", "yearly", 0.3),
-      entry("/terms", "yearly", 0.3),
 
       // Blog index, posts and author pages — generated from lib/posts.ts so
       // every new post is automatically indexable the moment it's added.

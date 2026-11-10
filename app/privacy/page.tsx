@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   description:
     'How mybusinessdeals collects, uses and protects your personal data, your rights under UK GDPR, and how to contact us or complain.',
   alternates: { canonical: `${SITE.url}/privacy` },
+  // Not indexed: it stays in the footer for customers (as Ofgem requires), but
+  // in Google it was taking the brand search's only sitelink slot.
+  robots: { index: false, follow: true },
 }
 
 const UPDATED = '23 July 2026'

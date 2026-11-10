@@ -21,7 +21,7 @@ import LatestGuides from '../components/LatestGuides'
 import Testimonials from '../components/Testimonials'
 import LeadCaptureBanner from '../components/LeadCaptureBanner'
 import ExitIntentPopup from '../components/ExitIntentPopup'
-import { SITE } from './lib/site'
+import { SITE, OG_IMAGE } from './lib/site'
 import { faqSchema } from './lib/schema'
 import { HOMEPAGE_FAQS } from './lib/faqs'
 
@@ -30,14 +30,25 @@ export const metadata: Metadata = {
   // the homepage title, and "Compare Business Energy…" first told it nothing
   // about who the site belongs to.
   // `absolute` bypasses the layout's "%s | mybusinessdeals" template — the
-  // brand is already in this title, and doubling it pushed the homepage to
-  // 71 characters, well past where Google truncates.
+  // brand is already in this title. Keep it under ~55 characters: Google cut
+  // the previous 64-character title off at "Insurance ...".
+  // The description gives a reason to click (live prices in 3 minutes) and
+  // where we are; at ~140 characters it shows in full.
   title: {
-    absolute: 'mybusinessdeals | Compare Business Energy, Insurance & Waste',
+    absolute: 'mybusinessdeals | Business Energy & Insurance Broker',
   },
   description:
-    'Independent UK broker for business energy, insurance, waste and broadband. We compare 30+ suppliers.',
+    'Compare business energy from 30+ UK suppliers and see live prices in 3 minutes. Insurance, waste and broadband too. Independent broker, Bolton.',
   alternates: { canonical: SITE.url },
+  openGraph: {
+    title: 'mybusinessdeals | Business Energy & Insurance Broker',
+    description: 'Compare business energy from 30+ UK suppliers and see live prices in 3 minutes. Insurance, waste and broadband too. Independent broker, Bolton.',
+    url: SITE.url,
+    siteName: SITE.name,
+    locale: 'en_GB',
+    type: 'website',
+    images: [OG_IMAGE],
+  },
 }
 
 export default function Home() {

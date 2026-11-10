@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   description:
     'How to make a complaint to mybusinessdeals, what happens next, our timescales, and how to escalate to an independent dispute resolution scheme.',
   alternates: { canonical: `${SITE.url}/complaints` },
+  // Not indexed: it stays in the footer for customers (as Ofgem requires), but
+  // in Google it was taking the brand search's only sitelink slot.
+  robots: { index: false, follow: true },
 }
 
 export default function Page() {
