@@ -666,7 +666,7 @@ const BASE_POSTS: Post[] = [
   {
     slug: 'commercial-waste-collection-cost',
     title: 'How Much Does Commercial Waste Collection Cost in the UK? (2026)',
-    seoTitle: 'Commercial Waste Collection Cost UK 2026',
+    seoTitle: 'Waste Collection Cost 2026: £5–£30 a Lift',
     description:
       'What commercial waste collection costs in 2026 — per-bin and per-lift ranges by bin size, what a good rate looks like, and how to cut your bill.',
     category: 'guides',
@@ -797,7 +797,7 @@ const BASE_POSTS: Post[] = [
   {
     slug: 'business-waste-collection-cost-comparison',
     title: 'Compare Business Waste Management Prices: 2026 Rates & How to Cut Them',
-    seoTitle: 'Business Waste Prices Compared (2026)',
+    seoTitle: 'Business Waste Prices 2026: £5–£35 a Lift',
     description:
       'Compare business waste prices in 2026 — typical per-lift and monthly rates by bin size, what a competitive quote looks like, and how to benchmark yours.',
     category: 'guides',
@@ -925,7 +925,7 @@ const BASE_POSTS: Post[] = [
   {
     slug: 'commercial-bin-sizes-and-prices',
     title: 'Commercial Bin Sizes, Dimensions & Prices: The UK Guide (2026)',
-    seoTitle: 'Commercial Bin Sizes and Prices (2026)',
+    seoTitle: 'Commercial Bin Sizes: 240L–1,100L (2026)',
     description:
       'UK commercial wheelie bin sizes, dimensions and prices in 2026 — 240L, 360L, 660L and 1,100L bins compared on capacity, footprint and cost per lift.',
     category: 'guides',
@@ -1055,7 +1055,7 @@ const BASE_POSTS: Post[] = [
     title: 'Public Liability Insurance Cost UK 2026: Prices by Trade and Cover Level',
     seoTitle: 'Public Liability Insurance Cost: £50–£300',
     description:
-      'Public liability insurance costs most UK small businesses £50–£300 a year in 2026. Prices by trade and for £1m to £10m cover, plus how to pay less.',
+      'How much is public liability insurance? Most UK small businesses pay £50–£300 a year in 2026, about £9 a month. Prices by trade and for £1m–£10m cover.',
     category: 'insurance',
     author: TEAM,
     publishedAt: '2026-09-18',

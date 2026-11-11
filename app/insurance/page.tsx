@@ -28,15 +28,15 @@ import { INSURANCE_FAQS } from './../lib/faqs'
 const PATH = '/insurance'
 
 export const metadata: Metadata = {
-  title: 'Compare Business Insurance Quotes',
+  title: 'Compare Business Insurance Quotes UK',
   description:
-    'Compare business insurance quotes \u2014 public liability, employers liability, professional indemnity, fleet, property and cyber cover from UK insurers.',
+    "Compare UK business insurance quotes for public liability, employers' liability, professional indemnity, contents and cyber. Free, via our FCA-authorised partner.",
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     images: [OG_IMAGE],
-    title: 'Compare Business Insurance | mybusinessdeals',
+    title: 'Compare Business Insurance Quotes UK | mybusinessdeals',
     description:
-      'Compare business insurance quotes \u2014 public liability, employers liability, professional indemnity, fleet, property and cyber cover from UK insurers.',
+      "Compare UK business insurance quotes for public liability, employers' liability, professional indemnity, contents and cyber. Free, via our FCA-authorised partner.",
     url: `${SITE.url}${PATH}/`,
     type: 'website',
   },

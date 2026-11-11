@@ -11,6 +11,12 @@ import { post as mpan } from './what-is-an-mpan-number'
 import { post as pstn } from './pstn-switch-off-business'
 import { post as dutyOfCare } from './business-waste-duty-of-care'
 import { post as employersLiability } from './employers-liability-insurance-requirements'
+import { post as businessInsuranceCost } from './business-insurance-cost'
+import { post as elCost } from './employers-liability-insurance-cost'
+import { post as piCost } from './professional-indemnity-insurance-cost'
+import { post as vetPractice } from './veterinary-practice-insurance-cost'
+import { post as cheapBroadband } from './cheap-business-broadband'
+import { post as compareEnergyQuotes } from './compare-business-energy-quotes'
 
 export const NEW_POSTS: Post[] = [
   pstn,
@@ -21,4 +27,10 @@ export const NEW_POSTS: Post[] = [
   mpan,
   dutyOfCare,
   employersLiability,
+  businessInsuranceCost,
+  elCost,
+  piCost,
+  vetPractice,
+  cheapBroadband,
+  compareEnergyQuotes,
 ]
