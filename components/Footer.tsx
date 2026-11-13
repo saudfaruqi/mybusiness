@@ -10,6 +10,7 @@
 
 import Link from 'next/link'
 import { SITE } from '../app/lib/site'
+import { hasCaseStudies } from '../app/lib/case-studies'
 import { CookieSettingsLink } from './CookieConsent'
 
 const columns = [
@@ -40,7 +41,8 @@ const columns = [
     title: 'Company',
     links: [
       { name: 'About us', path: '/about/' },
-      { name: 'Case studies', path: '/case-studies/' },
+      // Shown only once a consented story exists; until then /case-studies/ is a 404.
+      ...(hasCaseStudies() ? [{ name: 'Case studies', path: '/case-studies/' }] : []),
       { name: 'Partner programme', path: '/partner/' },
       { name: 'Careers', path: '/careers/' },
       { name: 'Contact', path: '/contact/' },

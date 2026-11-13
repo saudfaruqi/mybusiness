@@ -19,6 +19,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, Zap, Shield, Recycle, Wifi, Briefcase, Phone, ArrowRight, type LucideIcon } from 'lucide-react'
 import { SITE } from '../app/lib/site'
+import { hasCaseStudies } from '../app/lib/case-studies'
 
 type Item = { name: string; path: string; desc?: string; icon?: LucideIcon }
 type Group = { name: string; path: string; items: Item[]; mega?: boolean }
@@ -41,7 +42,8 @@ const NAV: Group[] = [
     path: '/blog/',
     items: [
       { name: 'Guides', path: '/blog/' },
-      { name: 'Case studies', path: '/case-studies/' },
+      // Shown only once a consented story exists; until then /case-studies/ is a 404.
+      ...(hasCaseStudies() ? [{ name: 'Case studies', path: '/case-studies/' }] : []),
       { name: 'Energy suppliers', path: '/energy/suppliers/' },
       { name: 'Insurance cover types', path: '/insurance/public-liability-insurance/' },
       { name: 'Bin sizes', path: '/waste/bins/' },
