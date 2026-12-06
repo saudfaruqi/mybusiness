@@ -19,6 +19,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, CalendarClock, AlertTriangle, Check, Clock } from 'lucide-react'
+import { BG_RENEWAL_MONTHS, RENEWAL_MONTHS, renewalOpens } from '../../app/lib/renewal-window'
 
 const gbp = (n: number) =>
   n.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 })
@@ -47,8 +48,10 @@ export default function ContractEndDateChecker() {
     today.setHours(0, 0, 0, 0)
 
     const daysToEnd = Math.round((end.getTime() - today.getTime()) / DAY)
-    // Suppliers will generally price a renewal up to ~6 months ahead.
-    const windowOpens = new Date(end.getTime() - 183 * DAY)
+    // Most suppliers fix a renewal up to 12 months ahead; British Gas and
+    // BG Lite up to 18 (app/lib/renewal-window.ts).
+    const windowOpens = renewalOpens(end, RENEWAL_MONTHS)
+    const bgOpens = renewalOpens(end, BG_RENEWAL_MONTHS)
     const noticeDeadline = new Date(end.getTime() - noticeDays * DAY)
     const daysToNotice = Math.round((noticeDeadline.getTime() - today.getTime()) / DAY)
 
@@ -62,14 +65,15 @@ export default function ContractEndDateChecker() {
     const annualOnDeemed = hasUsage ? kwh * deemedMid : 0
     const exposure = annualOnDeemed - annualOnFixed
 
-    let status: 'expired' | 'urgent' | 'open' | 'early'
+    let status: 'expired' | 'urgent' | 'open' | 'bg' | 'early'
     if (daysToEnd < 0) status = 'expired'
     else if (daysToNotice <= 0) status = 'urgent'
     else if (today >= windowOpens) status = 'open'
+    else if (today >= bgOpens) status = 'bg'
     else status = 'early'
 
     return {
-      end, daysToEnd, windowOpens, noticeDeadline, daysToNotice,
+      end, daysToEnd, windowOpens, bgOpens, noticeDeadline, daysToNotice,
       hasUsage, annualOnFixed, annualOnDeemed, exposure, status,
     }
   }, [endDate, annualKwh, noticeDays])
@@ -96,6 +100,12 @@ export default function ContractEndDateChecker() {
       tile: 'bg-energy text-white',
       icon: <Check size={18} aria-hidden="true" />,
       title: 'Your switching window is open',
+    },
+    bg: {
+      cls: 'bg-energy-soft',
+      tile: 'bg-energy text-white',
+      icon: <Check size={18} aria-hidden="true" />,
+      title: 'British Gas can fix your renewal now',
     },
     early: {
       cls: 'bg-white',
@@ -190,11 +200,19 @@ export default function ContractEndDateChecker() {
                       notice deadline is {fmt(r.noticeDeadline)}, {r.daysToNotice} days away.
                     </>
                   )}
+                  {r.status === 'bg' && (
+                    <>
+                      Your contract ends on {fmt(r.end)}, in {r.daysToEnd} days. British Gas and BG Lite
+                      fix renewals up to 18 months ahead, so you can lock a rate with them now, starting
+                      on your existing end date. Most other suppliers will price it from{' '}
+                      {fmt(r.windowOpens)}. Your notice deadline is {fmt(r.noticeDeadline)}.
+                    </>
+                  )}
                   {r.status === 'early' && (
                     <>
-                      Your contract ends on {fmt(r.end)}, in {r.daysToEnd} days. Most suppliers will not
-                      quote more than about six months ahead, so the practical window opens around{' '}
-                      {fmt(r.windowOpens)}. Put that date and your notice deadline of{' '}
+                      Your contract ends on {fmt(r.end)}, in {r.daysToEnd} days. British Gas and BG Lite
+                      can fix a renewal from {fmt(r.bgOpens)}, 18 months ahead, and most other suppliers
+                      from {fmt(r.windowOpens)}, 12 months ahead. Put those dates and your notice deadline of{' '}
                       {fmt(r.noticeDeadline)} in the diary now. Missing them is how businesses end up
                       on deemed rates.
                     </>
@@ -203,9 +221,10 @@ export default function ContractEndDateChecker() {
               </div>
 
               {/* Key dates */}
-              <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {[
-                  { k: 'Window opens', v: fmt(r.windowOpens) },
+                  { k: 'British Gas / BG Lite from', v: fmt(r.bgOpens) },
+                  { k: 'Most suppliers from', v: fmt(r.windowOpens) },
                   { k: 'Notice due', v: fmt(r.noticeDeadline) },
                   { k: 'Contract ends', v: fmt(r.end) },
                 ].map((d) => (

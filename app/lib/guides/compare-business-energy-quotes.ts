@@ -175,7 +175,7 @@ export const post: Post = {
     {
       type: 'paragraph',
       text:
-        'Most suppliers will price a renewal up to about six months before your contract ends, with the new contract starting on your end date, so there is no exit fee. If you are a microbusiness, your supplier must send renewal prices before the contract ends, and notice periods on rolling contracts are capped at 30 days. Our [contract end date checker](/energy/contract-end-date-checker/) shows when your window opens.',
+        'Most suppliers will price a renewal up to 12 months before your contract ends (British Gas and BG Lite up to 18 months), with the new contract starting on your end date, so there is no exit fee. If you are a microbusiness, your supplier must send renewal prices before the contract ends, and notice periods on rolling contracts are capped at 30 days. Our [contract end date checker](/energy/contract-end-date-checker/) shows when your window opens.',
     },
     {
       type: 'callout',

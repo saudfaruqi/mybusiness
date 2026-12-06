@@ -114,7 +114,7 @@ export const SUPPLIERS: Supplier[] = [
     suits:
       'ScottishPower is one of the largest suppliers in Great Britain and part of the Iberdrola group, so it is a stable, widely accepted option for established SMEs that want a straightforward fixed contract. As with any large supplier, the renewal offer is a starting point rather than the best price available.',
     contractNotes: [
-      'Fixed-term customers are sent renewal options around 60 days before their contract ends. A new contract can be agreed up to six months before the end date.',
+      'Fixed-term customers are sent renewal options around 60 days before their contract ends. A new contract can be agreed up to 12 months before the end date.',
       'If nothing is agreed, the site moves onto a standard variable rate the day after the contract ends. That is usually the most expensive way to buy business energy.',
       'Taking over premises that ScottishPower already supplies, without agreeing terms, puts you on deemed rates. Register a change of tenancy and agree a contract straight away.',
     ],

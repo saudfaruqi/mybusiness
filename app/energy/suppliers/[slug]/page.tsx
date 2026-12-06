@@ -58,7 +58,7 @@ export default async function SupplierPage({ params }: { params: Params }) {
   const faqs = [
     {
       q: `Can I switch away from ${supplier.name} before my contract ends?`,
-      a: `You can normally agree a new contract up to six months before your current one ends without paying an early termination charge, with the new supply starting on your existing end date. Leaving mid-term usually does trigger a charge. The date that matters is your contract end date, not your renewal letter date.`,
+      a: `Most suppliers let you agree a new contract up to 12 months before your current one ends (British Gas and BG Lite up to 18 months) without paying an early termination charge, with the new supply starting on your existing end date. Leaving mid-term usually does trigger a charge. The date that matters is your contract end date, not your renewal letter date.`,
     },
     {
       q: `What happens if my ${supplier.name} contract ends and I do nothing?`,

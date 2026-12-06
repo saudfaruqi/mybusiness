@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: 'When can I switch business energy supplier without a penalty?',
-    a: 'Generally you can agree a new contract up to about six months before your current one ends, with the new supply starting on your existing end date. There is no early termination charge, because you are not leaving early. Switching mid-term usually does trigger a charge. The date that matters is your contract end date, not the date your renewal letter arrives.',
+    a: 'Most suppliers will let you agree a new contract up to 12 months before your current one ends, and British Gas and BG Lite up to 18 months, with the new supply starting on your existing end date. There is no early termination charge, because you are not leaving early. Switching mid-term usually does trigger a charge. The date that matters is your contract end date, not the date your renewal letter arrives.',
   },
   {
     q: 'What are deemed rates and why do they cost so much?',
@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: 'Where do I find my contract end date?',
-    a: 'It is usually on your bill, and always on your original welcome letter or contract. If you cannot find either, ring your supplier and ask. They are required to tell you. Write it down somewhere you will see it six months before it lands, because missing it is the single most common avoidable cost in business energy.',
+    a: 'It is usually on your bill, and always on your original welcome letter or contract. If you cannot find either, ring your supplier and ask. They are required to tell you. Write it down somewhere you will see it 12 months before it lands, because missing it is the single most common avoidable cost in business energy.',
   },
   {
     q: 'What is a notice period and does it still apply?',

@@ -6,20 +6,21 @@
 // ends and gets real dates worked out from today: when suppliers will start
 // pricing a renewal, the last day to give notice, and where that leaves them.
 //
-// Same rules as components/calculators/ContractEndDateChecker.tsx (renewal
-// window opens ~183 days before the end date; 30-day notice by default), so
-// the two tools never disagree. No prices, no savings figures.
+// Same rules as components/calculators/ContractEndDateChecker.tsx, both from
+// app/lib/renewal-window.ts (most suppliers fix a renewal up to 12 months
+// ahead, British Gas and BG Lite up to 18; 30-day notice by default), so the
+// two tools never disagree. No prices, no savings figures.
 //
 // "Book my benchmark" pre-fills the contract-end band on the quote form below
 // via a window event (see LeadCaptureBanner), then scrolls to it.
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { BG_RENEWAL_MONTHS, RENEWAL_MONTHS, renewalOpens } from '../../app/lib/renewal-window'
 
 const DAY = 86_400_000
 const NOTICE_DAYS = 30
-const WINDOW_DAYS = 183
 
 type Choice = { value: string; label: string }
 
@@ -52,16 +53,19 @@ function toBand(daysToEnd: number | null, value: string) {
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export default function RenewalPlanner() {
-  const today = useMemo(() => {
+  // Today is read in the browser, not at build time: the site is a static
+  // export, so a build-time date would go stale and break hydration.
+  const [today, setToday] = useState<Date | null>(null)
+  useEffect(() => {
     const t = new Date()
     t.setHours(0, 0, 0, 0)
-    return t
+    setToday(t)
   }, [])
-  const months = useMemo(() => buildMonths(today), [today])
+  const months = useMemo(() => (today ? buildMonths(today) : []), [today])
   const [value, setValue] = useState('')
 
   const r = useMemo(() => {
-    if (!value) return null
+    if (!value || !today) return null
     if (value === 'ended') {
       return {
         title: 'You are probably on out-of-contract rates now.',
@@ -82,7 +86,8 @@ export default function RenewalPlanner() {
     // Contracts usually end on the last day of a month.
     const end = new Date(y, m, 0)
     const daysToEnd = Math.round((end.getTime() - today.getTime()) / DAY)
-    const windowOpens = new Date(end.getTime() - WINDOW_DAYS * DAY)
+    const windowOpens = renewalOpens(end, RENEWAL_MONTHS)
+    const bgOpens = renewalOpens(end, BG_RENEWAL_MONTHS)
     const notice = new Date(end.getTime() - NOTICE_DAYS * DAY)
     const daysToNotice = Math.round((notice.getTime() - today.getTime()) / DAY)
 
@@ -94,16 +99,22 @@ export default function RenewalPlanner() {
     } else if (today >= windowOpens) {
       title = `Your window is open. ${daysToNotice} days left to give notice.`
       body = 'Suppliers will price your renewal now. This is the best time to benchmark, while you can still choose.'
+    } else if (today >= bgOpens) {
+      const daysToWindow = Math.round((windowOpens.getTime() - today.getTime()) / DAY)
+      title = `British Gas can fix your renewal now. Most others in ${daysToWindow} days.`
+      body = 'British Gas and BG Lite price up to 18 months ahead, so you can lock a rate today. We can benchmark them now and check the rest of the market as it opens.'
     } else {
       const daysToWindow = Math.round((windowOpens.getTime() - today.getTime()) / DAY)
-      title = `Too early to fix a price. Your window opens in ${daysToWindow} days.`
+      const daysToBg = Math.round((bgOpens.getTime() - today.getTime()) / DAY)
+      title = `Too early to fix a price. British Gas opens in ${daysToBg} days, most others in ${daysToWindow}.`
       body = 'We can benchmark now so you know where you stand, and diarise the renewal so it never rolls over.'
     }
     return {
       title,
       body,
       rows: [
-        ['Suppliers start pricing your renewal', fmt(windowOpens)],
+        ['British Gas and BG Lite can fix from', fmt(bgOpens)],
+        ['Most suppliers can fix from', fmt(windowOpens)],
         ['Last day to give 30 days’ notice', fmt(notice)],
         ['Your contract ends', fmt(end)],
       ] as [string, string][],
@@ -119,7 +130,8 @@ export default function RenewalPlanner() {
   // Shown before a month is picked, so the panel keeps the same shape and
   // nothing below it jumps when the result appears.
   const rows: [string, string][] = r?.rows.length ? r.rows : [
-    ['Suppliers start pricing your renewal', 'Not set yet'],
+    ['British Gas and BG Lite can fix from', 'Not set yet'],
+    ['Most suppliers can fix from', 'Not set yet'],
     ['Last day to give 30 days’ notice', 'Not set yet'],
     ['Your contract ends', 'Not set yet'],
   ]
