@@ -301,6 +301,12 @@ export function relatedFor(
           : SERVICES.services
     out = compact([
       service,
+      // The cover page this guide supports. A cost guide and its cover page
+      // chase neighbouring searches, so each must point at the other.
+      ...getAllCovers()
+        .filter((c) => (c.guides ?? []).includes(p.slug))
+        .slice(0, 2)
+        .map((c) => coverLink(c.slug)),
       // Trades that name this post as one of their guides — this is what
       // connects the old flat blog into the new trade cluster.
       ...getAllTrades()

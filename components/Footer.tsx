@@ -11,6 +11,8 @@
 import Link from 'next/link'
 import { SITE } from '../app/lib/site'
 import { hasCaseStudies } from '../app/lib/case-studies'
+import { getAllLocations } from '../app/lib/locations'
+import { getAllSuppliers } from '../app/lib/suppliers'
 import { CookieSettingsLink } from './CookieConsent'
 
 const columns = [
@@ -111,6 +113,27 @@ export function Footer() {
                 {col.links.map(l => (
                   <li key={l.path}>
                     <Link href={l.path} className={linkCls}>{l.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        {/* Town and supplier pages were linked only from their own hubs, so
+            Google saw them as unimportant. A site-wide row fixes that. */}
+        <div className="mt-14 space-y-4 text-[15px] text-white">
+          {[
+            { title: 'Areas we cover', links: getAllLocations().map(l => ({ name: l.name, path: `/locations/${l.slug}/` })) },
+            { title: 'Supplier renewals', links: getAllSuppliers().map(s => ({ name: s.name, path: `/energy/suppliers/${s.slug}/` })) },
+          ].map(row => (
+            <nav key={row.title} aria-label={row.title}>
+              <h2 className="inline font-bold">{row.title}:</h2>{' '}
+              <ul className="inline">
+                {row.links.map((l, i) => (
+                  <li key={l.path} className="inline">
+                    {i > 0 && <span aria-hidden="true"> · </span>}
+                    <Link href={l.path} className="underline-offset-4 hover:text-amber hover:underline">{l.name}</Link>
                   </li>
                 ))}
               </ul>

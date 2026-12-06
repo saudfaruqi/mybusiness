@@ -61,7 +61,7 @@ export const COVERS: Cover[] = [
     slug: 'business-contents-insurance',
     name: 'Business contents insurance',
     shortName: 'Contents',
-    title: 'Business Contents Insurance Costs 2026',
+    title: 'Compare Business Contents Insurance',
     description:
       'What business contents insurance covers, what it costs UK businesses in 2026, and the factors that actually drive your premium.',
     cardBlurb:
@@ -325,7 +325,7 @@ export const COVERS: Cover[] = [
     slug: 'public-liability-insurance',
     name: 'Public liability insurance',
     shortName: 'Public liability',
-    title: 'Public Liability Insurance Costs 2026',
+    title: 'Compare Public Liability Insurance Quotes',
     description:
       'What public liability insurance covers, what limit UK businesses need, and what it typically costs in 2026.',
     cardBlurb: 'Covers injury or damage caused to customers, visitors and the public.',
@@ -398,7 +398,7 @@ export const COVERS: Cover[] = [
     ],
     keyTrades: ['cafes-and-coffee-shops', 'gyms-and-fitness', 'convenience-stores'],
     related: ['employers-liability-insurance', 'business-interruption-insurance', 'professional-indemnity-insurance'],
-    guides: ['business-insurance-guide'],
+    guides: ['public-liability-insurance-cost', 'business-insurance-guide'],
   },
 
   /* ────────────────────────────────────────────────────────────────────── */
@@ -406,7 +406,7 @@ export const COVERS: Cover[] = [
     slug: 'employers-liability-insurance',
     name: 'Employers\u2019 liability insurance',
     shortName: 'Employers\u2019 liability',
-    title: 'Employers\u2019 Liability Insurance Explained',
+    title: 'Compare Employers\u2019 Liability Insurance',
     description:
       'Employers\u2019 liability insurance is legally required for most UK employers. What it covers, the £5 million minimum, and the penalties for not having it.',
     cardBlurb: 'Legally required from the moment you employ anyone. £5m minimum.',
@@ -475,7 +475,7 @@ export const COVERS: Cover[] = [
     ],
     keyTrades: ['restaurants', 'care-homes', 'gyms-and-fitness'],
     related: ['public-liability-insurance', 'business-interruption-insurance'],
-    guides: ['business-insurance-guide'],
+    guides: ['employers-liability-insurance-cost', 'employers-liability-insurance-requirements', 'business-insurance-guide'],
   },
 
   /* ────────────────────────────────────────────────────────────────────── */
@@ -483,7 +483,7 @@ export const COVERS: Cover[] = [
     slug: 'professional-indemnity-insurance',
     name: 'Professional indemnity insurance',
     shortName: 'Professional indemnity',
-    title: 'Professional Indemnity Insurance 2026',
+    title: 'Compare Professional Indemnity Insurance',
     description:
       'What professional indemnity insurance covers, how claims-made policies and run-off cover work, and what limit UK firms actually need.',
     cardBlurb: 'Covers claims that your advice or work caused a client financial loss.',
@@ -551,7 +551,7 @@ export const COVERS: Cover[] = [
     ],
     keyTrades: ['offices-and-professional-services'],
     related: ['cyber-insurance', 'office-contents-insurance', 'public-liability-insurance'],
-    guides: ['business-insurance-guide'],
+    guides: ['professional-indemnity-insurance-cost', 'business-insurance-guide'],
   },
 
   /* ────────────────────────────────────────────────────────────────────── */

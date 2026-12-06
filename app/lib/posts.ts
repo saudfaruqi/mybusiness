@@ -795,134 +795,6 @@ const BASE_POSTS: Post[] = [
     ],
   },
   {
-    slug: 'business-waste-collection-cost-comparison',
-    title: 'Compare Business Waste Management Prices: 2026 Rates & How to Cut Them',
-    seoTitle: 'Business Waste Prices 2026: £5–£35 a Lift',
-    description:
-      'Compare business waste prices in 2026 — typical per-lift and monthly rates by bin size, what a competitive quote looks like, and how to benchmark yours.',
-    category: 'guides',
-    author: TEAM,
-    publishedAt: '2026-09-18',
-    updatedAt: '2026-09-18',
-    featured: false,
-    pillar: true,
-    related: ['commercial-waste-collection-cost', 'commercial-bin-sizes-and-prices'],
-    body: [
-      {
-        type: 'paragraph',
-        text:
-          'Most UK businesses can compare commercial waste prices in the range of **£5–£35 per bin, per collection** — but the headline per-lift rate is only half the picture. What actually decides whether your contract is competitive is the **combination of bin size, collection frequency and waste type**, plus the bin rental and any duty-of-care admin charges bolted on. This guide shows what a fair quote looks like in 2026 and how to benchmark the one you have.',
-      },
-      {
-        type: 'keyTakeaways',
-        items: [
-          'Compare the whole monthly cost — per-lift rate × frequency + bin rental + admin — not just the per-lift number.',
-          'General waste is the most expensive stream; moving volume into recycling is usually the single biggest saving.',
-          'A quote is only comparable if it is for the same bin size, frequency and waste type — insist on like-for-like.',
-          'Rates vary by region and access, so two identical businesses can be quoted very differently.',
-          'The most common overpayment is a bin that is half-empty on collection day — you are paying for capacity you do not use.',
-        ],
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Typical business waste management prices in 2026',
-      },
-      {
-        type: 'paragraph',
-        text:
-          'The table below shows **indicative** UK ranges for general commercial waste by bin size, as a benchmark to compare a quote against — not a quote itself. Recycling streams usually cost less per lift than the general-waste figures shown.',
-      },
-      {
-        type: 'table',
-        caption: 'Indicative UK general commercial waste prices per lift, 2026. Ranges only — not a quote.',
-        headers: ['Bin size', 'Typical business', 'Per lift', 'Rough monthly (weekly lift)'],
-        rows: [
-          ['240 litre', 'Small shop, office, salon', '£5–£12', '£22–£52'],
-          ['360 litre', 'Busy office, small café', '£8–£15', '£35–£65'],
-          ['660 litre', 'Café, small restaurant', '£10–£20', '£43–£87'],
-          ['1,100 litre', 'Restaurant, larger premises', '£15–£35', '£65–£152'],
-        ],
-      },
-      {
-        type: 'callout',
-        variant: 'tip',
-        title: 'Make every quote like-for-like',
-        text:
-          'Before you compare, fix the variables: same bin size, same number of collections per week, same waste streams. A cheaper per-lift rate on a bigger bin collected more often is not a saving — it just moves the cost. Ask every provider to quote the **total monthly cost including bin rental**.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'What makes one quote cheaper than another',
-      },
-      {
-        type: 'list',
-        items: [
-          '**Waste type** — general waste carries landfill tax; segregated dry recycling usually does not, so it is cheaper per lift.',
-          '**Frequency** — a larger bin collected less often is often cheaper than a small bin emptied twice a week.',
-          '**Bin rental** — some quotes bury a monthly bin-hire charge; always ask for the all-in figure.',
-          '**Location and access** — rural sites, restricted access or timed collections carry a premium.',
-          '**Contract length and exit terms** — a low rate on a long lock-in with steep exit fees may not be the better deal.',
-        ],
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'How to tell if your current rate is competitive',
-      },
-      {
-        type: 'list',
-        ordered: true,
-        items: [
-          'Find your per-lift rate, frequency and bin rental on your latest invoice — add them into one monthly figure.',
-          'Check how full the bin actually is on collection day; if it is regularly half-empty, you are over-serviced.',
-          'Compare that monthly figure against the ranges above for your bin size.',
-          'Get two or three like-for-like quotes, or have the whole market benchmarked in one go.',
-        ],
-      },
-      {
-        type: 'callout',
-        variant: 'warning',
-        title: 'A cheap rate that skips compliance is not a saving',
-        text:
-          'Under the Environmental Protection Act 1990 your business has a **Duty of Care** to use a registered carrier and keep waste transfer notes. Any quote that undercuts the market by ignoring this is a liability, not a bargain.',
-      },
-      {
-        type: 'callout',
-        variant: 'info',
-        title: 'How we source these figures',
-        text:
-          'The ranges above are indicative UK market ranges compiled for benchmarking, not live quotes, and depend on your bin size, frequency, waste type and location. Reviewed 2026.',
-      },
-      {
-        type: 'cta',
-        heading: 'Compare your waste management price against the market',
-        text: 'Send us a recent waste invoice and we will benchmark your per-lift rate, frequency and bin rental against the whole market — and tell you if your current deal is already fair.',
-        buttonLabel: 'Compare my waste price',
-        href: '/waste',
-      },
-    ],
-    faqs: [
-      {
-        q: 'How do I compare business waste management prices fairly?',
-        a: 'Put every quote on a like-for-like basis: the same bin size, the same number of collections per week, and the same waste streams, quoted as a total monthly cost including bin rental. Comparing a per-lift rate alone is misleading because frequency and rental can more than double the real cost.',
-      },
-      {
-        q: 'What is a good rate for business waste collection in 2026?',
-        a: 'As an indicative guide, a general-waste 240-litre bin is around £5–£12 per lift and a 1,100-litre bin around £15–£35 per lift. A good rate is one matched to your real volumes — a bin close to full on collection day at the lowest frequency that avoids overflow, with recycling separated out.',
-      },
-      {
-        q: 'Why are two quotes for the same business so different?',
-        a: 'Commercial waste pricing varies by region, site access, contract length and how each provider bundles bin rental and admin charges. That is exactly why benchmarking several like-for-like quotes, rather than accepting the first, is worth doing at every renewal.',
-      },
-      {
-        q: 'What is the quickest way to cut a business waste bill?',
-        a: 'Usually two things: right-size the bin and frequency to what you actually throw away, and move as much as possible from general waste into cheaper recycling streams to avoid landfill tax. Reviewing what really goes in the general bin is the fastest win.',
-      },
-    ],
-  },
-  {
     slug: 'commercial-bin-sizes-and-prices',
     title: 'Commercial Bin Sizes, Dimensions & Prices: The UK Guide (2026)',
     seoTitle: 'Commercial Bin Sizes: 240L–1,100L (2026)',
@@ -934,7 +806,7 @@ const BASE_POSTS: Post[] = [
     updatedAt: '2026-09-18',
     featured: false,
     pillar: true,
-    related: ['business-waste-collection-cost-comparison', 'commercial-waste-collection-cost'],
+    related: ['commercial-waste-collection-cost', 'business-waste-duty-of-care'],
     body: [
       {
         type: 'paragraph',

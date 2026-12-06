@@ -108,6 +108,11 @@
   #     Send it, and anything else under /authors/, to the About page.
   RewriteRule ^authors(/.*)?$ https://www.mybusinessdeals.co.uk/about/ [R=301,L]
 
+  # 0d. Merged waste price guides (Dec 2026). Two posts targeted the same
+  #     search ("business waste prices"), so the newer one was folded into
+  #     the main guide and its address redirects there.
+  RewriteRule ^blog/business-waste-collection-cost-comparison/?$ https://www.mybusinessdeals.co.uk/blog/commercial-waste-collection-cost/ [R=301,L]
+
   # 0b. Never serve deploy leftovers (added 30 Oct 2026). Extracting a build
   #     over the old one in File Manager left renamed copies such as
   #     contact.5603/ and blog.5315/ (old pages, old hours), the uploaded

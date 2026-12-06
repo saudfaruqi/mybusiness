@@ -223,7 +223,7 @@ export const LOCATIONS: Location[] = [
     slug: 'ashton-under-lyne',
     name: 'Ashton-under-Lyne',
     county: 'Greater Manchester',
-    title: 'Business Energy & Waste in Ashton-under-Lyne',
+    title: 'Energy & Waste Deals, Ashton-under-Lyne',
     description:
       'Independent business energy, waste, insurance and broadband comparison for Ashton-under-Lyne and Tameside businesses. Whole-of-market, no fee to you.',
     dno: 'Electricity North West',
