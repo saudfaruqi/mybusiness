@@ -64,6 +64,102 @@ export const SUPPLIERS: Supplier[] = [
     updatedAt: '2026-09-02',
   },
   {
+    slug: 'octopus-energy-business',
+    name: 'Octopus Energy for Business',
+    title: 'Octopus Energy for Business: Contracts',
+    description:
+      'How Octopus Energy business contracts work for UK SMEs and multi-site businesses, what their smart tariffs mean for you, and how to compare them.',
+    relationship: 'Whole-of-market panel',
+    cardBlurb:
+      'Fixed deals of up to two years for SMEs, multi-site billing under one login, and smart tariffs that reward moving usage off the evening peak.',
+    suits:
+      'Octopus suits small businesses that want a simple fixed contract and are comfortable managing their account online, and multi-site businesses that want every site under one login with collective billing. Its smart tariffs reward businesses that can move usage away from the 4pm to 7pm peak, which works for some trades and not at all for others.',
+    contractNotes: [
+      'SME fixed contracts run for up to two years. Larger users (roughly 1 to 10 GWh a year) are offered separate fixed, flexible and indexed structures.',
+      'A smart, time-of-use tariff only saves money if you can genuinely shift usage out of the evening peak. A takeaway or pub that trades through that window can end up paying more.',
+      'Check what happens at the end of your fixed term before you sign, and diary the renewal date. Moving onto a variable rate by default is how most businesses overpay.',
+    ],
+    goodFitTrades: ['offices-and-professional-services', 'warehousing-and-logistics', 'dental-and-medical-practices'],
+    updatedAt: '2026-12-07',
+  },
+  {
+    slug: 'eon-next-business',
+    name: 'E.ON Next Business',
+    title: 'E.ON Next Business Energy: Renewals',
+    description:
+      'How E.ON Next business contracts and renewals work for UK SMEs: fixed terms, renewal windows, what happens if you do nothing, and how to compare.',
+    relationship: 'Whole-of-market panel',
+    cardBlurb:
+      'Fixed business contracts of one, two or three years, with renewable electricity on selected tariffs.',
+    suits:
+      'E.ON Next suits SMEs that want price certainty on a one, two or three year fix, and businesses that want renewable electricity on their contract. It also offers solar and battery products, which matters if you are thinking about generating your own power.',
+    contractNotes: [
+      'Fixed business tariffs are offered for one, two or three years. A new fixed contract starts the day after the old one ends, so there is no gap if you renew in time.',
+      'If you do nothing at the end of a fixed term you move onto a variable business tariff. There is no price cap on business energy, so that rate can be much higher than a negotiated fix.',
+      'You can renew online once you are within 67 days of your contract end. Earlier renewals are possible by phone, but benchmark the offer against the market first.',
+      'If you leave at the end of your term, out-of-contract rates apply until the switch to your new supplier completes. Give notice in good time.',
+    ],
+    goodFitTrades: ['offices-and-professional-services', 'convenience-stores', 'gyms-and-fitness'],
+    updatedAt: '2026-12-07',
+  },
+  {
+    slug: 'scottishpower-business',
+    name: 'ScottishPower Business',
+    title: 'ScottishPower Business Energy: Renewals',
+    description:
+      'How ScottishPower business contracts and renewals work: when renewal offers arrive, what happens if you do nothing, and how to compare against the market.',
+    relationship: 'Whole-of-market panel',
+    cardBlurb:
+      'One of the largest GB suppliers, part of Iberdrola. Renewal offers arrive about 60 days before your contract ends.',
+    suits:
+      'ScottishPower is one of the largest suppliers in Great Britain and part of the Iberdrola group, so it is a stable, widely accepted option for established SMEs that want a straightforward fixed contract. As with any large supplier, the renewal offer is a starting point rather than the best price available.',
+    contractNotes: [
+      'Fixed-term customers are sent renewal options around 60 days before their contract ends. A new contract can be agreed up to six months before the end date.',
+      'If nothing is agreed, the site moves onto a standard variable rate the day after the contract ends. That is usually the most expensive way to buy business energy.',
+      'Taking over premises that ScottishPower already supplies, without agreeing terms, puts you on deemed rates. Register a change of tenancy and agree a contract straight away.',
+    ],
+    goodFitTrades: ['hotels-and-guest-houses', 'restaurants', 'construction-contractors'],
+    updatedAt: '2026-12-07',
+  },
+  {
+    slug: 'sse-energy-solutions',
+    name: 'SSE Energy Solutions',
+    title: 'SSE Business Energy: Contracts & Renewals',
+    description:
+      'Who supplies SSE business energy now, how SSE Energy Solutions contracts work for SMEs, and how to compare their renewal offer against the market.',
+    relationship: 'Whole-of-market panel',
+    cardBlurb:
+      'SSE’s business supplier, separate from OVO. Fixed and flexible plans, with renewable electricity from SSE’s own wind and hydro.',
+    suits:
+      'SSE Energy Solutions supplies around 500,000 business meter points, mainly SMEs, larger businesses and the public sector. It suits businesses that want renewable electricity backed by SSE’s own wind and hydro generation, and larger users who want a flexible rather than a fixed plan.',
+    contractNotes: [
+      'SSE sold its household supply business to OVO in 2020, but kept its business supply. If your business bill says SSE, your supplier is SSE Energy Solutions, not OVO.',
+      'Both fixed and flexible plans are offered. Flexible plans suit larger users who can manage market risk. Most SMEs are better served by a fix.',
+      'As with any supplier, diary your contract end date and benchmark the renewal offer. Doing nothing usually moves you onto a more expensive rate.',
+    ],
+    goodFitTrades: ['warehousing-and-logistics', 'nurseries-and-schools', 'care-homes'],
+    updatedAt: '2026-12-07',
+  },
+  {
+    slug: 'totalenergies-gas-and-power',
+    name: 'TotalEnergies Gas & Power',
+    title: 'TotalEnergies Business Energy: Contracts',
+    description:
+      'How TotalEnergies Gas & Power business contracts work for UK SMEs and larger sites, and how to compare their prices against the wider market.',
+    relationship: 'Whole-of-market panel',
+    cardBlurb:
+      'A business-only supplier to more than 200,000 UK sites, from SMEs to industrial and public-sector customers.',
+    suits:
+      'TotalEnergies Gas & Power supplies only businesses, with more than 200,000 sites across industrial, commercial, public-sector and SME customers. Being business-only, it is a natural one to include when comparing quotes for multi-site and higher-usage customers.',
+    contractNotes: [
+      'TotalEnergies supplies businesses only, so its contracts and account service are built for commercial customers rather than adapted from household products.',
+      'Watch for impersonation scams. TotalEnergies warns of people posing as its staff. A genuine renewal comes from the supplier or your broker, never from an unsolicited caller asking for bank details.',
+      'Compare the unit rate and standing charge together, and check the contract end date and notice terms before you sign.',
+    ],
+    goodFitTrades: ['warehousing-and-logistics', 'construction-contractors', 'care-homes'],
+    updatedAt: '2026-12-07',
+  },
+  {
     slug: 'edf-business',
     name: 'EDF Business',
     title: 'EDF Business Energy: Contracts & Renewals',

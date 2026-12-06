@@ -17,6 +17,8 @@ import { post as piCost } from './professional-indemnity-insurance-cost'
 import { post as vetPractice } from './veterinary-practice-insurance-cost'
 import { post as cheapBroadband } from './cheap-business-broadband'
 import { post as compareEnergyQuotes } from './compare-business-energy-quotes'
+import { post as halfHourly } from './half-hourly-electricity-meters'
+import { post as rollover } from './business-energy-contract-rollover'
 
 export const NEW_POSTS: Post[] = [
   pstn,
@@ -33,4 +35,6 @@ export const NEW_POSTS: Post[] = [
   vetPractice,
   cheapBroadband,
   compareEnergyQuotes,
+  halfHourly,
+  rollover,
 ]

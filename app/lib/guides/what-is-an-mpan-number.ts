@@ -4,13 +4,13 @@ import { TEAM } from '../post-authors'
 export const post: Post = {
   slug: 'what-is-an-mpan-number',
   title: 'What is an MPAN number? How to find and read your supply number',
-  seoTitle: 'What Is an MPAN Number? How to Read It',
+  seoTitle: 'MPAN and MPRN Numbers Explained',
   description:
     'What an MPAN and MPRN are, where to find them on a business energy bill, how to read each part of the supply number, and how to find a lost one.',
   category: 'energy-contracts',
   author: TEAM,
   publishedAt: '2026-11-06',
-  updatedAt: '2026-11-06',
+  updatedAt: '2026-12-07',
   related: ['how-to-switch-business-energy-supplier', 'when-can-you-switch-business-energy-supplier', 'business-energy-rates'],
   body: [
     {
@@ -68,7 +68,7 @@ export const post: Post = {
       variant: 'tip',
       title: 'Smart and half-hourly meters',
       text:
-        'If you have a half-hourly or larger commercial meter, the full 21 digits matter more because the top line tells a supplier how your site is settled. Send a photo of the whole box rather than retyping it.',
+        'If you have a half-hourly or larger commercial meter, the full 21 digits matter more because the top line tells a supplier how your site is settled. Send a photo of the whole box rather than retyping it. Our [half-hourly meters guide](/blog/half-hourly-electricity-meters/) explains how HH bills work.',
     },
     {
       type: 'heading',
