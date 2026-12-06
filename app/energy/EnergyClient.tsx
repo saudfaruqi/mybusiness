@@ -252,7 +252,7 @@ export default function EnergyPage() {
         </div>
       </section>
 
-      <PanoramaStrip photo="rivington-pike" />
+      <PanoramaStrip photo="winter-hill-panorama" />
 
       {/* What we compare: real tabs, one large panel */}
       <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="compare-heading">

@@ -156,7 +156,7 @@ export default function InfoSections() {
       </section>
 
       {/* A wide view of Bolton between the about and FAQ sections. */}
-      <PanoramaStrip photo="winter-hill-panorama" />
+      <PanoramaStrip photo="rivington-pike" />
 
       {/* 4. FAQ: visible content that the FAQPage schema describes */}
       <section className="bg-paper px-5 py-16 sm:py-24 sm:px-8 lg:py-36" aria-labelledby="faq-heading">

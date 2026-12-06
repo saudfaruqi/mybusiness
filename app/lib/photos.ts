@@ -4,8 +4,8 @@
 // Commons. Originals and full credit records live in design/photos/.
 // These show the area, never a client, an office or our team: caption them
 // with the place only. The two panoramas (winter-hill-panorama, rivington-pike)
-// are for PanoramaStrip only: too thin to crop into a band. For the Winter
-// Hill one, src800/src1400 point at the 1400 and 2400 files. Credits are listed on /credits/ (linked from the footer),
+// are for PanoramaStrip only: too thin to crop into a band. For both,
+// src800/src1400 point at the 1400 and 2400 files. Credits are listed on /credits/ (linked from the footer),
 // not on the pages, at the owner's request.
 
 export type Photo = {
@@ -61,8 +61,8 @@ export const PHOTOS: Record<string, Photo> = {
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", page: "https://commons.wikimedia.org/wiki/File:Bolton_from_Winter_Hill.jpg",
   },
   'rivington-pike': {
-    key: 'rivington-pike', src800: '/images/local/rivington-pike-800.webp', src1400: '/images/local/rivington-pike-1400.webp',
-    alt: "Fields towards Horwich with the stadium and Rivington Pike on the moors behind", place: "Horwich and Rivington Pike", w: 1400, h: 400,
+    key: 'rivington-pike', src800: '/images/local/rivington-pike-1400.webp', src1400: '/images/local/rivington-pike-2400.webp',
+    alt: "Fields towards Horwich with the stadium and Rivington Pike on the moors behind", place: "Horwich and Rivington Pike", w: 2400, h: 686,
     credit: "\"Reebok stadium with Rivington Pike in background - panoramio\" by Centre Channel, CC BY-SA 3.0, via Wikimedia Commons", creator: "Centre Channel",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", page: "https://commons.wikimedia.org/wiki/File:Reebok_stadium_with_Rivington_Pike_in_background_-_panoramio.jpg",
   },

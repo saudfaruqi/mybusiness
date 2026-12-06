@@ -3,7 +3,8 @@
 // A wide, short photograph of the area run edge to edge between two
 // sections (owner, 7 Dec 2026: "more images", "some horizontal"). Only for
 // the panoramas in app/lib/photos.ts, which are too thin to crop into a
-// PlaceBand. On phones it keeps a usable height and crops the sides.
+// PlaceBand. On phones it keeps a usable height and crops the sides; wider
+// screens show it at its natural shape, never stretched taller (soft).
 
 import { PHOTOS } from '../../app/lib/photos'
 
@@ -22,7 +23,7 @@ export default function PanoramaStrip({ photo }: { photo: string }) {
         alt={p.alt}
         loading="lazy"
         decoding="async"
-        className="h-[150px] w-full object-cover sm:h-auto sm:max-h-[340px] sm:min-h-[180px]"
+        className="h-[150px] w-full object-cover sm:h-auto sm:max-h-[340px]"
       />
     </figure>
   )
