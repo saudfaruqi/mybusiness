@@ -117,13 +117,13 @@ export default function LeasedLineCalculatorPage() {
         </div>
       </header>
 
-      <section id="calculator" className="bg-paper px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
+      <section id="calculator" className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28 scroll-mt-24">
         <div className="mx-auto max-w-site">
           <LeasedLineTcoCalculator />
         </div>
       </section>
 
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="tool-faq-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="tool-faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="tool-faq-heading" className="text-display-lg font-black text-ink">Leased line questions</h2>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">

@@ -111,7 +111,7 @@ export default function InstantQuotePage() {
       </section>
 
       {/* The five steps, in order */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="steps-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="steps-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
           <Reveal className="lg:pr-12">
             <h2 id="steps-heading" className="text-display-lg font-black text-ink">What the five steps ask</h2>

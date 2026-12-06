@@ -45,7 +45,7 @@ export default function FilmSection() {
   }
 
   return (
-    <section aria-labelledby="film-heading" className="bg-ink px-5 py-20 text-white sm:px-8 lg:py-32">
+    <section aria-labelledby="film-heading" className="bg-ink px-5 py-14 sm:py-20 text-white sm:px-8 lg:py-32">
       <div className="mx-auto max-w-site">
         <div className="grid gap-6 lg:grid-cols-[42%_1fr] lg:gap-0">
           <h2 id="film-heading" className="text-display-lg font-black lg:pr-12">
@@ -82,7 +82,7 @@ export default function FilmSection() {
               />
               <span className="absolute inset-0 bg-brand-deep/25 transition-colors duration-300 group-hover:bg-brand-deep/10" />
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-amber text-brand-dark transition-transform duration-300 group-hover:scale-110">
+                <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-brass text-brand-dark transition-transform duration-300 group-hover:scale-110">
                   <Play size={30} strokeWidth={2.4} className="relative ml-1" aria-hidden="true" />
                 </span>
               </span>

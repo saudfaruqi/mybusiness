@@ -16,6 +16,7 @@ import { HOMEPAGE_FAQS } from '../app/lib/faqs'
 import { SITE, SUPPLIER_COUNT } from '../app/lib/site'
 import { PHOTOS } from '../app/lib/photos'
 import Reveal from './ui/Reveal'
+import PanoramaStrip from './ui/PanoramaStrip'
 
 // Set to false until you can evidence the number with real records.
 const SHOW_CUSTOMER_COUNT = true
@@ -43,12 +44,12 @@ const steps = [
 ]
 
 export default function InfoSections() {
-  const town = PHOTOS['bolton-town-hall']
+  const town = PHOTOS['farnworth-library']
 
   return (
     <>
       {/* 1. How it works */}
-      <section id="how-it-works" className="bg-paper px-5 py-20 sm:px-8 lg:py-32" aria-labelledby="how-heading">
+      <section id="how-it-works" className="bg-paper px-5 py-14 sm:py-20 sm:px-8 lg:py-32" aria-labelledby="how-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[38%_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="how-heading" className="text-display-lg font-black text-ink">How it works</h2>
@@ -68,18 +69,18 @@ export default function InfoSections() {
 
           <Reveal stagger as="ol" className="grid gap-3">
             {steps.map((st, i) => (
-              <li key={st.name} className="grid grid-cols-[auto_1fr] gap-5 bg-white p-6 sm:gap-7 sm:p-8">
+              <li key={st.name} className="grid grid-cols-[auto_1fr] gap-4 bg-white p-5 sm:gap-7 sm:p-8">
                 <span
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-amber text-xl font-black text-ink sm:h-14 sm:w-14 sm:text-2xl"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-base font-black text-white sm:h-14 sm:w-14 sm:text-2xl"
                   aria-hidden="true"
                 >
                   {i + 1}
                 </span>
                 <div>
                   <p className="text-[15px] font-bold text-brand">{st.who}</p>
-                  <h3 className="mt-1 text-2xl font-black leading-tight text-ink">{st.name}</h3>
-                  <p className="mt-3 max-w-[52ch] text-lg leading-relaxed text-ink">{st.text}</p>
-                  <p className="mt-4 flex items-start gap-2 text-[15px] font-semibold text-ink">
+                  <h3 className="mt-1 text-xl font-black leading-tight text-ink sm:text-2xl">{st.name}</h3>
+                  <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink sm:mt-3 sm:text-lg">{st.text}</p>
+                  <p className="mt-3 flex items-start gap-2 text-[14px] font-semibold text-ink sm:mt-4 sm:text-[15px]">
                     <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-energy" />
                     {st.detail}
                   </p>
@@ -91,7 +92,7 @@ export default function InfoSections() {
       </section>
 
       {/* 2. Colour page: independence and the numbers */}
-      <section className="bg-brand px-5 py-24 text-white sm:px-8 lg:py-36" aria-labelledby="paid-heading">
+      <section className="photo-band photo-townhall px-5 py-16 sm:py-24 text-white sm:px-8 lg:py-36" aria-labelledby="paid-heading">
         <div className="mx-auto max-w-site">
           <Reveal>
             <h2 id="paid-heading" className="max-w-[18ch] text-display-lg font-black">
@@ -102,27 +103,27 @@ export default function InfoSections() {
               business, then the same advisor looks after it at every renewal.
             </p>
           </Reveal>
-          <Reveal stagger as="ul" className="mt-16 grid gap-10 sm:grid-cols-3">
+          <Reveal stagger as="ul" className="mt-10 grid grid-cols-3 gap-4 sm:mt-16 sm:gap-10">
             {SHOW_CUSTOMER_COUNT && (
               <li>
-                <p className="text-display-lg font-black text-amber">{CUSTOMER_COUNT}</p>
-                <p className="mt-1 text-lg text-white">UK businesses helped</p>
+                <p className="text-[1.6rem] font-black leading-none text-brass sm:text-display-lg">{CUSTOMER_COUNT}</p>
+                <p className="mt-2 text-[14px] leading-snug text-white sm:mt-1 sm:text-lg">UK businesses helped</p>
               </li>
             )}
             <li>
-              <p className="text-display-lg font-black text-amber">{SUPPLIER_COUNT}+</p>
-              <p className="mt-1 text-lg text-white">suppliers on the panel</p>
+              <p className="text-[1.6rem] font-black leading-none text-brass sm:text-display-lg">{SUPPLIER_COUNT}+</p>
+              <p className="mt-2 text-[14px] leading-snug text-white sm:mt-1 sm:text-lg">suppliers on the panel</p>
             </li>
             <li>
-              <p className="text-display-lg font-black text-amber">One</p>
-              <p className="mt-1 text-lg text-white">named advisor for every renewal</p>
+              <p className="text-[1.6rem] font-black leading-none text-brass sm:text-display-lg">One</p>
+              <p className="mt-2 text-[14px] leading-snug text-white sm:mt-1 sm:text-lg">named advisor for every renewal</p>
             </li>
           </Reveal>
         </div>
       </section>
 
       {/* 3. About: the patch, with the photograph as a drop capital */}
-      <section className="bg-white px-5 py-24 sm:px-8 lg:py-36" aria-labelledby="about-heading">
+      <section className="bg-white px-5 py-16 sm:py-24 sm:px-8 lg:py-36" aria-labelledby="about-heading">
         <h2 id="about-heading" className="sr-only">Who we are</h2>
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[16%_1fr] lg:gap-12">
           <ul className="order-2 grid grid-cols-2 gap-4 text-[15px] text-ink sm:grid-cols-4 lg:order-1 lg:grid-cols-1 lg:content-start lg:gap-6">
@@ -154,13 +155,16 @@ export default function InfoSections() {
         </div>
       </section>
 
+      {/* A wide view of Bolton between the about and FAQ sections. */}
+      <PanoramaStrip photo="winter-hill-panorama" />
+
       {/* 4. FAQ: visible content that the FAQPage schema describes */}
-      <section className="bg-paper px-5 py-24 sm:px-8 lg:py-36" aria-labelledby="faq-heading">
+      <section className="bg-paper px-5 py-16 sm:py-24 sm:px-8 lg:py-36" aria-labelledby="faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="faq-heading" className="text-[clamp(1.5rem,2.6vw,2.5rem)] font-bold leading-[1.1] text-ink-muted">
             Business energy, answered
           </h2>
-          <dl className="mt-14 grid gap-16 lg:mt-20 lg:gap-20">
+          <dl className="mt-10 grid gap-10 sm:mt-14 sm:gap-16 lg:mt-20 lg:gap-20">
             {HOMEPAGE_FAQS.map(faq => (
               <Reveal key={faq.q} className="grid gap-4 lg:grid-cols-12">
                 <dt className="text-[clamp(1.5rem,2.6vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-ink lg:col-span-6">

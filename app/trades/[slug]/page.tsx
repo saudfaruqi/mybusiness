@@ -127,7 +127,7 @@ export default async function TradePage({ params }: { params: Params }) {
                 <li key={s.key}>
                   <a
                     href={`#${s.key}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-white hover:text-amber"
+                    className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-white hover:text-brass"
                   >
                     <s.icon size={16} aria-hidden="true" />
                     {s.label}
@@ -135,7 +135,7 @@ export default async function TradePage({ params }: { params: Params }) {
                 </li>
               ))}
               <li>
-                <a href="#trade-faq" className="inline-flex min-h-[44px] items-center font-semibold text-white hover:text-amber">
+                <a href="#trade-faq" className="inline-flex min-h-[44px] items-center font-semibold text-white hover:text-brass">
                   Questions
                 </a>
               </li>
@@ -145,7 +145,7 @@ export default async function TradePage({ params }: { params: Params }) {
       </header>
 
       {/* Intro: the thing that actually costs this trade money */}
-      <section className="bg-white px-5 sm:px-8 py-16 lg:py-24">
+      <section className="bg-white px-5 sm:px-8 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[44rem] [&_.mbd-post>p:first-child]:text-xl [&_.mbd-post>p:first-child]:leading-relaxed">
           <PostBody blocks={trade.intro} />
         </div>
@@ -157,7 +157,7 @@ export default async function TradePage({ params }: { params: Params }) {
         const title = `${s.label} for ${trade.name.toLowerCase()}`
         if (idx % 2 === 0) {
           return (
-            <section key={s.key} id={s.key} className="scroll-mt-24 bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby={`${s.key}-heading`}>
+            <section key={s.key} id={s.key} className="scroll-mt-24 bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby={`${s.key}-heading`}>
               <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
                 <div className="lg:sticky lg:top-28 lg:self-start">
                   <h2 id={`${s.key}-heading`} className="text-display-md font-black text-ink">{title}</h2>
@@ -174,7 +174,7 @@ export default async function TradePage({ params }: { params: Params }) {
           )
         }
         return (
-          <section key={s.key} id={s.key} className="scroll-mt-24 bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby={`${s.key}-heading`}>
+          <section key={s.key} id={s.key} className="scroll-mt-24 bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby={`${s.key}-heading`}>
             <div className="mx-auto max-w-site">
               <h2 id={`${s.key}-heading`} className="text-display-lg font-black text-ink">{title}</h2>
               <p className="mt-6 max-w-[65ch] text-xl font-semibold leading-relaxed text-ink">{section.summary}</p>
@@ -190,7 +190,7 @@ export default async function TradePage({ params }: { params: Params }) {
       })}
 
       {/* FAQs: visible, and matching the FAQPage schema above */}
-      <section id="trade-faq" className="scroll-mt-24 bg-brand-soft px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="trade-faq-heading">
+      <section id="trade-faq" className="scroll-mt-24 bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="trade-faq-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="trade-faq-heading" className="text-display-md font-black text-ink">

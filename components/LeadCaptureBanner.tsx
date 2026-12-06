@@ -118,7 +118,7 @@ export default function LeadCaptureBanner() {
   return (
     // Full width on every screen, one level of padding, no card inside a
     // card (the old version squeezed the form into a narrow column on phones).
-    <section id="quote-form" className="bg-ink px-5 py-16 text-white sm:px-8 lg:py-28" aria-labelledby="quote-heading">
+    <section id="quote-form" className="bg-ink px-5 py-12 sm:py-16 text-white sm:px-8 lg:py-28" aria-labelledby="quote-heading">
       <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
           {/* Left: promise + what happens next */}
           <div className="lg:pr-14">
@@ -129,13 +129,13 @@ export default function LeadCaptureBanner() {
               No obligation. You&apos;ll know what the market is paying, whether or not you switch through us.
             </p>
 
-            <ol className="mt-8 hidden list-decimal space-y-3 pl-5 text-white marker:font-bold marker:text-amber lg:block">
+            <ol className="mt-8 hidden list-decimal space-y-3 pl-5 text-white marker:font-bold marker:text-brass lg:block">
               {nextSteps.map(t => <li key={t} className="pl-1 leading-snug">{t}</li>)}
             </ol>
 
             <p className="mt-8 text-white">
               Rather talk now?{' '}
-              <a href={`tel:${SITE.phoneE164}`} className="inline-flex min-h-[44px] items-center font-bold underline decoration-amber decoration-2 underline-offset-4">
+              <a href={`tel:${SITE.phoneE164}`} className="inline-flex min-h-[44px] items-center font-bold underline decoration-brass decoration-2 underline-offset-4">
                 {SITE.phone}
               </a>
             </p>
@@ -204,7 +204,7 @@ export default function LeadCaptureBanner() {
               </div>
 
               {error && (
-                <p role="alert" className="mt-4 bg-amber-soft px-4 py-3 text-[15px] font-semibold text-ink">{error}</p>
+                <p role="alert" className="mt-4 bg-brass-soft px-4 py-3 text-[15px] font-semibold text-ink">{error}</p>
               )}
 
               <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base sm:w-auto sm:px-10">

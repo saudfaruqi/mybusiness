@@ -193,7 +193,7 @@ export default function LeasedLineTcoCalculator() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h4 className={`text-sm font-bold ${o.win ? 'text-white' : 'text-ink'}`}>{o.name}</h4>
-                    {o.win && <p className="text-sm font-bold text-amber">Lower total cost</p>}
+                    {o.win && <p className="text-sm font-bold text-brass">Lower total cost</p>}
                   </div>
                   <p className={`mt-2 text-display-md font-black tabular-nums ${o.win ? 'text-white' : 'text-ink'}`}>
                     {gbp(o.total)}
@@ -204,7 +204,7 @@ export default function LeasedLineTcoCalculator() {
                   {/* Bar: share of the larger total, so the gap reads at a glance. */}
                   <div className={`mt-4 h-2 overflow-hidden rounded-full ${o.win ? 'bg-white/15' : 'bg-brand-soft'}`} aria-hidden="true">
                     <div
-                      className={`h-full rounded-full transition-[width] duration-500 ease-out ${o.win ? 'bg-amber' : 'bg-brand/40'}`}
+                      className={`h-full rounded-full transition-[width] duration-500 ease-out ${o.win ? 'bg-brand' : 'bg-brand/40'}`}
                       style={{ width: `${Math.max(4, (o.total / maxTotal) * 100)}%` }}
                     />
                   </div>
@@ -218,11 +218,11 @@ export default function LeasedLineTcoCalculator() {
 
             <div
               className={`mt-4 rounded-3xl p-5 sm:p-6 ${
-                r.leasedWins ? 'bg-energy-soft' : 'bg-amber-soft'
+                r.leasedWins ? 'bg-energy-soft' : 'bg-brass-soft'
               }`}
             >
               <p className="flex items-center gap-3 font-black text-ink">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${r.leasedWins ? 'bg-energy text-white' : 'bg-amber text-ink'}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${r.leasedWins ? 'bg-energy text-white' : 'bg-brass text-ink'}`}>
                   {r.leasedWins ? <Check size={17} aria-hidden="true" /> : <AlertTriangle size={17} aria-hidden="true" />}
                 </span>
                 {r.leasedWins

@@ -624,7 +624,7 @@ export default function WebsiteQuoteForm() {
               </form>
 
               {addresses && addresses.length === 0 && (
-                <p className="mt-5 rounded-2xl bg-amber-soft p-4 text-sm leading-relaxed text-ink">
+                <p className="mt-5 rounded-2xl bg-brass-soft p-4 text-sm leading-relaxed text-ink">
                   We couldn&apos;t find a {fuel === 'both' ? 'business' : fuel} supply at {postcode}. Check the postcode,
                   or search by the meter number on your bill instead.
                 </p>
@@ -681,7 +681,7 @@ export default function WebsiteQuoteForm() {
           )}
 
           {noneFound ? (
-            <div className="mt-5 rounded-2xl bg-amber-soft p-4 text-sm leading-relaxed text-ink">
+            <div className="mt-5 rounded-2xl bg-brass-soft p-4 text-sm leading-relaxed text-ink">
               No {fuel === 'both' ? '' : fuel + ' '}meters are registered at that address. Try your meter number from
               your bill instead, or call us on <a href={PHONE_HREF} className="font-bold underline">{PHONE}</a>.
               <div className="mt-1">

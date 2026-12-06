@@ -101,13 +101,13 @@ export default function BinCostCalculatorPage() {
         </div>
       </header>
 
-      <section className="bg-white px-5 sm:px-8 py-16 lg:py-24">
+      <section className="bg-white px-5 sm:px-8 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-4xl">
           <BinCostCalculator />
         </div>
       </section>
 
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="calc-faq-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="calc-faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="calc-faq-heading" className="text-display-lg font-black text-ink">Waste pricing questions</h2>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">

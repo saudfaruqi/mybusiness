@@ -63,7 +63,7 @@ function renderInline(text: string): ReactNode[] {
 const CALLOUT_STYLES = {
   info: 'bg-brand-soft',
   tip: 'bg-energy-soft',
-  warning: 'bg-amber-soft',
+  warning: 'bg-brass-soft',
 } as const
 
 const P = 'mb-6 text-[17px] leading-[1.8] text-ink'
@@ -115,7 +115,7 @@ export default function PostBody({ blocks }: { blocks: ContentBlock[] }) {
               <ul key={i} className="mb-7 space-y-3">
                 {block.items.map((item, j) => (
                   <li key={j} className={LI}>
-                    <span className="mt-[0.7em] h-1.5 w-1.5 flex-none rounded-full bg-amber" aria-hidden="true" />
+                    <span className="mt-[0.7em] h-1.5 w-1.5 flex-none rounded-full bg-brand" aria-hidden="true" />
                     <span>{renderInline(item)}</span>
                   </li>
                 ))}
@@ -179,7 +179,7 @@ export default function PostBody({ blocks }: { blocks: ContentBlock[] }) {
                 <ul className="space-y-3.5">
                   {block.items.map((item, j) => (
                     <li key={j} className="flex gap-3 text-base leading-[1.65] text-white">
-                      <Check size={18} className="mt-1 flex-none text-amber" strokeWidth={2.5} aria-hidden="true" />
+                      <Check size={18} className="mt-1 flex-none text-brass" strokeWidth={2.5} aria-hidden="true" />
                       <span>{renderInline(item)}</span>
                     </li>
                   ))}

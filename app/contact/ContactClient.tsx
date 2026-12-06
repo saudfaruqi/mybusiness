@@ -127,7 +127,7 @@ export default function ContactClient() {
     <main className="min-h-svh bg-white">
       {/* Hero */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="contact-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-20 lg:py-24">
           <h1 id="contact-heading" className="max-w-3xl text-display-xl font-black">
             Let&apos;s find you a better deal.
           </h1>
@@ -146,10 +146,10 @@ export default function ContactClient() {
       </section>
 
       {/* The area we work in (not our office) */}
-      <PlaceBand photo="deansgate-bolton" />
+      <PlaceBand photo="farnworth-library" />
 
       {/* Reach us + form */}
-      <section id="enquiry" className="scroll-mt-20 bg-paper px-5 sm:px-8 py-20 lg:py-28">
+      <section id="enquiry" className="scroll-mt-20 bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* Left: direct routes, plain type */}
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -293,7 +293,7 @@ export default function ContactClient() {
                 </div>
 
                 {sendError && (
-                  <p role="alert" className="mt-5 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
+                  <p role="alert" className="mt-5 rounded-xl bg-brass-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
                 )}
 
                 <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base">

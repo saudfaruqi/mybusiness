@@ -43,7 +43,7 @@ export default function NotFound() {
   return (
     <main className="bg-white">
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="nf-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-20 lg:py-24">
           <h1 id="nf-heading" className="max-w-3xl text-display-xl font-black">
             Page not found
           </h1>
@@ -61,7 +61,7 @@ export default function NotFound() {
         </div>
       </section>
 
-      <section className="px-5 sm:px-8 py-16 lg:py-24" aria-labelledby="nf-popular-heading">
+      <section className="px-5 sm:px-8 py-12 sm:py-16 lg:py-24" aria-labelledby="nf-popular-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-16">
         <Reveal>
           <h2 id="nf-popular-heading" className="text-display-md font-black text-ink">Where most people are heading</h2>

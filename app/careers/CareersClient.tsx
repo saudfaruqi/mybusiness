@@ -385,7 +385,7 @@ export default function CareersClient() {
       </div>
 
       {failed && (
-        <div role="alert" className="flex gap-3 rounded-xl bg-amber-soft p-4">
+        <div role="alert" className="flex gap-3 rounded-xl bg-brass-soft p-4">
           <TriangleAlert size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-waste" />
           <p className="text-sm leading-relaxed text-ink">
             Something went wrong sending that.{form.cv ? ' Try once without the CV attached. If that works, email the CV to us afterwards. ' : ' '}Or call{' '}
@@ -449,10 +449,10 @@ export default function CareersClient() {
       </section>
 
       {/* A place photograph of the town we work from (not our team or office) */}
-      <PlaceBand photo="bolton-market-hall" />
+      <PlaceBand photo="octagon-theatre" />
 
       {/* What you get: two-column text, no cards */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="perks-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="perks-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <h2 id="perks-heading" className="text-display-lg font-black text-ink">What you get</h2>
           <Reveal stagger as="ul" className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
@@ -467,7 +467,7 @@ export default function CareersClient() {
       </section>
 
       {/* Earnings calculator: centred, big number */}
-      <section className="bg-brand-dark px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="pay-heading">
+      <section className="photo-band photo-mill px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white" aria-labelledby="pay-heading">
         <div className="mx-auto max-w-2xl text-center">
           <h2 id="pay-heading" className="text-display-lg font-black">What it pays</h2>
           <p className="mt-4 text-lg text-white">Drag to set how many deals you close in a month.</p>
@@ -479,9 +479,9 @@ export default function CareersClient() {
             max={20}
             value={deals}
             onChange={(e) => setDeals(Number(e.target.value))}
-            className="mt-10 h-11 w-full max-w-md cursor-pointer accent-amber"
+            className="mt-10 h-11 w-full max-w-md cursor-pointer accent-brass"
           />
-          <p className="mt-4 text-display-xl font-black tabular-nums text-amber" aria-live="polite">
+          <p className="mt-4 text-display-xl font-black tabular-nums text-brass" aria-live="polite">
             £{monthly.toLocaleString('en-GB')}
           </p>
           <output htmlFor="deals" className="mt-1 block text-lg font-bold text-white">
@@ -496,7 +496,7 @@ export default function CareersClient() {
       </section>
 
       {/* The honest bit: this is the real filter, and it costs nothing. */}
-      <section id="before-you-apply" className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="honest-heading">
+      <section id="before-you-apply" className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="honest-heading">
         <div className="mx-auto max-w-3xl">
           <h2 id="honest-heading" className="text-display-lg font-black text-ink">Before you apply</h2>
           <p className="mt-5 text-lg leading-relaxed text-ink">

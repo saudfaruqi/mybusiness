@@ -65,7 +65,7 @@ export default function BinsHub() {
       </header>
 
       {/* Big-number size picker */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="bins-pick-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="bins-pick-heading">
         <div className="mx-auto max-w-site">
           <Reveal>
             <h2 id="bins-pick-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
@@ -89,7 +89,7 @@ export default function BinsHub() {
       </section>
 
       {/* Comparison table on paper */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="bins-table-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="bins-table-heading">
         <div className="mx-auto max-w-site">
           <Reveal>
             <h2 id="bins-table-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">

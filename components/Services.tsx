@@ -29,7 +29,7 @@ function Slot({ p }: { p: Photo }) {
   )
 }
 
-const svc = 'group font-black text-ink underline decoration-amber decoration-[0.08em] underline-offset-[0.14em] hover:text-brand'
+const svc = 'group font-black text-ink underline decoration-brand decoration-[0.08em] underline-offset-[0.14em] hover:text-brand'
 
 const tools = [
   { name: 'Live business energy prices', href: '/energy/instant-quote/' },
@@ -40,13 +40,13 @@ const tools = [
 
 export default function Services() {
   return (
-    <section className="bg-white px-5 py-20 sm:px-8 lg:py-32" aria-labelledby="services-heading">
+    <section className="bg-white px-5 py-14 sm:py-20 sm:px-8 lg:py-32" aria-labelledby="services-heading">
       <h2 id="services-heading" className="sr-only">What we compare</h2>
       <div className="mx-auto max-w-site">
         <Reveal>
           <p className="max-w-[46ch] text-[clamp(1.4rem,2.5vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
             We compare{' '}
-            <Link href="/energy/" className={svc}>business energy<Slot p={PHOTOS['swan-lane-mill']} /></Link>{' '}
+            <Link href="/energy/" className={svc}>business energy<Slot p={PHOTOS['trafford-park-shops']} /></Link>{' '}
             for mills and workshops,{' '}
             <Link href="/insurance/" className={svc}>insurance<Slot p={PHOTOS['man-and-scythe-churchgate']} /></Link>{' '}
             for pubs and shops,{' '}

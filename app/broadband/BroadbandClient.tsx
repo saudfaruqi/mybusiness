@@ -228,7 +228,7 @@ export default function BroadbandPage() {
     <main className="min-h-svh overflow-hidden bg-white">
       {/* Hero */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="bb-hero-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-20 lg:py-28">
           <h1 id="bb-hero-heading" className="text-[2.1rem] leading-[1.05] tracking-tight font-black text-white sm:text-display-xl">
             Compare Business Broadband <span className="whitespace-nowrap">&amp; Leased Lines</span>
           </h1>
@@ -251,7 +251,7 @@ export default function BroadbandPage() {
             <p className="mt-3 leading-relaxed text-white">
               It depends on what an hour of downtime costs you. The calculator works out both sides over a 36-month term.
             </p>
-            <Link href="/broadband/leased-line-cost-calculator/" className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-bold text-amber hover:text-white">
+            <Link href="/broadband/leased-line-cost-calculator/" className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-bold text-brass hover:text-white">
               Work it out <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -262,7 +262,7 @@ export default function BroadbandPage() {
       <PlaceBand photo="deansgate-bolton" />
 
       {/* Why: heading left, a plain two-by-two of points right */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="bb-why-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="bb-why-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[42%_1fr] lg:gap-0">
           <h2 id="bb-why-heading" className="text-display-lg font-black text-ink lg:pr-12">
             What we compare for you
@@ -279,7 +279,7 @@ export default function BroadbandPage() {
       </section>
 
       {/* Indicative pricing as a real comparison table */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="bb-pricing-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="bb-pricing-heading">
         <div className="mx-auto max-w-site">
           <div className="max-w-2xl">
             <h2 id="bb-pricing-heading" className="text-display-lg font-black text-ink">
@@ -372,7 +372,7 @@ export default function BroadbandPage() {
       </section>
 
       {/* Guide */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="bb-guide-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="bb-guide-heading">
         <div className="mx-auto max-w-site">
           <h2 id="bb-guide-heading" className="max-w-3xl text-display-md font-black text-ink">
             Understanding business broadband
@@ -404,7 +404,7 @@ export default function BroadbandPage() {
       </section>
 
       {/* FAQ: every answer open, question left, answer right (as on the homepage) */}
-      <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="bb-faq-heading">
+      <section className="bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="bb-faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="bb-faq-heading" className="text-display-lg font-black text-ink">Broadband questions, answered</h2>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">
@@ -423,7 +423,7 @@ export default function BroadbandPage() {
       </section>
 
       {/* Other services: a plain list in large type */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="more-costs-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="more-costs-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
           <h2 id="more-costs-heading" className="text-display-lg font-black text-ink lg:pr-12">More of your business costs</h2>
           <Reveal stagger as="ul" className="grid gap-10">
@@ -441,7 +441,7 @@ export default function BroadbandPage() {
 
 
       {/* Quote form */}
-      <section id="broadband-quote" className="bg-ink px-5 sm:px-8 py-20 lg:py-28 text-white scroll-mt-20" aria-labelledby="bb-quote-heading">
+      <section id="broadband-quote" className="bg-ink px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white scroll-mt-20" aria-labelledby="bb-quote-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <h2 id="bb-quote-heading" className="text-display-lg font-black">Get your free broadband quote</h2>
@@ -450,7 +450,7 @@ export default function BroadbandPage() {
             </p>
             <p className="mt-8 text-white">
               Rather talk now?{' '}
-              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-amber underline-offset-4 hover:underline">{SITE.phone}</a>
+              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-brass underline-offset-4 hover:underline">{SITE.phone}</a>
             </p>
           </div>
 
@@ -576,7 +576,7 @@ export default function BroadbandPage() {
               </div>
 
               {sendError && (
-                <p role="alert" className="mt-4 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
+                <p role="alert" className="mt-4 rounded-xl bg-brass-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
               )}
 
               <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base">

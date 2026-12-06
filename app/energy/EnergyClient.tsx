@@ -31,7 +31,7 @@ import {
 } from '../lib/validation'
 import { ENERGY_FAQS } from '../lib/faqs'
 import { SITE } from '../lib/site'
-import PlaceBand from '../../components/ui/PlaceBand'
+import PanoramaStrip from '../../components/ui/PanoramaStrip'
 import Reveal from '../../components/ui/Reveal'
 
 const tabs = [
@@ -215,7 +215,7 @@ export default function EnergyPage() {
     <main className="min-h-svh overflow-hidden bg-white">
       {/* Hero */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="energy-hero-heading">
-        <div className="mx-auto grid max-w-site items-end gap-12 px-5 sm:px-8 py-16 sm:py-20 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:py-28">
+        <div className="mx-auto grid max-w-site items-end gap-12 px-5 sm:px-8 py-12 sm:py-20 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:py-28">
           <div>
             <h1 id="energy-hero-heading" className="text-display-xl font-black text-cream">
               Compare Business<br />Energy Rates
@@ -243,7 +243,7 @@ export default function EnergyPage() {
                 <li key={l.href}>
                   <Link href={l.href} className="group flex min-h-[48px] items-center justify-between gap-3 rounded-2xl px-3 py-3 -mx-3 font-semibold text-white hover:bg-white/10">
                     {l.text}
-                    <ArrowRight size={17} aria-hidden="true" className="shrink-0 text-amber transition-transform group-hover:translate-x-1" />
+                    <ArrowRight size={17} aria-hidden="true" className="shrink-0 text-brass transition-transform group-hover:translate-x-1" />
                   </Link>
                 </li>
               ))}
@@ -252,10 +252,10 @@ export default function EnergyPage() {
         </div>
       </section>
 
-      <PlaceBand photo="swan-lane-mill" />
+      <PanoramaStrip photo="rivington-pike" />
 
       {/* What we compare: real tabs, one large panel */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="compare-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="compare-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <h2 id="compare-heading" className="text-display-lg font-black text-ink">What we compare</h2>
@@ -291,7 +291,7 @@ export default function EnergyPage() {
       </section>
 
       {/* How switching works: an ordered list, position shows the order */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="switch-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="switch-heading">
         <div className="mx-auto max-w-site">
           <h2 id="switch-heading" className="max-w-2xl text-display-lg font-black text-ink">How switching works</h2>
           <Reveal stagger as="ol" className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -309,7 +309,7 @@ export default function EnergyPage() {
       </section>
 
       {/* Guide: long-form, two-column reading layout */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="guide-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="guide-heading">
         <div className="mx-auto max-w-site">
           <h2 id="guide-heading" className="max-w-3xl text-display-md font-black text-ink">
             Understanding business energy contracts
@@ -338,7 +338,7 @@ export default function EnergyPage() {
       </section>
 
       {/* FAQ: every answer open, question left, answer right (as on the homepage) */}
-      <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="energy-faq-heading">
+      <section className="bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="energy-faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="energy-faq-heading" className="text-display-lg font-black text-ink">Energy questions, answered</h2>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">
@@ -357,7 +357,7 @@ export default function EnergyPage() {
       </section>
 
       {/* Other services: a plain list in large type */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="more-costs-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="more-costs-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
           <h2 id="more-costs-heading" className="text-display-lg font-black text-ink lg:pr-12">More of your business costs</h2>
           <Reveal stagger as="ul" className="grid gap-10">
@@ -374,7 +374,7 @@ export default function EnergyPage() {
       </section>
 
       {/* Quote form */}
-      <section id="energy-quote" className="bg-ink px-5 sm:px-8 py-20 lg:py-28 text-white scroll-mt-20" aria-labelledby="energy-quote-heading">
+      <section id="energy-quote" className="bg-ink px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white scroll-mt-20" aria-labelledby="energy-quote-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <h2 id="energy-quote-heading" className="text-display-lg font-black">Get your free energy quote</h2>
@@ -383,7 +383,7 @@ export default function EnergyPage() {
             </p>
             <p className="mt-8 text-white">
               Rather talk now?{' '}
-              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-amber underline-offset-4 hover:underline">{SITE.phone}</a>
+              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-brass underline-offset-4 hover:underline">{SITE.phone}</a>
             </p>
           </div>
 
@@ -489,7 +489,7 @@ export default function EnergyPage() {
               </div>
 
               {sendError && (
-                <p role="alert" className="mt-4 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
+                <p role="alert" className="mt-4 rounded-xl bg-brass-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
               )}
 
               <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base">

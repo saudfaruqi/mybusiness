@@ -91,7 +91,7 @@ export default function TradesHub() {
         </div>
       </header>
 
-      <section id="trade-list" className="scroll-mt-24 px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="trade-list-heading">
+      <section id="trade-list" className="scroll-mt-24 px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="trade-list-heading">
         <div className="mx-auto max-w-site">
           <h2 id="trade-list-heading" className="text-display-lg font-black text-ink">
             Choose your trade
@@ -115,14 +115,14 @@ export default function TradesHub() {
         </div>
       </section>
 
-      <section className="bg-ink px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="not-listed-heading">
+      <section className="bg-ink px-5 sm:px-8 py-14 sm:py-20 lg:py-24 text-white" aria-labelledby="not-listed-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-20">
           <div className="max-w-2xl">
             <h2 id="not-listed-heading" className="text-display-lg font-black">Not listed?</h2>
             <p className="mt-5 text-lg leading-relaxed text-white">
               We broker for every trade, not just the ones with a page. Start with{' '}
-              <Link href="/services/" className="font-semibold text-white underline underline-offset-4 hover:text-amber">all our comparison services</Link>{' '}
-              or <Link href="/contact/" className="font-semibold text-white underline underline-offset-4 hover:text-amber">tell us what you run</Link>{' '}
+              <Link href="/services/" className="font-semibold text-white underline underline-offset-4 hover:text-brass">all our comparison services</Link>{' '}
+              or <Link href="/contact/" className="font-semibold text-white underline underline-offset-4 hover:text-brass">tell us what you run</Link>{' '}
               and we will benchmark whatever you are paying now.
             </p>
           </div>

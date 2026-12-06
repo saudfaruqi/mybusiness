@@ -108,7 +108,7 @@ export default async function BinPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="suits-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="suits-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <h2 id="suits-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
@@ -137,7 +137,7 @@ export default async function BinPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="bin-faq-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="bin-faq-heading">
         <div className="mx-auto max-w-3xl">
           <h2 id="bin-faq-heading" className="text-[1.6rem] leading-tight font-black text-ink sm:text-display-md">
             {bin.name}: frequently asked questions

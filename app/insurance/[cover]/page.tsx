@@ -129,7 +129,7 @@ export default async function CoverPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section className="bg-white px-5 sm:px-8 py-16 lg:py-24">
+      <section className="bg-white px-5 sm:px-8 py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[42rem]">
           <PostBody blocks={cover.intro} />
           <PostBody blocks={cover.body} />
@@ -138,7 +138,7 @@ export default async function CoverPage({ params }: { params: Params }) {
 
       {/* FAQs, visible and matching the FAQPage schema above. All open,
           question left, answer right, as on the homepage. */}
-      <section id="cover-faqs" className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="cover-faq-heading">
+      <section id="cover-faqs" className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="cover-faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="cover-faq-heading" className="text-[1.6rem] leading-tight font-black text-ink sm:text-display-md">
             {cover.name} FAQs
@@ -155,7 +155,7 @@ export default async function CoverPage({ params }: { params: Params }) {
       </section>
 
       {/* Sibling covers */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="siblings-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="siblings-heading">
         <div className="mx-auto max-w-site">
           <h2 id="siblings-heading" className="text-[1.6rem] leading-tight font-black text-ink sm:text-display-md">
             Cover usually bought alongside this

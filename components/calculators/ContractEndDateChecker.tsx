@@ -90,8 +90,8 @@ export default function ContractEndDateChecker() {
       title: 'Your contract has already ended',
     },
     urgent: {
-      cls: 'bg-amber-soft',
-      tile: 'bg-amber text-ink',
+      cls: 'bg-brass-soft',
+      tile: 'bg-brand-deep text-white',
       icon: <Clock size={18} aria-hidden="true" />,
       title: 'Your notice deadline has passed',
     },
@@ -240,7 +240,7 @@ export default function ContractEndDateChecker() {
                   <p className="text-sm font-semibold text-white/75">
                     What lapsing onto deemed rates would cost you
                   </p>
-                  <p className="mt-2 text-display-md font-black text-amber">
+                  <p className="mt-2 text-display-md font-black text-brass">
                     {gbp(r.exposure)} <span className="text-base font-bold text-white">a year</span>
                   </p>
                   <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-white/20 pt-5 text-sm">

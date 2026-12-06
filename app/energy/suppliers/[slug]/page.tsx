@@ -105,7 +105,7 @@ export default async function SupplierPage({ params }: { params: Params }) {
       </header>
 
       {/* Who they suit: large type, white */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="suits-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="suits-heading">
         <div className="mx-auto max-w-site">
           <h2 id="suits-heading" className="max-w-3xl text-display-lg font-black text-ink">Who {supplier.name} suits</h2>
           <p className="mt-8 max-w-[65ch] text-xl leading-[1.75] text-ink sm:text-[1.375rem]">{supplier.suits}</p>
@@ -113,7 +113,7 @@ export default async function SupplierPage({ params }: { params: Params }) {
       </section>
 
       {/* Contract mechanics: split on paper */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="mechanics-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="mechanics-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <h2 id="mechanics-heading" className="text-display-md font-black text-ink lg:sticky lg:top-28 lg:self-start">
             Contract mechanics worth knowing
@@ -129,7 +129,7 @@ export default async function SupplierPage({ params }: { params: Params }) {
 
       {/* Good fit trades: brand field */}
       {fitTrades.length > 0 && (
-        <section className="bg-brand px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="fit-heading">
+        <section className="photo-band photo-interchange px-5 sm:px-8 py-14 sm:py-20 lg:py-24 text-white" aria-labelledby="fit-heading">
           <div className="mx-auto max-w-site">
             <h2 id="fit-heading" className="text-display-md font-black">Commonly a good fit for</h2>
             <Reveal stagger as="ul" className="mt-10 grid gap-3 md:grid-cols-3">
@@ -150,7 +150,7 @@ export default async function SupplierPage({ params }: { params: Params }) {
       )}
 
       {/* FAQ: matches the FAQPage schema above */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="supplier-faq-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="supplier-faq-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="supplier-faq-heading" className="text-display-md font-black text-ink">

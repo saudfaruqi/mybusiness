@@ -119,10 +119,10 @@ export default async function LocationPage({ params }: { params: Params }) {
 
       {/* A real photograph of Bolton, shown only on the Bolton page: other
           towns must never show a Bolton photo as if it were their own. */}
-      {loc.slug === 'bolton' && <PlaceBand photo="man-and-scythe-churchgate" />}
+      {loc.slug === 'bolton' && <PlaceBand photo="bolton-outdoor-market" />}
 
       {/* The local detail, given room */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="local-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="local-heading">
         <div className="mx-auto max-w-site">
           <h2 id="local-heading" className="max-w-4xl text-display-lg font-black text-ink">
             Working with {loc.name} businesses
@@ -139,7 +139,7 @@ export default async function LocationPage({ params }: { params: Params }) {
       </section>
 
       {/* Regional networks: full-width brand field */}
-      <section className="bg-brand px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="networks-heading">
+      <section className="photo-band photo-townhall px-5 sm:px-8 py-14 sm:py-20 lg:py-24 text-white" aria-labelledby="networks-heading">
         <div className="mx-auto max-w-site">
           <div className="max-w-2xl">
             <h2 id="networks-heading" className="text-display-md font-black">The local networks behind your bill</h2>
@@ -170,7 +170,7 @@ export default async function LocationPage({ params }: { params: Params }) {
 
       {/* Key trades as linked tiles */}
       {trades.length > 0 && (
-        <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="trades-heading">
+        <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="trades-heading">
           <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
               <h2 id="trades-heading" className="text-display-md font-black text-ink">Common trades in {loc.name}</h2>
@@ -203,7 +203,7 @@ export default async function LocationPage({ params }: { params: Params }) {
       )}
 
       {/* FAQ: matches the FAQPage schema above */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="loc-faq-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="loc-faq-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="loc-faq-heading" className="text-display-md font-black text-ink">

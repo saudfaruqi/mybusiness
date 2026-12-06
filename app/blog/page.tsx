@@ -102,17 +102,17 @@ export default function BlogIndexPage() {
 
       {/* Featured: full-width ink field */}
       {featured && (
-        <section className="bg-ink px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="featured-heading">
+        <section className="bg-ink px-5 sm:px-8 py-14 sm:py-20 lg:py-24 text-white" aria-labelledby="featured-heading">
           <Reveal className="mx-auto grid max-w-site gap-10 lg:grid-cols-[1.5fr_0.5fr] lg:items-end">
             <div>
               <h2 id="featured-heading" className="text-display-md font-black">
-                <Link href={`/blog/${featured.slug}/`} className="hover:text-amber transition-colors">
+                <Link href={`/blog/${featured.slug}/`} className="hover:text-brass transition-colors">
                   {/* Short title keeps the heading to two lines; the full title is the guide's H1. */}
                   {featured.seoTitle ?? featured.title}
                 </Link>
               </h2>
               <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-white">{featured.description}</p>
-              <p className="mt-4 font-semibold text-amber">
+              <p className="mt-4 font-semibold text-brass">
                 Featured guide in {getCategory(featured.category)?.name}
               </p>
             </div>
@@ -129,7 +129,7 @@ export default function BlogIndexPage() {
       )}
 
       {/* The rest */}
-      <section className="px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="all-guides-heading">
+      <section className="px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="all-guides-heading">
         <div className="mx-auto max-w-site">
           <h2 id="all-guides-heading" className="text-display-md font-black text-ink">All guides</h2>
           {rest.length > 0 ? (

@@ -235,10 +235,10 @@ function buildEmailHtml(l: Record<string, string>) {
 <body style="margin:0;padding:0;background:#F5F5F2;font-family:sans-serif">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F2;padding:32px 16px">
     <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;border-top:4px solid #FFB547">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;border-top:4px solid #0057C2">
         <tr style="background:#0057C2">
           <td style="padding:24px 32px">
-            <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#FFB547">New lead</p>
+            <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0057C2">New lead</p>
             <h1 style="margin:4px 0 0;font-size:22px;font-weight:900;color:#fff">mybusinessdeals</h1>
           </td>
         </tr>

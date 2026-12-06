@@ -241,7 +241,7 @@ export default function ExitIntentPopup() {
             </div>
 
             {failed && (
-              <p role="alert" className="mb-4 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">
+              <p role="alert" className="mb-4 rounded-xl bg-brass-soft px-4 py-3 text-sm font-semibold text-ink">
                 Something went wrong. Please call us on {SITE.phone}.
               </p>
             )}

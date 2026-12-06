@@ -78,7 +78,7 @@ export default function LocationsHub() {
         {counties.map((c, idx) => (
           <section
             key={c.county}
-            className={`${idx % 2 ? 'bg-white' : 'bg-paper'} px-5 sm:px-8 py-16 lg:py-24`}
+            className={`${idx % 2 ? 'bg-white' : 'bg-paper'} px-5 sm:px-8 py-12 sm:py-16 lg:py-24`}
             aria-labelledby={`county-${idx}`}
           >
             <div className="mx-auto grid max-w-site gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">

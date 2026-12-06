@@ -194,7 +194,7 @@ export default function InsurancePage() {
     <main className="min-h-svh bg-white">
       {/* Hero */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="ins-hero-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-24 lg:py-32">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-24 lg:py-32">
           <h1 id="ins-hero-heading" className="max-w-4xl text-[2.1rem] leading-[1.05] tracking-tight font-black sm:text-display-xl">
             Compare Business Insurance Quotes
           </h1>
@@ -216,7 +216,7 @@ export default function InsurancePage() {
       <PlaceBand photo="man-and-scythe-churchgate" />
 
       {/* Cover types: each one pre-fills the quote form */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="covers-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="covers-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="covers-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
@@ -254,7 +254,7 @@ export default function InsurancePage() {
         These are real links, from the hub, to every cover page, driven by
         lib/covers.ts so the list can never drift out of sync with the routes.
       */}
-      <section id="covers-index" className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="covers-index-heading">
+      <section id="covers-index" className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="covers-index-heading">
         <div className="mx-auto max-w-site">
           <h2 id="covers-index-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
             Every cover, explained
@@ -279,7 +279,7 @@ export default function InsurancePage() {
       </section>
 
       {/* Business type picker, on a full-width brand field */}
-      <section className="bg-brand px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="not-sure-heading">
+      <section className="photo-band photo-octagon px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white" aria-labelledby="not-sure-heading">
         <div className="mx-auto max-w-site text-center">
           <h2 id="not-sure-heading" className="text-[1.75rem] leading-tight font-black sm:text-display-lg">
             Not sure what you need?
@@ -297,7 +297,7 @@ export default function InsurancePage() {
                     aria-pressed={on}
                     onClick={() => setForm(f => ({ ...f, businessType: on ? '' : label }))}
                     className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-3 text-[15px] font-bold transition-colors ${
-                      on ? 'bg-amber text-ink' : 'bg-brand-dark text-white hover:bg-brand-deep'
+                      on ? 'bg-brass text-ink' : 'bg-brand-dark text-white hover:bg-brand-deep'
                     }`}
                   >
                     {on && <Check size={16} strokeWidth={3} aria-hidden="true" />}
@@ -314,7 +314,7 @@ export default function InsurancePage() {
       </section>
 
       {/* Guide */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="guide-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="guide-heading">
         <div className="mx-auto max-w-site">
           <h2 id="guide-heading" className="max-w-3xl text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
             Understanding business insurance
@@ -347,7 +347,7 @@ export default function InsurancePage() {
 
       {/* FAQs: visible content that the FAQPage schema describes. All open,
           question left, answer right, as on the homepage. */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="ins-faq-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="ins-faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="ins-faq-heading" className="text-display-lg font-black text-ink">Insurance questions, answered</h2>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">
@@ -366,7 +366,7 @@ export default function InsurancePage() {
       </section>
 
       {/* Other services: a plain list in large type */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="more-costs-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="more-costs-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
           <h2 id="more-costs-heading" className="text-display-lg font-black text-ink lg:pr-12">More of your business costs</h2>
           <Reveal stagger as="ul" className="grid gap-10">
@@ -386,7 +386,7 @@ export default function InsurancePage() {
       <section
         id="insurance-quote"
         ref={formSectionRef}
-        className="bg-ink px-5 sm:px-8 py-20 lg:py-28 text-white scroll-mt-20"
+        className="bg-ink px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white scroll-mt-20"
         aria-labelledby="ins-form-heading"
       >
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
@@ -399,7 +399,7 @@ export default function InsurancePage() {
             </p>
             <p className="mt-10 text-white">
               Rather talk now?{' '}
-              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-amber underline-offset-4 hover:underline">
+              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-brass underline-offset-4 hover:underline">
                 {SITE.phone}
               </a>
             </p>
@@ -510,7 +510,7 @@ export default function InsurancePage() {
               </div>
 
               {submitError && (
-                <p role="alert" className="mt-4 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">{submitError}</p>
+                <p role="alert" className="mt-4 rounded-xl bg-brass-soft px-4 py-3 text-sm font-semibold text-ink">{submitError}</p>
               )}
 
               <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base">

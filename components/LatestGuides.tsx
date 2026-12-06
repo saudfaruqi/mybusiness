@@ -22,7 +22,7 @@ export default function LatestGuides() {
   const posts = getAllPosts().slice(0, 4)
 
   return (
-    <section className="bg-white px-5 py-20 sm:px-8 lg:py-32" aria-labelledby="guides-heading">
+    <section className="bg-white px-5 py-14 sm:py-20 sm:px-8 lg:py-32" aria-labelledby="guides-heading">
       <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
         <div className="lg:pr-12">
           <h2 id="guides-heading" className="text-display-lg font-black text-ink">

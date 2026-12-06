@@ -108,7 +108,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="px-5 sm:px-8 py-20 lg:py-28" aria-label={`${cat.name} guides`}>
+      <section className="px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-label={`${cat.name} guides`}>
         <div className="mx-auto max-w-site">
           <Reveal stagger step={60} className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {posts.map((post) => (
@@ -130,7 +130,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
       </section>
 
       {/* Other categories: split, a plain list with each category's own description */}
-      <nav aria-labelledby="other-categories-heading" className="bg-white px-5 sm:px-8 py-20 lg:py-24">
+      <nav aria-labelledby="other-categories-heading" className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-16">
           <Reveal>
             <h2 id="other-categories-heading" className="text-display-md font-black text-ink">More guide topics</h2>

@@ -167,7 +167,7 @@ export default function CookieConsent() {
           </span>{' '}
           We use Google Analytics only to see which pages help businesses most, with advertising
           features switched off. {gpc && off ? 'Your browser’s privacy signal has turned it off. ' : ''}
-          <Link href="/privacy/" className="font-semibold text-amber underline underline-offset-2 hover:text-white">
+          <Link href="/privacy/" className="font-semibold text-brass underline underline-offset-2 hover:text-white">
             Privacy policy
           </Link>
         </p>

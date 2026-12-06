@@ -28,7 +28,7 @@ export default function RelatedLinks({
   if (!links.length) return null
 
   return (
-    <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="related-links-heading">
+    <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="related-links-heading">
       <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="related-links-heading" className="text-display-lg font-black text-ink">{heading}</h2>

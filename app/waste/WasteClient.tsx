@@ -208,7 +208,7 @@ export default function WastePage() {
     <main className="min-h-svh bg-white">
       {/* Hero */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="waste-hero-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-24 lg:py-32">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-24 lg:py-32">
           <h1 id="waste-hero-heading" className="max-w-5xl text-[1.8rem] leading-[1.05] tracking-tight font-black sm:text-display-xl">
             Compare Commercial Waste Collection Prices
           </h1>
@@ -231,7 +231,7 @@ export default function WastePage() {
       <PlaceBand photo="bolton-market-hall" />
 
       {/* Waste types: heading left, list right */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="waste-types-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="waste-types-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <h2 id="waste-types-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg lg:sticky lg:top-28 lg:self-start">
             What do you need collected?
@@ -258,7 +258,7 @@ export default function WastePage() {
       </section>
 
       {/* Schedules: three big words on paper */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="schedules-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="schedules-heading">
         <div className="mx-auto max-w-site">
           <h2 id="schedules-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
             Collections on your schedule
@@ -285,7 +285,7 @@ export default function WastePage() {
       </section>
 
       {/* Guide */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="waste-guide-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="waste-guide-heading">
         <div className="mx-auto max-w-site">
           <h2 id="waste-guide-heading" className="max-w-3xl text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
             Commercial waste contracts explained
@@ -302,7 +302,7 @@ export default function WastePage() {
       </section>
 
       {/* How much does it cost? (answer-first), full-width brand field */}
-      <section className="bg-brand px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="waste-cost-heading">
+      <section className="photo-band photo-trafford px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white" aria-labelledby="waste-cost-heading">
         <div className="mx-auto max-w-site">
           <h2 id="waste-cost-heading" className="max-w-4xl text-[1.75rem] leading-tight font-black sm:text-display-lg">
             What commercial waste collection costs
@@ -382,7 +382,7 @@ export default function WastePage() {
 
       {/* FAQs: visible content that the FAQPage schema describes. All open,
           question left, answer right, as on the homepage. */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="waste-faq-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="waste-faq-heading">
         <div className="mx-auto max-w-site">
           <h2 id="waste-faq-heading" className="text-display-lg font-black text-ink">Waste questions, answered</h2>
           <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink">
@@ -401,7 +401,7 @@ export default function WastePage() {
       </section>
 
       {/* Other services: a plain list in large type */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="more-costs-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="more-costs-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
           <h2 id="more-costs-heading" className="text-display-lg font-black text-ink lg:pr-12">More of your business costs</h2>
           <Reveal stagger as="ul" className="grid gap-10">
@@ -422,7 +422,7 @@ export default function WastePage() {
       <section
         id="quoteform"
         ref={formSectionRef}
-        className="bg-ink px-5 sm:px-8 py-20 lg:py-28 text-white scroll-mt-20"
+        className="bg-ink px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white scroll-mt-20"
         aria-labelledby="waste-form-heading"
       >
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
@@ -436,7 +436,7 @@ export default function WastePage() {
             </p>
             <p className="mt-10 text-white">
               Rather talk now?{' '}
-              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-amber underline-offset-4 hover:underline">
+              <a href={`tel:${SITE.phoneE164}`} className="font-bold text-brass underline-offset-4 hover:underline">
                 {SITE.phone}
               </a>
             </p>
@@ -538,7 +538,7 @@ export default function WastePage() {
               </div>
 
               {submitError && (
-                <p role="alert" className="mt-4 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">{submitError}</p>
+                <p role="alert" className="mt-4 rounded-xl bg-brass-soft px-4 py-3 text-sm font-semibold text-ink">{submitError}</p>
               )}
 
               <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base">

@@ -1,6 +1,9 @@
-// Design tokens. The palette is the existing brand palette, given names so
-// pages stop hard-coding hex values. Do not add new hues here without a
-// brand decision: the colour theme is fixed (confirmed 6 Nov 2026).
+// Design tokens. The palette is the brand palette, given names so pages stop
+// hard-coding hex values. Do not add new hues here without a brand decision.
+// Brand colours (7 Dec 2026): two colours, blue and cream. "brass" is the cream accent used on blue;
+// on white, accents and buttons use the deep navy (brand-deep). The old
+// bright amber/yellow was retired as too promotional for an advisory broker;
+// brass is the one accent for buttons, highlights and underlines.
 module.exports = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx}",
@@ -16,10 +19,10 @@ module.exports = {
           light: "#2A80E8",
           soft: "#E0ECFB",
         },
-        amber: {
-          DEFAULT: "#FFB547",
-          dark: "#E8A030",
-          soft: "#FFF4E0",
+        brass: {
+          DEFAULT: "#F0EDD5",
+          dark: "#FFFFFF",
+          soft: "#F6F3E6",
         },
         ink: {
           DEFAULT: "#1A1A2E",
@@ -27,6 +30,8 @@ module.exports = {
           subtle: "#6B6B7B",
         },
         cream: "#F0EDD5",
+        // Warm off-white for light sections, so pages are not blue on blue.
+        sand: "#F6F2E8",
         paper: "#F5F5F2",
         line: "#E5E5E0",
         energy: { DEFAULT: "#00805C", soft: "#ECFDF5" },
@@ -37,9 +42,9 @@ module.exports = {
       },
       fontSize: {
         // Fluid display sizes: one class scales from phone to desktop.
-        "display-xl": ["clamp(2.5rem, 5.5vw + 0.5rem, 4.75rem)", { lineHeight: "1.02", letterSpacing: "-0.035em" }],
-        "display-lg": ["clamp(2rem, 3.6vw + 0.5rem, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
-        "display-md": ["clamp(1.6rem, 2.2vw + 0.6rem, 2.5rem)", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
+        "display-xl": ["clamp(2.1rem, 5.5vw + 0.5rem, 4.75rem)", { lineHeight: "1.02", letterSpacing: "-0.035em" }],
+        "display-lg": ["clamp(1.75rem, 3.6vw + 0.5rem, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
+        "display-md": ["clamp(1.4rem, 2.2vw + 0.6rem, 2.5rem)", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
       },
       borderRadius: {
         "4xl": "2rem",

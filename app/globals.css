@@ -33,7 +33,7 @@
   }
 
   ::selection {
-    background: #ffb547;
+    background: #F0EDD5;
     color: #1a1a2e;
   }
 
@@ -71,8 +71,38 @@
       active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none;
   }
   .btn-primary {
-    @apply btn bg-amber text-ink hover:bg-amber-dark;
+    @apply btn bg-brand-deep text-cream hover:bg-brand-dark;
   }
+  /* On blue sections the primary button turns cream, so it stands out. */
+  :is(.bg-brand, .bg-brand-dark, .bg-brand-deep, .photo-band) .btn-primary {
+    @apply bg-cream text-brand-deep hover:bg-white;
+  }
+  /* Mid-page bands: a real Bolton photograph under a deep-navy wash, so long
+     pages are not flat blue block after flat blue block. Heroes and the
+     footer stay solid brand blue. */
+  /* ...but inside a white card on a blue section it goes back to navy. */
+  :is(.bg-brand, .bg-brand-dark, .bg-brand-deep, .photo-band) :is([class~="bg-white"]) .btn-primary {
+    background-color: #00214D;
+    color: #F0EDD5;
+  }
+  :is(.bg-brand, .bg-brand-dark, .bg-brand-deep, .photo-band) :is([class~="bg-white"]) .btn-primary:hover {
+    background-color: #003E8A;
+  }
+  .photo-band {
+    background-color: #00214D;
+    background-size: cover;
+    background-position: center;
+    background-image: linear-gradient(rgba(4, 22, 48, 0.78), rgba(4, 18, 40, 0.88)), var(--band-photo);
+  }
+  .photo-townhall { --band-photo: url(/images/local/bolton-town-hall-1400.webp); }
+  .photo-market { --band-photo: url(/images/local/bolton-market-hall-1400.webp); }
+  .photo-deansgate { --band-photo: url(/images/local/deansgate-bolton-1400.webp); }
+  .photo-churchgate { --band-photo: url(/images/local/man-and-scythe-churchgate-1400.webp); }
+  .photo-mill { --band-photo: url(/images/local/swan-lane-mill-1400.webp); }
+  .photo-interchange { --band-photo: url(/images/local/bolton-interchange-1400.webp); }
+  .photo-octagon { --band-photo: url(/images/local/octagon-theatre-1400.webp); }
+  .photo-trafford { --band-photo: url(/images/local/trafford-park-shops-1400.webp); }
+  .photo-marketplace { --band-photo: url(/images/local/market-place-bolton-1400.webp); }
   .btn-blue {
     @apply btn bg-brand text-white hover:bg-brand-dark;
   }
@@ -129,4 +159,13 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Phones: one step smaller for lead and body copy set at text-lg / text-xl,
+   so long pages read at a phone size without editing every component. The
+   sm: variants still take over from 640px. */
+@media (max-width: 639px) {
+  .text-lg { font-size: 1.0625rem; line-height: 1.6rem; }
+  .text-xl { font-size: 1.125rem; line-height: 1.7rem; }
+  .text-2xl { font-size: 1.3rem; line-height: 1.75rem; }
 }

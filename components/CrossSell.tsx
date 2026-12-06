@@ -51,7 +51,7 @@ export default function CrossSell({ exclude }: { exclude: string }) {
   const items = ALL_SERVICES.filter((s) => s.href !== norm(exclude))
 
   return (
-    <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="cross-sell-heading">
+    <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="cross-sell-heading">
       <div className="mx-auto max-w-site">
         <h2 id="cross-sell-heading" className="max-w-2xl text-display-lg font-black text-ink">
           More of your business costs

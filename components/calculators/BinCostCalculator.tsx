@@ -215,7 +215,7 @@ export default function BinCostCalculator() {
 
         {result.verdict === 'over' && result.potentialHigh > 0 && (
           <div className="mt-6 rounded-2xl bg-brand-deep p-5">
-            <p className="text-2xl font-black tabular-nums text-amber">
+            <p className="text-2xl font-black tabular-nums text-brass">
               {result.usingOwnPrice
                 ? gbp(result.potentialLow)
                 : `${gbp(result.potentialLow)} – ${gbp(result.potentialHigh)}`}{' '}
@@ -231,7 +231,7 @@ export default function BinCostCalculator() {
       {/* Verdict */}
       <div
         className={`mt-4 rounded-3xl p-6 ${
-          result.verdict === 'good' ? 'bg-energy-soft' : 'bg-amber-soft'
+          result.verdict === 'good' ? 'bg-energy-soft' : 'bg-brass-soft'
         }`}
       >
         <p className="flex items-center gap-2 text-lg font-black text-ink">

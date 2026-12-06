@@ -144,10 +144,10 @@ export default function Page() {
           </div>
         </section>
 
-        <PlaceBand photo="bolton-town-hall" />
+        <PlaceBand photo="market-place-bolton" />
 
         {/* Services: one wide row each, text only, separated by space */}
-        <section id="services-hub" className="bg-white px-5 sm:px-8 py-20 lg:py-28 scroll-mt-20" aria-labelledby="services-hub-heading">
+        <section id="services-hub" className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28 scroll-mt-20" aria-labelledby="services-hub-heading">
           <div className="mx-auto max-w-site">
             <h2 id="services-hub-heading" className="max-w-3xl text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
               Four business costs, one place to compare them
@@ -183,7 +183,7 @@ export default function Page() {
         </section>
 
         {/* Why one broker: full-width brand field, three columns of text */}
-        <section className="bg-brand px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="why-one-heading">
+        <section className="photo-band photo-interchange px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white" aria-labelledby="why-one-heading">
           <div className="mx-auto max-w-site">
             <h2 id="why-one-heading" className="max-w-3xl text-[1.75rem] leading-tight font-black sm:text-display-lg">
               Why use one broker for everything
@@ -200,7 +200,7 @@ export default function Page() {
         </section>
 
         {/* How it works: heading left, ordered list right */}
-        <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="how-heading">
+        <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="how-heading">
           <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <h2 id="how-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
               How it works
@@ -220,7 +220,7 @@ export default function Page() {
             posts. This is the site's #2 authority page (after the homepage)
             and previously linked to nothing outside the four service pages
             themselves — nothing routed its authority into /blog at all. */}
-        <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="guides-heading">
+        <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="guides-heading">
           <div className="mx-auto max-w-site">
             <h2 id="guides-heading" className="text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
               A cost guide for each service
@@ -238,7 +238,7 @@ export default function Page() {
         </section>
 
         {/* CTA: full-width soft brand field */}
-        <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-28">
+        <section className="bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-28">
           <div className="mx-auto max-w-site">
             <h2 className="max-w-3xl text-[1.75rem] leading-tight font-black text-ink sm:text-display-lg">
               See what your business should be paying

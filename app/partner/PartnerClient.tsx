@@ -179,7 +179,7 @@ export default function PartnerClient() {
     <main className="min-h-svh bg-white">
       {/* Hero */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="partner-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-20 lg:py-24">
           <h1 id="partner-heading" className="max-w-4xl text-display-xl font-black">
             Refer your clients, earn 50%.
           </h1>
@@ -200,7 +200,7 @@ export default function PartnerClient() {
             {heroStats.map(s => (
               <div key={s.label} className="flex flex-col">
                 <dt className="order-2 mt-1 text-sm font-semibold text-white">{s.label}</dt>
-                <dd className="order-1 text-display-md font-black text-amber">{s.value}</dd>
+                <dd className="order-1 text-display-md font-black text-brass">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -208,10 +208,10 @@ export default function PartnerClient() {
       </section>
 
       {/* A place photograph of the town we work from (not a client or our office) */}
-      <PlaceBand photo="swan-lane-mill" />
+      <PlaceBand photo="market-place-bolton" />
 
       {/* Who it's for: split, plain list */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="who-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="who-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <h2 id="who-heading" className="text-display-lg font-black text-ink">Who can refer</h2>
@@ -228,7 +228,7 @@ export default function PartnerClient() {
       </section>
 
       {/* The Offer: full-width numbers */}
-      <section className="bg-brand px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="offer-heading">
+      <section className="photo-band photo-deansgate px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white" aria-labelledby="offer-heading">
         <div className="mx-auto max-w-site">
           <h2 id="offer-heading" className="text-display-lg font-black">In plain terms</h2>
           <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-white">
@@ -238,7 +238,7 @@ export default function PartnerClient() {
             {offerStats.map(s => (
               <div key={s.label} className="flex flex-col">
                 <dt className="order-2 mt-2 font-semibold text-white">{s.label}</dt>
-                <dd className="order-1 text-display-xl font-black text-amber">{s.value}</dd>
+                <dd className="order-1 text-display-xl font-black text-brass">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -246,7 +246,7 @@ export default function PartnerClient() {
       </section>
 
       {/* How it works: one row per step */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="steps-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="steps-heading">
         <div className="mx-auto max-w-site">
           <h2 id="steps-heading" className="text-display-lg font-black text-ink">How it works</h2>
           <Reveal stagger as="ol" className="mt-12 space-y-10">
@@ -261,7 +261,7 @@ export default function PartnerClient() {
       </section>
 
       {/* Earnings calculator */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="calc-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="calc-heading">
         <div className="mx-auto grid max-w-site items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <h2 id="calc-heading" className="text-display-lg font-black text-ink">What your client book is worth</h2>
@@ -310,7 +310,7 @@ export default function PartnerClient() {
       </section>
 
       {/* Why partner with us: three-column text grid */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="why-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="why-heading">
         <div className="mx-auto max-w-site">
           <h2 id="why-heading" className="max-w-3xl text-display-lg font-black text-ink">Why professionals choose us</h2>
           <Reveal stagger as="ul" className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -325,7 +325,7 @@ export default function PartnerClient() {
       </section>
 
       {/* What you can refer: soft brand field, two columns */}
-      <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-24" aria-labelledby="refer-heading">
+      <section className="bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-24" aria-labelledby="refer-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <h2 id="refer-heading" className="text-display-lg font-black text-ink">What you can refer</h2>
           <Reveal stagger as="ul" className="grid gap-8 sm:grid-cols-2">
@@ -340,7 +340,7 @@ export default function PartnerClient() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="faq-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="faq-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 id="faq-heading" className="text-display-lg font-black text-ink">Partner questions</h2>
@@ -367,7 +367,7 @@ export default function PartnerClient() {
       </section>
 
       {/* Signup form */}
-      <section id="become-a-partner" className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="join-heading">
+      <section id="become-a-partner" className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="join-heading">
         <Reveal className="relative -mx-5 overflow-hidden bg-ink text-white sm:mx-auto sm:max-w-site sm:rounded-4xl">
           <div className="relative grid gap-12 px-5 py-10 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:p-14">
             <div>
@@ -375,15 +375,15 @@ export default function PartnerClient() {
               <p className="mt-5 text-lg leading-relaxed text-white">
                 Tell us a bit about you and we&apos;ll set up your CRM access and partner agreement. It takes two minutes.
               </p>
-              <a href={BROCHURE_URL} download className="mt-6 inline-flex items-center gap-2 font-bold text-amber hover:text-white">
+              <a href={BROCHURE_URL} download className="mt-6 inline-flex items-center gap-2 font-bold text-brass hover:text-white">
                 <Download size={16} aria-hidden="true" /> Prefer to read it first? Download the partner brochure
               </a>
               <div className="mt-10 space-y-3 text-sm text-white">
-                <a href={`tel:${SITE.phoneE164}`} className="flex items-center gap-3 font-bold text-white hover:text-amber">
-                  <Phone size={16} aria-hidden="true" className="text-amber" /> {SITE.phone}
+                <a href={`tel:${SITE.phoneE164}`} className="flex items-center gap-3 font-bold text-white hover:text-brass">
+                  <Phone size={16} aria-hidden="true" className="text-brass" /> {SITE.phone}
                 </a>
-                <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 font-bold text-white hover:text-amber">
-                  <Mail size={16} aria-hidden="true" className="text-amber" /> {SITE.email}
+                <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 font-bold text-white hover:text-brass">
+                  <Mail size={16} aria-hidden="true" className="text-brass" /> {SITE.email}
                 </a>
               </div>
             </div>
@@ -477,7 +477,7 @@ export default function PartnerClient() {
                 </div>
 
                 {sendError && (
-                  <p role="alert" className="mt-5 rounded-xl bg-amber-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
+                  <p role="alert" className="mt-5 rounded-xl bg-brass-soft px-4 py-3 text-sm font-semibold text-ink">{sendError}</p>
                 )}
 
                 <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-[18px] text-base">
@@ -495,7 +495,7 @@ export default function PartnerClient() {
       </section>
 
       {/* Footer CTA band */}
-      <section className="bg-brand px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="partner-cta-heading">
+      <section className="bg-brand px-5 sm:px-8 py-14 sm:py-20 lg:py-24 text-white" aria-labelledby="partner-cta-heading">
         <div className="mx-auto flex max-w-site flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 id="partner-cta-heading" className="text-display-lg font-black">Make your client book pay you</h2>

@@ -74,7 +74,7 @@ export default function SuppliersHub() {
         </div>
       </header>
 
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-24" aria-labelledby="no-prices-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-24" aria-labelledby="no-prices-heading">
         <div className="mx-auto grid max-w-site gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <h2 id="no-prices-heading" className="text-display-md font-black text-ink">
             Why there are no prices on these pages
@@ -94,7 +94,7 @@ export default function SuppliersHub() {
         </div>
       </section>
 
-      <section id="supplier-list" className="scroll-mt-24 px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="supplier-list-heading">
+      <section id="supplier-list" className="scroll-mt-24 px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="supplier-list-heading">
         <div className="mx-auto max-w-site">
           <h2 id="supplier-list-heading" className="text-display-lg font-black text-ink">The suppliers</h2>
           <Reveal stagger step={60} as="ul" className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2">

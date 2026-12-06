@@ -103,7 +103,7 @@ export default function CaseStudiesPage() {
               <ul className="flex flex-wrap gap-x-7 gap-y-1">
                 {studies.map((c) => (
                   <li key={c.slug}>
-                    <a href={`#${c.slug}`} className="inline-flex min-h-[44px] items-center font-semibold text-white hover:text-amber">
+                    <a href={`#${c.slug}`} className="inline-flex min-h-[44px] items-center font-semibold text-white hover:text-brass">
                       {c.businessName}
                     </a>
                   </li>
@@ -120,7 +120,7 @@ export default function CaseStudiesPage() {
           <article
             key={c.slug}
             id={c.slug}
-            className={`scroll-mt-24 px-5 sm:px-8 py-20 lg:py-28 ${idx % 2 ? 'bg-paper' : 'bg-white'}`}
+            className={`scroll-mt-24 px-5 sm:px-8 py-14 sm:py-20 lg:py-28 ${idx % 2 ? 'bg-paper' : 'bg-white'}`}
             aria-labelledby={`${c.slug}-heading`}
           >
             <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">

@@ -139,7 +139,7 @@ export default function ComplaintsClient() {
 
       {/* Hero */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="complaints-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-20 lg:py-24">
           <h1 id="complaints-heading" className="text-display-xl font-black">
             Complaints procedure
           </h1>
@@ -152,7 +152,7 @@ export default function ComplaintsClient() {
       </section>
 
       {/* How to complain: split, methods as plain rows */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="how-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="how-heading">
         <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <h2 id="how-heading" className="text-display-lg font-black text-ink">
@@ -196,7 +196,7 @@ export default function ComplaintsClient() {
       </section>
 
       {/* What happens next: three columns on a soft brand field */}
-      <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="next-heading">
+      <section className="bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="next-heading">
         <div className="mx-auto max-w-site">
           <h2 id="next-heading" className="text-display-lg font-black text-ink">What happens next</h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
@@ -214,7 +214,7 @@ export default function ComplaintsClient() {
       </section>
 
       {/* Escalation: long-form column */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="escalate-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="escalate-heading">
         <div className="mx-auto max-w-3xl">
           <h2 id="escalate-heading" className="text-display-lg font-black text-ink">
             Escalating your complaint
@@ -362,7 +362,7 @@ export default function ComplaintsClient() {
           {/* Owner-only reminder. Never shown on the live site: set SHOW_OWNER_NOTE
               to true locally if you want to see it while configuring ESCALATION. */}
           {SHOW_OWNER_NOTE && !anyEscalation && (
-            <p className="mt-6 rounded-2xl bg-amber-soft p-5 leading-relaxed text-ink">
+            <p className="mt-6 rounded-2xl bg-brass-soft p-5 leading-relaxed text-ink">
               <strong>Note for the site owner —
               remove this block before publishing.</strong> No independent
               escalation route is currently enabled. Set the flags at the top
@@ -374,7 +374,7 @@ export default function ComplaintsClient() {
       </section>
 
       {/* Footer CTA */}
-      <section className="bg-brand px-5 sm:px-8 py-20 lg:py-24 text-white" aria-labelledby="help-heading">
+      <section className="bg-brand px-5 sm:px-8 py-14 sm:py-20 lg:py-24 text-white" aria-labelledby="help-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
             <h2 id="help-heading" className="text-display-lg font-black">Not sure where to start?</h2>

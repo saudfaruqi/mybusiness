@@ -71,7 +71,7 @@ export default function AboutClient() {
     <main className="min-h-svh bg-white">
       {/* Hero: full-width type on the brand field, numbers on a darker band */}
       <section className="bg-brand text-white pt-[68px] lg:pt-[80px]" aria-labelledby="about-heading">
-        <div className="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 lg:py-28">
+        <div className="mx-auto max-w-site px-5 sm:px-8 py-12 sm:py-20 lg:py-28">
           <h1 id="about-heading" className="max-w-4xl text-display-xl font-black">
             About mybusinessdeals
           </h1>
@@ -92,7 +92,7 @@ export default function AboutClient() {
             {stats.map(s => (
               <div key={s.label} className="flex flex-col">
                 <dt className="order-2 mt-1 text-sm font-semibold text-white">{s.label}</dt>
-                <dd className="order-1 text-display-md font-black text-amber">{s.value}</dd>
+                <dd className="order-1 text-display-md font-black text-brass">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -100,10 +100,10 @@ export default function AboutClient() {
       </section>
 
       {/* The town we work from (a place photograph, not our office) */}
-      <PlaceBand photo="bolton-town-hall" />
+      <PlaceBand photo="farnworth-library" />
 
       {/* Story: heading left, the story right, quick facts below it */}
-      <section id="our-story" className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="story-heading">
+      <section id="our-story" className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="story-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <h2 id="story-heading" className="text-display-lg font-black text-ink lg:sticky lg:top-28 lg:self-start">
             Our story
@@ -127,7 +127,7 @@ export default function AboutClient() {
       </section>
 
       {/* What we compare: big type links on a soft brand field */}
-      <section className="bg-brand-soft px-5 sm:px-8 py-16 lg:py-20" aria-labelledby="compare-heading">
+      <section className="bg-sand px-5 sm:px-8 py-12 sm:py-16 lg:py-20" aria-labelledby="compare-heading">
         <div className="mx-auto max-w-site">
           <h2 id="compare-heading" className="text-xl font-black text-ink">What we compare</h2>
           <ul className="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 lg:grid-cols-4">
@@ -147,7 +147,7 @@ export default function AboutClient() {
       </section>
 
       {/* Values: one row per value, title left, text right */}
-      <section className="bg-white px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="values-heading">
+      <section className="bg-white px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="values-heading">
         <div className="mx-auto max-w-site">
           <h2 id="values-heading" className="text-display-lg font-black text-ink">Our values</h2>
           <Reveal stagger as="ul" className="mt-12 space-y-10 lg:space-y-14">
@@ -162,19 +162,19 @@ export default function AboutClient() {
       </section>
 
       {/* Why businesses trust us: substantiable signals only */}
-      <section className="bg-brand px-5 sm:px-8 py-20 lg:py-28 text-white" aria-labelledby="trust-heading">
+      <section className="photo-band photo-churchgate px-5 sm:px-8 py-14 sm:py-20 lg:py-28 text-white" aria-labelledby="trust-heading">
         <div className="mx-auto max-w-site">
           <h2 id="trust-heading" className="max-w-3xl text-display-lg font-black">Why businesses trust us</h2>
           <Reveal stagger as="ul" className="mt-10 space-y-3">
             {trustPoints.map(item => (
-              <li key={item} className="text-display-md font-black text-amber">{item}</li>
+              <li key={item} className="text-display-md font-black text-brass">{item}</li>
             ))}
           </Reveal>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-paper px-5 sm:px-8 py-20 lg:py-24" aria-labelledby="cta-heading">
+      <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-24" aria-labelledby="cta-heading">
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
             <h2 id="cta-heading" className="text-display-lg font-black text-ink">

@@ -89,7 +89,7 @@ export default function Testimonials() {
   if (!published.length) return null
 
   return (
-    <section className="bg-brand-soft px-5 sm:px-8 py-20 lg:py-28 overflow-hidden">
+    <section className="bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-site">
         <div className="mb-12 sm:mb-16">
           <p className="text-[13px] font-bold uppercase tracking-[0.3em] text-[#2A80E8] mb-3 text-center">
@@ -114,8 +114,8 @@ export default function Testimonials() {
                   <Star
                     key={j}
                     size={14}
-                    fill="#FFB547"
-                    className="text-[#FFB547]"
+                    fill="#0057C2"
+                    className="text-brand"
                     strokeWidth={0}
                     aria-hidden="true"
                   />
@@ -132,7 +132,7 @@ export default function Testimonials() {
                     {t.business}, {t.location}
                   </p>
                 </div>
-                <span className="text-[13px] font-bold uppercase tracking-wider bg-[#FFB547] text-[#1A1A2E] px-2 py-1 rounded-full shrink-0">
+                <span className="text-[13px] font-bold uppercase tracking-wider bg-brand-soft text-brand-deep px-2 py-1 rounded-full shrink-0">
                   {t.service}
                 </span>
               </figcaption>

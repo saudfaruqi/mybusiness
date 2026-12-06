@@ -15,7 +15,7 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
-import { ArrowRight, Phone, Check } from 'lucide-react'
+import { ArrowRight, Phone } from 'lucide-react'
 import { SITE, SUPPLIER_COUNT } from '../app/lib/site'
 import { PHOTOS } from '../app/lib/photos'
 import RenewalPanel from './home/RenewalPlanner'
@@ -24,10 +24,11 @@ gsap.registerPlugin(useGSAP)
 
 const photo = PHOTOS['swan-lane-mill']
 
+// Shown as a trust strip: a bold figure over a short label, three across.
 const facts = [
-  `${SUPPLIER_COUNT}+ suppliers compared`,
-  'No fee to you',
-  'One named advisor',
+  { figure: `${SUPPLIER_COUNT}+`, label: 'suppliers compared' },
+  { figure: '£0', label: 'fee to you' },
+  { figure: 'One', label: 'named advisor' },
 ]
 
 export default function Hero() {
@@ -49,45 +50,45 @@ export default function Hero() {
     >
       <div className="grid lg:min-h-[min(calc(100svh-80px),860px)] lg:grid-cols-[1.05fr_0.95fr]">
         {/* Copy column, aligned to the site's content edge on wide screens. */}
-        <div className="flex flex-col justify-center px-5 pb-12 pt-10 sm:px-8 lg:py-20 lg:pl-[max(2rem,calc((100vw-76rem)/2+2rem))] lg:pr-16">
+        <div className="flex flex-col justify-center px-5 pb-10 pt-8 sm:px-8 sm:pb-12 sm:pt-10 lg:py-20 lg:pl-[max(2rem,calc((100vw-76rem)/2+2rem))] lg:pr-16">
           <h1
             id="hero-heading"
-            className="hero-rise text-[clamp(2.3rem,3.9vw,3.85rem)] font-black leading-[1.02] tracking-[-0.035em]"
+            className="hero-rise text-[clamp(2rem,3.9vw,3.85rem)] font-black leading-[1.02] tracking-[-0.035em]"
           >
             Compare business energy, insurance, waste &amp; broadband
           </h1>
-          <p className="hero-rise mt-6 max-w-[42ch] text-lg leading-relaxed sm:text-xl">
+          <p className="hero-rise mt-4 max-w-[42ch] text-[17px] leading-relaxed sm:mt-6 sm:text-xl">
             An independent UK broker. One named advisor checks your bills against {SUPPLIER_COUNT}+ suppliers
             and looks after every renewal.
           </p>
 
-          <div className="hero-rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <div className="hero-rise mt-7 flex flex-wrap sm:mt-9 items-center gap-x-7 gap-y-4">
             <a href="#quote-form" className="btn-primary px-7 text-base">
               Get my free benchmark <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a
               href={`tel:${SITE.phoneE164}`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-lg font-bold underline decoration-amber decoration-2 underline-offset-4 hover:text-amber"
+              className="inline-flex min-h-[44px] items-center gap-2 text-lg font-bold underline decoration-brass decoration-2 underline-offset-4 hover:text-brass"
             >
               <Phone size={18} aria-hidden="true" /> {SITE.phone}
             </a>
           </div>
 
-          <ul className="hero-rise mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-semibold sm:text-base">
-            {facts.map(f => (
-              <li key={f} className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber text-ink">
-                  <Check size={13} strokeWidth={3} aria-hidden="true" />
+          <ul className="hero-rise mt-8 grid sm:mt-11 max-w-[32rem] grid-cols-3 border-t border-white/25 pt-6">
+            {facts.map((f, i) => (
+              <li key={f.label} className={i === 0 ? 'pr-4' : 'border-l border-white/25 px-4 sm:px-6'}>
+                <span className="block text-[1.65rem] font-black leading-none tracking-[-0.02em] text-cream sm:text-[1.9rem]">
+                  {f.figure}
                 </span>
-                {f}
+                <span className="mt-2 block text-[14px] leading-snug text-white/85 sm:text-[15px]">{f.label}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Photograph column with the planner on it. */}
-        <div className="relative px-5 pb-10 sm:px-8 lg:p-0">
-          <div className="relative h-[240px] overflow-hidden sm:h-[320px] lg:absolute lg:inset-0 lg:h-auto">
+        <div className="relative px-5 pb-8 sm:px-8 sm:pb-10 lg:p-0">
+          <div className="relative h-[200px] overflow-hidden sm:h-[320px] lg:absolute lg:inset-0 lg:h-auto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photo.src1400}
@@ -102,9 +103,12 @@ export default function Hero() {
               className="hero-photo h-full w-full object-cover object-[50%_30%]"
             />
           </div>
-          <div className="hero-panel relative z-10 -mt-14 sm:-mt-24 lg:absolute lg:bottom-10 lg:left-10 lg:right-auto lg:mt-0 lg:w-[min(440px,calc(100%-5rem))]">
+          {/* In normal flow on desktop and centred on the photograph, so the hero
+              grows to fit the card when the timeline opens instead of the card
+              running up under the fixed header. */}
+          <div className="hero-panel relative z-10 -mt-12 sm:-mt-24 lg:mt-0 lg:flex lg:h-full lg:items-center lg:px-12 lg:py-14">
             {/* taste-skill-ignore: the planner genuinely floats over the photograph */}
-            <div className="shadow-[0_30px_60px_-24px_rgba(0,20,60,0.55)]">
+            <div className="rounded-2xl shadow-[0_30px_60px_-24px_rgba(0,20,60,0.55)] lg:w-full lg:max-w-[400px]">
               <RenewalPanel />
             </div>
           </div>

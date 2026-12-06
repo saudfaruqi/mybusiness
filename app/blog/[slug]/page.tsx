@@ -185,7 +185,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           {/* Byline */}
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber text-ink" aria-hidden="true">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brass text-ink" aria-hidden="true">
                 <UserRound size={20} />
               </span>
               <div className="leading-tight">
@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               {category && (
                 <>
                   <span aria-hidden="true" className="mx-2">·</span>
-                  <Link href={`/blog/category/${post.category}/`} className="font-semibold text-white underline underline-offset-4 hover:text-amber">
+                  <Link href={`/blog/category/${post.category}/`} className="font-semibold text-white underline underline-offset-4 hover:text-brass">
                     {category.name}
                   </Link>
                 </>
@@ -315,7 +315,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
       {/* Related */}
       {related.length > 0 && (
-        <section className="bg-paper px-5 sm:px-8 py-20 lg:py-28" aria-labelledby="keep-reading-heading">
+        <section className="bg-paper px-5 sm:px-8 py-14 sm:py-20 lg:py-28" aria-labelledby="keep-reading-heading">
           <div className="mx-auto max-w-site">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <h2 id="keep-reading-heading" className="text-display-lg font-black text-ink">Keep reading</h2>
