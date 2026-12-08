@@ -27,7 +27,7 @@ const TRAIL: Crumb[] = [
 export const metadata: Metadata = {
   title: 'Where We Work',
   description:
-    'Local business energy, waste, insurance and broadband comparison across Greater Manchester and Lancashire. Independent broker based in Bolton.',
+    'Local business energy, waste, insurance and broadband comparison across Greater Manchester and Lancashire. Independent broker based in Manchester.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
 }
 

@@ -35,7 +35,7 @@ const values = [
 const quickFacts = [
   { q: 'Who we are', a: 'A small team of former business owners who got tired of overpaying.' },
   { q: 'What we do', a: "We compare business energy, insurance, waste and broadband against the market." },
-  { q: "Where we're based", a: 'Farnworth, Bolton. We work with businesses across the North West and the rest of the UK.' },
+  { q: "Where we're based", a: 'Manchester. We work with businesses across the North West and the rest of the UK.' },
 ]
 
 const story = [
@@ -47,7 +47,7 @@ const story = [
   // finance is not an activated line, and /privacy/ and /terms/ both state we
   // are not a lender. Do not reintroduce the word outside those disclaimers.
   "We compare a whole-of-market panel of UK suppliers, and the same advisor looks after your account at every renewal.",
-  "We are based in Farnworth, Bolton, and work with businesses across the UK.",
+  "We are based in Manchester, and work with businesses across the UK.",
 ]
 
 const services = [
@@ -76,7 +76,7 @@ export default function AboutClient() {
             About mybusinessdeals
           </h1>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-white">
-            An independent broker in Farnworth, Bolton, comparing business energy, insurance, waste and broadband against the market.
+            An independent broker in Manchester, comparing business energy, insurance, waste and broadband against the market.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact/" className="btn-primary text-base px-7 py-[18px]">
