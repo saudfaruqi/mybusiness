@@ -128,7 +128,7 @@ export default function InfoSections() {
         <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[16%_1fr] lg:gap-12">
           <ul className="order-2 grid grid-cols-2 gap-4 text-[15px] text-ink sm:grid-cols-4 lg:order-1 lg:grid-cols-1 lg:content-start lg:gap-6">
             <li><span className="block font-bold">Clients</span>All over the UK</li>
-            <li><span className="block font-bold">Office</span>Farnworth, Bolton</li>
+            <li><span className="block font-bold">Visits</span>North West, in person</li>
             <li><span className="block font-bold">Open</span>Mon to Fri, 9 to 5</li>
             <li><span className="block font-bold">Phone</span><a href={`tel:${SITE.phoneE164}`} className="underline underline-offset-2 hover:text-brand">{SITE.phone}</a></li>
           </ul>
@@ -144,8 +144,8 @@ export default function InfoSections() {
                 decoding="async"
                 className="float-left mr-[0.5em] mt-[0.2em] h-[4.6em] w-[4.6em] object-cover"
               />
-              <span className="font-bold">We work with businesses all over the UK</span>, from our office in Farnworth,
-              Bolton. Most of it happens by phone and email, so it makes no difference where your premises are.
+              <span className="font-bold">We work with businesses all over the UK</span>. Most of it happens by
+              phone and email, so it makes no difference where your premises are.
             </p>
             <p className="mt-6 text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.35] tracking-[-0.01em] text-ink-muted">
               Every client gets one advisor, the same person at every renewal, who already knows the account.

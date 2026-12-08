@@ -176,10 +176,9 @@ export default function ContactClient() {
                 )
               })}
               <li>
-                <p className="font-bold text-ink">Where we are</p>
+                <p className="font-bold text-ink">Where we work</p>
                 <p className="mt-2 max-w-[65ch] text-lg leading-relaxed text-ink">
-                  Our registered office is at {SITE.address.street}, {SITE.address.locality} {SITE.address.postcode}.
-                  We work with businesses across the North West and the rest of the UK.
+                  We work with businesses across the UK. Almost everything is handled by phone and email.
                 </p>
               </li>
             </Reveal>

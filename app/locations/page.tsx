@@ -59,9 +59,8 @@ export default function LocationsHub() {
           <Breadcrumbs trail={TRAIL} className="mb-8" />
           <h1 className="max-w-4xl text-display-xl font-black">Where we work</h1>
           <p className="mt-6 max-w-[65ch] text-xl leading-relaxed text-white">
-            We are based at {SITE.address.street}, {SITE.address.locality}, and we work with
-            businesses across Greater Manchester and Lancashire. We broker nationally. These are
-            the areas where we also turn up in person.
+            We work with businesses across Greater Manchester and Lancashire, and we broker
+            nationally. These are the areas where we also turn up in person.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="#towns" className="btn-primary">

@@ -35,6 +35,10 @@ export const SITE = {
 
   // ── FILL THESE IN BEFORE DEPLOY ─────────────────────────────────────────
   // Registered office as filed at Companies House (verified — company 15509088).
+  // Shown ONLY on /privacy/ and /terms/ as the legal trading disclosure (owner,
+  // 9 Dec 2026: the office address is not published anywhere else). A virtual
+  // office is coming: when the registered office changes at Companies House,
+  // change it here and rebuild.
   address: {
     street: "5 Liberty Court, Farnworth",
     locality: "Bolton",

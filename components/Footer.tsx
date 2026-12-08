@@ -71,19 +71,17 @@ const socials = [
 const linkCls = 'inline-flex min-h-[36px] items-center text-[15px] text-white transition-colors hover:text-brass'
 
 export function Footer() {
-  const a = SITE.address
   return (
     <footer className="bg-brand text-white">
       <div className="mx-auto max-w-site px-5 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-12 lg:pt-16">
         {/* Top row: who, where, when */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="grid gap-x-12 gap-y-3 text-[15px] text-white sm:grid-cols-3">
+          <div className="grid gap-x-12 gap-y-3 text-[15px] text-white sm:grid-cols-2">
             <Link href="/" aria-label="mybusinessdeals home" className="block w-[150px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo1-305.webp" srcSet="/logo1-305.webp 305w, /logo1-436.webp 436w" sizes="150px"
                 alt="mybusinessdeals" width={436} height={80} loading="lazy" decoding="async" className="h-auto w-full" />
             </Link>
-            <p>{a.street}<br />{a.locality} {a.postcode}</p>
             <p>Monday to Friday<br />9am to 5pm</p>
           </div>
           <a href="#main" className="text-[15px] underline underline-offset-4 hover:text-brass">Back to top</a>

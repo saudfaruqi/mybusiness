@@ -24,9 +24,6 @@ const ORG_ID = `${SITE.url}/#organization`;
 // since publishing a fake postal address is worse than omitting one.
 const isFilled = (v: string) => Boolean(v) && v.trim().length > 0;
 
-const hasCompleteAddress =
-  isFilled(SITE.address.street) && isFilled(SITE.address.postcode);
-
 export const organisationSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -57,27 +54,8 @@ export const organisationSchema = {
         name: "Companies House company number",
         value: SITE.companiesHouseNumber,
       },
-      ...(hasCompleteAddress
-        ? {
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: SITE.address.street,
-              addressLocality: SITE.address.locality,
-              addressRegion: SITE.address.region,
-              postalCode: SITE.address.postcode,
-              addressCountry: SITE.address.country,
-            },
-          }
-        : {}),
-      ...(SITE.geo
-        ? {
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: SITE.geo.latitude,
-              longitude: SITE.geo.longitude,
-            },
-          }
-        : {}),
+      // No postal address or map pin (owner, 9 Dec 2026): the office address is not published.
+      // The registered office appears only on /privacy/ and /terms/, as the law requires.
       // A single "Country" areaServed tells Google nothing about local
       // relevance. Naming the actual towns is what lets the location pages
       // and the Google Business Profile reinforce each other.

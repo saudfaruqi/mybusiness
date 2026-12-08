@@ -74,7 +74,7 @@ export default async function LocationPage({ params }: { params: Params }) {
     },
     {
       q: `Do you have to visit our premises in ${loc.name}?`,
-      a: `No. Almost everything can be handled on your bill and meter numbers. But we are based in ${SITE.address.locality} and we do visit businesses across ${loc.county}, which is worth having if you would rather talk it through in person than over email.`,
+      a: `No. Almost everything can be handled on your bill and meter numbers. But we do visit businesses across ${loc.county}, which is worth having if you would rather talk it through in person than over email.`,
     },
   ]
 
@@ -131,8 +131,7 @@ export default async function LocationPage({ params }: { params: Params }) {
             <p className="max-w-[65ch] text-xl leading-[1.75] text-ink sm:text-[1.375rem]">{loc.localColour}</p>
             <p className="text-lg leading-relaxed text-ink lg:pt-2">
               We are an independent broker, not a supplier. We compare {SUPPLIER_COUNT}+ suppliers across energy,
-              waste collection, insurance and connectivity, for businesses all over the UK. Our office is at {SITE.address.street},{' '}
-              {SITE.address.locality}, {SITE.address.postcode}.
+              waste collection, insurance and connectivity, for businesses all over the UK.
             </p>
           </div>
         </div>
