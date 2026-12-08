@@ -20,12 +20,8 @@
 // TESTIMONIALS to [] — the section hides itself rather than showing invented
 // social proof.
 
-import { useRef, useEffect } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Star, Quote } from 'lucide-react'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useEffect, useState } from 'react'
+import { Star } from 'lucide-react'
 
 type Testimonial = {
   quote: string
@@ -63,91 +59,59 @@ const TESTIMONIALS: Testimonial[] = [
   // },
 ]
 
+// Layout (9 Dec 2026): one large navy card showing one quote at a time, with
+// name chips underneath to switch, after a reference the owner liked. It
+// rotates by itself every 7 seconds until someone clicks a chip.
 export default function Testimonials() {
-  const gridRef = useRef<HTMLDivElement>(null)
   const published = TESTIMONIALS.filter(t => t.consent)
+  const [i, setI] = useState(0)
+  const [auto, setAuto] = useState(true)
 
   useEffect(() => {
-    if (!published.length) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-    const ctx = gsap.context(() => {
-      if (gridRef.current) {
-        gsap.from(gridRef.current.children, {
-          y: 30,
-          duration: 0.6,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: gridRef.current, start: 'top 80%' },
-        })
-      }
-    })
-    return () => ctx.revert()
-  }, [published.length])
+    if (!auto || published.length < 2) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = window.setInterval(() => setI(n => (n + 1) % published.length), 7000)
+    return () => window.clearInterval(t)
+  }, [auto, published.length])
 
-  // No permissioned testimonials yet → render nothing rather than fake proof.
+  // No permissioned testimonials yet: render nothing rather than fake proof.
   if (!published.length) return null
+  const t = published[i]
 
   return (
-    <section className="bg-sand px-5 sm:px-8 py-14 sm:py-20 lg:py-28 overflow-hidden">
-      <div className="mx-auto max-w-site">
-        <div className="mb-12 sm:mb-16">
-          <p className="text-[13px] font-bold uppercase tracking-[0.3em] text-[#2A80E8] mb-3 text-center">
-            Real results
-          </p>
-          <h2 className="text-center text-4xl sm:text-5xl font-black tracking-tight text-[#1A1A2E]">
-            Don&apos;t just take our word for it
-          </h2>
-        </div>
-
-        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {published.map((t, i) => (
-            <figure
-              key={i}
-              className="group bg-white rounded-3xl p-6 sm:p-8 shadow-card ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
-            >
-              <div
-                className="flex gap-0.5 mb-4"
-                aria-label={`${t.stars} out of 5 stars`}
+    <section className="bg-white px-5 py-14 sm:px-8 sm:py-20 lg:py-28" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading" className="sr-only">What clients say</h2>
+      <div className="mx-auto max-w-site rounded-[28px] bg-brand-deep px-6 py-14 text-center text-white sm:px-14 sm:py-20">
+        <figure key={i} className="mx-auto max-w-[40ch] animate-[fadeUp_.6s_cubic-bezier(.16,1,.3,1)]">
+          <div className="flex justify-center gap-0.5" aria-label={`${t.stars} out of 5 stars`}>
+            {[...Array(t.stars)].map((_, j) => (
+              <Star key={j} size={16} fill="#F0EDD5" className="text-brass" strokeWidth={0} aria-hidden="true" />
+            ))}
+          </div>
+          <blockquote className="mt-5 text-[clamp(1.3rem,2.4vw,2rem)] font-medium leading-[1.3] tracking-[-0.01em]">
+            &ldquo;{t.quote}&rdquo;
+          </blockquote>
+          <figcaption className="mt-6 text-[15px] text-white/75">
+            {t.business}, {t.location} · {t.service}
+          </figcaption>
+        </figure>
+        {published.length > 1 && (
+          <div className="mt-9 flex flex-wrap justify-center gap-2">
+            {published.map((p, n) => (
+              <button
+                key={p.name}
+                type="button"
+                onClick={() => { setI(n); setAuto(false) }}
+                aria-pressed={n === i}
+                className={`min-h-[40px] rounded-full px-4 text-[14px] font-bold transition-colors ${
+                  n === i ? 'bg-brass text-brand-deep' : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
               >
-                {[...Array(t.stars)].map((_, j) => (
-                  <Star
-                    key={j}
-                    size={14}
-                    fill="#0057C2"
-                    className="text-brand"
-                    strokeWidth={0}
-                    aria-hidden="true"
-                  />
-                ))}
-              </div>
-              <Quote size={24} className="text-[#2A80E8] mb-4 opacity-60" aria-hidden="true" />
-              <blockquote className="text-sm text-[#4A4A5E] leading-relaxed mb-6">
-                &ldquo;{t.quote}&rdquo;
-              </blockquote>
-              <figcaption className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-bold text-[#1A1A2E]">{t.name}</p>
-                  <p className="text-[13px] text-[#4A4A5E]">
-                    {t.business}, {t.location}
-                  </p>
-                </div>
-                <span className="text-[13px] font-bold uppercase tracking-wider bg-brand-soft text-brand-deep px-2 py-1 rounded-full shrink-0">
-                  {t.service}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {/* Once your Trustpilot profile is live, link it here. */}
-        {/* <div className="text-center mt-10">
-          <a href="https://uk.trustpilot.com/review/mybusinessdeals.co.uk"
-             className="text-sm font-bold text-[#0057C2] underline underline-offset-4"
-             target="_blank" rel="noopener noreferrer">
-            Read all our reviews on Trustpilot
-          </a>
-        </div> */}
+                {p.name}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

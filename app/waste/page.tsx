@@ -30,13 +30,13 @@ const PATH = '/waste'
 export const metadata: Metadata = {
   title: 'Compare Commercial Waste Prices',
   description:
-    'Compare the best business and commercial waste management prices and deals across the UK — general, recycling, hazardous and clinical waste, and skip hire.',
+    'Compare the best business and commercial waste management prices and deals across the UK: general, recycling, hazardous and clinical waste, and skip hire.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     images: [OG_IMAGE],
     title: 'Best Business Waste Management Prices & Deals | mybusinessdeals',
     description:
-      'Compare the best business and commercial waste management prices and deals across the UK — general, recycling, hazardous and clinical waste, and skip hire. Duty of Care compliant, registered carriers only.',
+      'Compare the best business and commercial waste management prices and deals across the UK: general, recycling, hazardous and clinical waste, and skip hire. Duty of Care compliant, registered carriers only.',
     url: `${SITE.url}${PATH}/`,
     type: 'website',
   },

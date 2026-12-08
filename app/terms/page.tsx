@@ -45,7 +45,7 @@ export default function TermsPage() {
     <LegalPage
       title="Terms & conditions"
       updated={UPDATED}
-      intro="The terms on which we provide our comparison and introduction service — including, in plain English, how we get paid."
+      intro="The terms on which we provide our comparison and introduction service, including, in plain English, how we get paid."
     >
       <h2>1. About us</h2>
       <p>
@@ -71,7 +71,7 @@ export default function TermsPage() {
         protections that apply to household customers do not apply here.
       </p>
 
-      <h2>3. What we do — and what we do not do</h2>
+      <h2>3. What we do and what we do not do</h2>
       <p>
         We are an <strong>introducer and comparison service</strong>. We compare
         offers from a panel of suppliers and providers and, where you ask us
@@ -81,7 +81,7 @@ export default function TermsPage() {
         <strong>We are not a supplier.</strong> We do not supply gas,
         electricity, waste collection or connectivity. We do not underwrite
         insurance and we do not lend money. Any contract for those services is
-        between you and the supplier, insurer or lender — not with us.
+        between you and the supplier, insurer or lender, not with us.
       </p>
       <p>
         This means the supplier is responsible for delivering the service,
@@ -137,14 +137,14 @@ export default function TermsPage() {
       </p>
       <p>
         For energy contracts, commission is usually included in the unit rate
-        you are quoted — an amount per kilowatt hour added to the supplier&apos;s
+        you are quoted: an amount per kilowatt hour added to the supplier&apos;s
         rate. It is not an additional charge on top of the price you are shown.
       </p>
       <p>
         <strong>We will tell you what we earn.</strong> Before you sign, we
         will disclose in writing the commission we will receive on your
         contract, so you can judge the deal with that in front of you. If you
-        have not received that disclosure, ask us for it before signing —
+        have not received that disclosure, ask us for it before signing,
         and please tell us, because you should not have to.
       </p>
       <p>
@@ -179,8 +179,8 @@ export default function TermsPage() {
       <ul>
         <li>you are authorised to act on behalf of the business concerned;</li>
         <li>
-          the information you give us is accurate and complete — quotes are
-          based on it, and inaccurate information produces inaccurate quotes;
+          the information you give us is accurate and complete (quotes are
+          based on it, and inaccurate information produces inaccurate quotes);
         </li>
         <li>
           you will tell us promptly if your circumstances change during the
@@ -209,8 +209,8 @@ export default function TermsPage() {
 
       <h2>9. Intellectual property</h2>
       <p>
-        All content on this website — text, design, graphics, logos and
-        layout — is owned by us or licensed to us and is protected by
+        All content on this website (text, design, graphics, logos and
+        layout) is owned by us or licensed to us and is protected by
         copyright and trade mark law. You may view and print pages for your own
         business use. You may not reproduce, republish or commercially exploit
         our content without our written permission.

@@ -29,13 +29,13 @@ const TRAIL: Crumb[] = [
 export const metadata: Metadata = {
   title: 'Business Costs by Trade',
   description:
-    'What your trade actually pays for energy, waste, insurance and broadband — and the cost drivers specific to your sector. Independent UK broker.',
+    'What your trade actually pays for energy, waste, insurance and broadband, and the cost drivers specific to your sector. Independent UK broker.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     images: [OG_IMAGE],
     title: 'Business Costs by Trade | mybusinessdeals',
     description:
-      'Energy, waste, insurance and connectivity costs broken down by trade — cafés, care homes, restaurants, salons, gyms, offices and more.',
+      'Energy, waste, insurance and connectivity costs broken down by trade: cafés, care homes, restaurants, salons, gyms, offices and more.',
     url: `${SITE.url}${PATH}/`,
     type: 'website',
   },

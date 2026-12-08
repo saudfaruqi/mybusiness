@@ -65,20 +65,20 @@ export const COVERS: Cover[] = [
     description:
       'What business contents insurance covers, what it costs UK businesses in 2026, and the factors that actually drive your premium.',
     cardBlurb:
-      'Covers the moveable things you use to trade — stock, equipment, furniture, fit-out.',
+      'Covers the moveable things you use to trade: stock, equipment, furniture, fit-out.',
     status: 'Widely recommended',
     updatedAt: '2026-09-03',
     intro: [
       {
         type: 'paragraph',
         text:
-          'Business contents insurance covers the moveable items you use to run your business: stock, tools, equipment, furniture, computers and your fit-out. It does not cover the building itself — that is buildings insurance, and if you lease your premises it is usually your landlord\u2019s responsibility rather than yours. Almost every business needs contents cover, and a large proportion of the ones that have it are insured for a figure set years ago and never revisited.',
+          'Business contents insurance covers the moveable items you use to run your business: stock, tools, equipment, furniture, computers and your fit-out. It does not cover the building itself: that is buildings insurance, and if you lease your premises it is usually your landlord\u2019s responsibility rather than yours. Almost every business needs contents cover, and a large proportion of the ones that have it are insured for a figure set years ago and never revisited.',
       },
       {
         type: 'keyTakeaways',
         items: [
           'Covers what you could carry out of the building, not the building itself.',
-          'Cost is driven mainly by your sum insured, your trade and your premises — not by turnover.',
+          'Cost is driven mainly by your sum insured, your trade and your premises, not by turnover.',
           'Underinsurance is the most common and most expensive mistake; average clauses cut claims proportionally.',
           'Refrigerated stock deterioration is a separate extension and is frequently missing.',
         ],
@@ -94,22 +94,22 @@ export const COVERS: Cover[] = [
       {
         type: 'list',
         items: [
-          'Stock and materials — including seasonal peaks, which is when a loss hurts most.',
+          'Stock and materials: including seasonal peaks, which is when a loss hurts most.',
           'Tools, plant and machinery kept at the premises.',
           'Computers, tills, EPOS and card terminals.',
           'Furniture, fixtures, fittings and shop or salon fit-out.',
-          'Tenant\u2019s improvements — the money you spent making a leased unit usable.',
+          'Tenant\u2019s improvements: the money you spent making a leased unit usable.',
         ],
       },
       { type: 'heading', level: 2, text: 'What it does not cover' },
       {
         type: 'list',
         items: [
-          'The building structure — that is buildings insurance, usually the landlord\u2019s on a leased site.',
-          'Injury to customers or staff — that is public and employers\u2019 liability.',
-          'Loss of income while you cannot trade — that is business interruption.',
+          'The building structure: that is buildings insurance, usually the landlord\u2019s on a leased site.',
+          'Injury to customers or staff: that is public and employers\u2019 liability.',
+          'Loss of income while you cannot trade: that is business interruption.',
           'Items away from the premises, unless you add goods in transit or all-risks cover.',
-          'Wear, tear and gradual deterioration — insurance covers sudden events, not ageing.',
+          'Wear, tear and gradual deterioration: insurance covers sudden events, not ageing.',
           'Refrigerated stock spoiling due to a breakdown, unless deterioration cover is specifically added.',
         ],
       },
@@ -117,7 +117,7 @@ export const COVERS: Cover[] = [
       {
         type: 'paragraph',
         text:
-          'For a small business, contents cover typically runs somewhere between \u00a3100 and \u00a3400 a year, but that range is wide because the drivers vary enormously. The single biggest factor is your sum insured — the total value of everything you are covering. After that comes your trade classification and your premises.',
+          'For a small business, contents cover typically runs somewhere between \u00a3100 and \u00a3400 a year, but that range is wide because the drivers vary enormously. The single biggest factor is your sum insured: the total value of everything you are covering. After that comes your trade classification and your premises.',
       },
       {
         type: 'table',
@@ -129,7 +129,7 @@ export const COVERS: Cover[] = [
           ['Premises and location', 'Construction, flood risk and local crime figures all feed in.'],
           ['Security', 'Alarms, shutters and approved locks reduce premiums and are sometimes a condition of cover.'],
           ['Claims history', 'Recent claims raise the price; a clean record over several years lowers it.'],
-          ['Excess', 'A higher voluntary excess reduces premium — but only take one you could actually afford.'],
+          ['Excess', 'A higher voluntary excess reduces premium: but only take one you could actually afford.'],
         ],
       },
       {
@@ -137,17 +137,17 @@ export const COVERS: Cover[] = [
         variant: 'warning',
         title: 'Underinsurance is the expensive mistake, not overpaying',
         text:
-          'Most policies contain an average clause. If you insure £20,000 of contents when you actually hold £40,000, you are insured for half — and a £10,000 claim can be settled at £5,000, even though the loss was well within your sum insured. Value your contents at what it would cost to replace them today, at peak stock, not at what you paid.',
+          'Most policies contain an average clause. If you insure £20,000 of contents when you actually hold £40,000, you are insured for half, and a £10,000 claim can be settled at £5,000, even though the loss was well within your sum insured. Value your contents at what it would cost to replace them today, at peak stock, not at what you paid.',
       },
       { type: 'heading', level: 2, text: 'Extensions worth asking about' },
       {
         type: 'list',
         items: [
-          'Deterioration of refrigerated stock — essential for any food business, and routinely omitted.',
-          'Glass — shopfront glazing is a frequent, irritating and cheap-to-cover claim.',
-          'Business interruption — the cover that keeps you solvent while you cannot trade.',
-          'Goods in transit — if stock or tools travel with you.',
-          'Money — cash on the premises and in transit, relevant to any cash-taking business.',
+          'Deterioration of refrigerated stock: essential for any food business, and routinely omitted.',
+          'Glass: shopfront glazing is a frequent, irritating and cheap-to-cover claim.',
+          'Business interruption: the cover that keeps you solvent while you cannot trade.',
+          'Goods in transit: if stock or tools travel with you.',
+          'Money: cash on the premises and in transit, relevant to any cash-taking business.',
         ],
       },
     ],
@@ -158,15 +158,15 @@ export const COVERS: Cover[] = [
       },
       {
         q: 'Do I need contents insurance if I rent my premises?',
-        a: 'Almost certainly yes. Your landlord insures the building, not your things — and that includes any fit-out or improvements you paid for, which usually count as your contents rather than theirs. Check your lease: many require you to hold contents and liability cover to a stated minimum.',
+        a: 'Almost certainly yes. Your landlord insures the building, not your things, and that includes any fit-out or improvements you paid for, which usually count as your contents rather than theirs. Check your lease: many require you to hold contents and liability cover to a stated minimum.',
       },
       {
         q: 'How do I work out my sum insured?',
-        a: 'Add up what it would cost to replace everything today, brand new, at your peak stock level — not what you originally paid, and not the depreciated value. Include fit-out and tenant\u2019s improvements, which are the items most often forgotten. Then review it annually, because the figure drifts.',
+        a: 'Add up what it would cost to replace everything today, brand new, at your peak stock level, not what you originally paid, and not the depreciated value. Include fit-out and tenant\u2019s improvements, which are the items most often forgotten. Then review it annually, because the figure drifts.',
       },
       {
         q: 'Is contents insurance the same as commercial contents insurance?',
-        a: 'They usually mean the same thing — cover for the moveable contents of a business premises. "Business contents" and "commercial contents" are used interchangeably by insurers. What matters is what is on the schedule, not the label on the policy.',
+        a: 'They usually mean the same thing: cover for the moveable contents of a business premises. "Business contents" and "commercial contents" are used interchangeably by insurers. What matters is what is on the schedule, not the label on the policy.',
       },
     ],
     keyTrades: ['convenience-stores', 'barbers-and-salons', 'cafes-and-coffee-shops'],
@@ -189,7 +189,7 @@ export const COVERS: Cover[] = [
       {
         type: 'paragraph',
         text:
-          'Office contents insurance is contents cover written for a low-hazard, IT-heavy environment. It is usually one of the cheaper covers a business buys, because an office carries far less fire and theft risk than a kitchen or a workshop — but it is also the cover most often left at a sum insured set when the business was half its current size.',
+          'Office contents insurance is contents cover written for a low-hazard, IT-heavy environment. It is usually one of the cheaper covers a business buys, because an office carries far less fire and theft risk than a kitchen or a workshop, but it is also the cover most often left at a sum insured set when the business was half its current size.',
       },
     ],
     body: [
@@ -199,7 +199,7 @@ export const COVERS: Cover[] = [
         items: [
           'Desktops, laptops, monitors, servers and network equipment.',
           'Desks, chairs, storage and meeting room furniture.',
-          'Fit-out and partitioning — often the largest single item in a leased office.',
+          'Fit-out and partitioning: often the largest single item in a leased office.',
           'Printers, AV equipment and kitchen appliances.',
           'Any physical records or files you could not simply reprint.',
         ],
@@ -208,7 +208,7 @@ export const COVERS: Cover[] = [
       {
         type: 'paragraph',
         text:
-          'A meaningful share of an office\u2019s contents now spends part of the week somewhere else. A standard contents policy covers items at the premises; a laptop damaged at an employee\u2019s home or on a train is not automatically covered. If your team works hybrid, ask specifically about cover for equipment away from the premises — sometimes an extension, sometimes a separate all-risks section.',
+          'A meaningful share of an office\u2019s contents now spends part of the week somewhere else. A standard contents policy covers items at the premises; a laptop damaged at an employee\u2019s home or on a train is not automatically covered. If your team works hybrid, ask specifically about cover for equipment away from the premises, sometimes an extension, sometimes a separate all-risks section.',
       },
       {
         type: 'callout',
@@ -227,7 +227,7 @@ export const COVERS: Cover[] = [
     faqs: [
       {
         q: 'Is office contents insurance worth it for a small team?',
-        a: 'For most offices it is one of the cheapest covers on the schedule, and replacing a room of IT equipment out of cash flow is not something most small firms want to do. The more useful question is whether your sum insured is current — offices routinely grow their equipment and never update the figure.',
+        a: 'For most offices it is one of the cheapest covers on the schedule, and replacing a room of IT equipment out of cash flow is not something most small firms want to do. The more useful question is whether your sum insured is current: offices routinely grow their equipment and never update the figure.',
       },
       {
         q: 'Are staff laptops covered when working from home?',
@@ -258,7 +258,7 @@ export const COVERS: Cover[] = [
       {
         type: 'paragraph',
         text:
-          'Shop insurance is a packaged policy rather than a single cover. It bundles the things a retail business needs — stock, contents, glass, money, public and employers\u2019 liability, and usually business interruption — into one schedule. The convenience is real, but it also means the individual limits are easy not to read, and that is where retailers get caught.',
+          'Shop insurance is a packaged policy rather than a single cover. It bundles the things a retail business needs, stock, contents, glass, money, public and employers\u2019 liability, and usually business interruption, into one schedule. The convenience is real, but it also means the individual limits are easy not to read, and that is where retailers get caught.',
       },
     ],
     body: [
@@ -270,21 +270,21 @@ export const COVERS: Cover[] = [
         rows: [
           ['Stock', 'Replaces stock lost to fire, flood, theft or malicious damage. Check it reflects peak, not average.'],
           ['Contents and fit-out', 'Shelving, counters, tills, refrigeration and any improvements you made.'],
-          ['Glass', 'Shopfront glazing — a frequent claim and cheap to include.'],
+          ['Glass', 'Shopfront glazing: a frequent claim and cheap to include.'],
           ['Money', 'Cash on the premises, in a safe, and in transit to the bank.'],
           ['Public liability', 'Injury to a customer on your premises.'],
           ['Employers\u2019 liability', 'Legally required as soon as you employ anyone, including family.'],
-          ['Business interruption', 'Income while you cannot trade — the section that decides whether you reopen.'],
+          ['Business interruption', 'Income while you cannot trade: the section that decides whether you reopen.'],
         ],
       },
       { type: 'heading', level: 2, text: 'The extensions retailers most often miss' },
       {
         type: 'list',
         items: [
-          'Deterioration of refrigerated stock — a compressor failure over a bank holiday is a routine claim and a routine gap.',
-          'Seasonal stock increase — many policies automatically uplift the sum insured for a defined period. Check the dates match your actual peak.',
-          'Goods in the open or in outbuildings — often excluded or heavily sub-limited.',
-          'Theft without forcible entry — commonly excluded, which matters for shoplifting and staff dishonesty.',
+          'Deterioration of refrigerated stock: a compressor failure over a bank holiday is a routine claim and a routine gap.',
+          'Seasonal stock increase: many policies automatically uplift the sum insured for a defined period. Check the dates match your actual peak.',
+          'Goods in the open or in outbuildings: often excluded or heavily sub-limited.',
+          'Theft without forcible entry: commonly excluded, which matters for shoplifting and staff dishonesty.',
         ],
       },
       {
@@ -292,7 +292,7 @@ export const COVERS: Cover[] = [
         variant: 'warning',
         title: 'Declare alcohol, tobacco and high-value stock accurately',
         text:
-          'These materially change the theft risk and the sum insured. Understating them to reduce a premium is the kind of thing that gets a claim reduced or declined outright — and it will be checked after a loss, not before.',
+          'These materially change the theft risk and the sum insured. Understating them to reduce a premium is the kind of thing that gets a claim reduced or declined outright, and it will be checked after a loss, not before.',
       },
       { type: 'heading', level: 2, text: 'What it costs' },
       {
@@ -304,7 +304,7 @@ export const COVERS: Cover[] = [
     faqs: [
       {
         q: 'Is shop insurance a legal requirement?',
-        a: 'The package as a whole is not, but employers\u2019 liability within it is legally required as soon as you employ anyone — including part-time and family members. Your lease will very often also require public liability and contents cover to a stated minimum, which makes the rest effectively compulsory in practice.',
+        a: 'The package as a whole is not, but employers\u2019 liability within it is legally required as soon as you employ anyone, including part-time and family members. Your lease will very often also require public liability and contents cover to a stated minimum, which makes the rest effectively compulsory in practice.',
       },
       {
         q: 'What is a reasonable sum insured for shop stock?',
@@ -335,7 +335,7 @@ export const COVERS: Cover[] = [
       {
         type: 'paragraph',
         text:
-          'Public liability covers you if your business injures someone or damages their property — a customer slipping on a wet floor, a delivery driver hurt on your forecourt, or damage caused while you are working at a client\u2019s site. It is not a legal requirement, but it is close to unavoidable in practice: landlords, clients, local authorities and event organisers routinely require it before they will deal with you.',
+          'Public liability covers you if your business injures someone or damages their property: a customer slipping on a wet floor, a delivery driver hurt on your forecourt, or damage caused while you are working at a client\u2019s site. It is not a legal requirement, but it is close to unavoidable in practice: landlords, clients, local authorities and event organisers routinely require it before they will deal with you.',
       },
     ],
     body: [
@@ -343,7 +343,7 @@ export const COVERS: Cover[] = [
       {
         type: 'paragraph',
         text:
-          'Limits are usually offered at \u00a31m, \u00a32m, \u00a35m and \u00a310m. The right answer is rarely a judgement call, because someone else usually specifies it for you. Check your lease, your client contracts, and any local authority or main contractor requirements before deciding — many specify \u00a35m as a minimum, and public sector work frequently requires \u00a310m.',
+          'Limits are usually offered at \u00a31m, \u00a32m, \u00a35m and \u00a310m. The right answer is rarely a judgement call, because someone else usually specifies it for you. Check your lease, your client contracts, and any local authority or main contractor requirements before deciding: many specify \u00a35m as a minimum, and public sector work frequently requires \u00a310m.',
       },
       {
         type: 'callout',
@@ -356,10 +356,10 @@ export const COVERS: Cover[] = [
       {
         type: 'list',
         items: [
-          'Injury to your own employees — that is employers\u2019 liability, which is legally required.',
-          'Harm caused by a product you sold — that is product liability, usually bought alongside.',
-          'Financial loss caused by your professional advice or work — that is professional indemnity.',
-          'Harm arising from a treatment you performed — that is treatment risk, essential for salons, clinics and gyms.',
+          'Injury to your own employees: that is employers\u2019 liability, which is legally required.',
+          'Harm caused by a product you sold: that is product liability, usually bought alongside.',
+          'Financial loss caused by your professional advice or work: that is professional indemnity.',
+          'Harm arising from a treatment you performed: that is treatment risk, essential for salons, clinics and gyms.',
           'Damage to your own property.',
         ],
       },
@@ -374,7 +374,7 @@ export const COVERS: Cover[] = [
       {
         type: 'list',
         items: [
-          'Your trade — a scaffolder and a bookkeeper are not remotely comparable risks.',
+          'Your trade: a scaffolder and a bookkeeper are not remotely comparable risks.',
           'Whether the public come to you, or you go to them.',
           'Turnover, as a proxy for exposure.',
           'The limit of indemnity you choose.',
@@ -385,7 +385,7 @@ export const COVERS: Cover[] = [
     faqs: [
       {
         q: 'Is public liability insurance a legal requirement in the UK?',
-        a: 'No — unlike employers\u2019 liability, it is not required by law. But it is required by so many landlords, clients, contracts and licensing conditions that most businesses cannot trade normally without it. Check your lease and client contracts before deciding you do not need it.',
+        a: 'No: unlike employers\u2019 liability, it is not required by law. But it is required by so many landlords, clients, contracts and licensing conditions that most businesses cannot trade normally without it. Check your lease and client contracts before deciding you do not need it.',
       },
       {
         q: 'How much public liability cover do I need?',
@@ -393,7 +393,7 @@ export const COVERS: Cover[] = [
       },
       {
         q: 'Does public liability cover my staff?',
-        a: 'No. Injury to your own employees falls under employers\u2019 liability insurance, which is legally required from the moment you employ anyone — including part-time, casual and family members. The two are separate covers and both are normally needed.',
+        a: 'No. Injury to your own employees falls under employers\u2019 liability insurance, which is legally required from the moment you employ anyone, including part-time, casual and family members. The two are separate covers and both are normally needed.',
       },
     ],
     keyTrades: ['cafes-and-coffee-shops', 'gyms-and-fitness', 'convenience-stores'],
@@ -422,7 +422,7 @@ export const COVERS: Cover[] = [
         type: 'keyTakeaways',
         items: [
           'Required by law for most employers, with a £5 million statutory minimum.',
-          'Applies to part-time, casual, temporary and often family staff — not just full-time employees.',
+          'Applies to part-time, casual, temporary and often family staff, not just full-time employees.',
           'HSE can fine businesses for each day they trade without it.',
           'Most insurers issue £10 million as standard, because £5m is a floor rather than a target.',
         ],
@@ -466,7 +466,7 @@ export const COVERS: Cover[] = [
       },
       {
         q: 'Do I need it if I am the only director and have no staff?',
-        a: 'Usually not — a company with a single director who is also the only employee is generally exempt. But the moment you take on anyone else, including casually, the requirement applies. If you are unsure whether someone counts, treat them as an employee until you have taken advice.',
+        a: 'Usually not: a company with a single director who is also the only employee is generally exempt. But the moment you take on anyone else, including casually, the requirement applies. If you are unsure whether someone counts, treat them as an employee until you have taken advice.',
       },
       {
         q: 'Is £5 million enough?',
@@ -515,7 +515,7 @@ export const COVERS: Cover[] = [
         variant: 'warning',
         title: 'Check your retroactive date',
         text:
-          'Your policy will have a retroactive date, and work carried out before it is not covered. When switching insurer, make sure the new policy picks up your original retroactive date rather than starting fresh — otherwise you silently lose cover for everything you have already delivered.',
+          'Your policy will have a retroactive date, and work carried out before it is not covered. When switching insurer, make sure the new policy picks up your original retroactive date rather than starting fresh, otherwise you silently lose cover for everything you have already delivered.',
       },
       { type: 'heading', level: 2, text: 'What limit do you need?' },
       {
@@ -538,7 +538,7 @@ export const COVERS: Cover[] = [
     faqs: [
       {
         q: 'What is the difference between professional indemnity and public liability?',
-        a: 'Public liability covers physical injury or property damage — a visitor tripping in your office. Professional indemnity covers financial loss caused by your advice or work — a client losing money because your figures were wrong. They are entirely different claims and most professional firms need both.',
+        a: 'Public liability covers physical injury or property damage, a visitor tripping in your office. Professional indemnity covers financial loss caused by your advice or work, a client losing money because your figures were wrong. They are entirely different claims and most professional firms need both.',
       },
       {
         q: 'Do I still need PI after I stop trading?',
@@ -584,16 +584,16 @@ export const COVERS: Cover[] = [
         variant: 'info',
         title: 'The clock does not stop when you reopen',
         text:
-          'Your income does not return to normal on the day the doors open again. A good indemnity period covers the recovery of trade as well as the closure itself — which is exactly the part businesses forget when they pick twelve months.',
+          'Your income does not return to normal on the day the doors open again. A good indemnity period covers the recovery of trade as well as the closure itself, which is exactly the part businesses forget when they pick twelve months.',
       },
       { type: 'heading', level: 2, text: 'Extensions worth having' },
       {
         type: 'list',
         items: [
-          'Denial of access — where you cannot reach your premises because of an incident next door or a cordon.',
-          'Loss of utilities — where a failure of supply stops you trading.',
-          'Supplier or customer extension — where an incident at a key supplier or customer hits your income.',
-          'Additional increased cost of working — the money spent trading from somewhere else while you recover.',
+          'Denial of access: where you cannot reach your premises because of an incident next door or a cordon.',
+          'Loss of utilities: where a failure of supply stops you trading.',
+          'Supplier or customer extension: where an incident at a key supplier or customer hits your income.',
+          'Additional increased cost of working: the money spent trading from somewhere else while you recover.',
         ],
       },
       { type: 'heading', level: 2, text: 'How the sum insured is calculated' },
@@ -663,13 +663,13 @@ export const COVERS: Cover[] = [
         variant: 'warning',
         title: 'Insurers now underwrite on your controls',
         text:
-          'Multi-factor authentication, tested backups, patching and staff training are increasingly conditions of cover rather than discounts. If you declare controls you do not actually have, the claim is where that gets discovered. Answer the proposal form accurately, and fix the gaps it exposes — that is worth more than the policy.',
+          'Multi-factor authentication, tested backups, patching and staff training are increasingly conditions of cover rather than discounts. If you declare controls you do not actually have, the claim is where that gets discovered. Answer the proposal form accurately, and fix the gaps it exposes: that is worth more than the policy.',
       },
       { type: 'heading', level: 2, text: 'What it does not cover' },
       {
         type: 'list',
         items: [
-          'The hardware itself — a stolen or damaged laptop is a contents claim.',
+          'The hardware itself: a stolen or damaged laptop is a contents claim.',
           'Losses arising from known unpatched vulnerabilities you failed to address.',
           'Loss of value in your own intellectual property, in most wordings.',
           'Fines that are uninsurable as a matter of law, which varies by jurisdiction and penalty type.',
@@ -679,11 +679,11 @@ export const COVERS: Cover[] = [
     faqs: [
       {
         q: 'Does a small business really need cyber insurance?',
-        a: 'Small businesses are targeted precisely because their controls are weaker, and the response costs are largely fixed regardless of company size — forensic investigation and legal advice cost the same for a ten-person firm as a hundred-person one. That fixed cost is what makes the cover disproportionately useful at the small end.',
+        a: 'Small businesses are targeted precisely because their controls are weaker, and the response costs are largely fixed regardless of company size: forensic investigation and legal advice cost the same for a ten-person firm as a hundred-person one. That fixed cost is what makes the cover disproportionately useful at the small end.',
       },
       {
         q: 'Will cyber insurance pay a ransom?',
-        a: 'Some policies include cyber extortion cover, but it is subject to terms and to legal constraints — payments to sanctioned entities are prohibited, for instance. Practically, the more valuable part of the policy is the response team that helps you avoid needing to pay by restoring from backups. Tested backups remain the best defence.',
+        a: 'Some policies include cyber extortion cover, but it is subject to terms and to legal constraints (payments to sanctioned entities are prohibited, for instance). Practically, the more valuable part of the policy is the response team that helps you avoid needing to pay by restoring from backups. Tested backups remain the best defence.',
       },
       {
         q: 'What do insurers expect us to have in place?',

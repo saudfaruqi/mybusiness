@@ -13,7 +13,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "mybusinessdeals — Compare Business Utilities",
+    name: "mybusinessdeals | Compare Business Utilities",
     short_name: "mybusinessdeals",
     description:
       "Compare business energy, insurance, waste and broadband from 30+ UK suppliers.",

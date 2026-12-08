@@ -39,13 +39,13 @@ const TRAIL: Crumb[] = [
 export const metadata: Metadata = {
   title: 'Customer Stories',
   description:
-    'Real UK businesses we have helped cut energy, waste, insurance and connectivity costs — with the figures, published with permission.',
+    'Real UK businesses we have helped cut energy, waste, insurance and connectivity costs, with the figures, published with permission.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     images: [OG_IMAGE],
     title: 'Customer Stories | mybusinessdeals',
     description:
-      'Real businesses, real contracts, real figures — published with the customer\u2019s written permission.',
+      'Real businesses, real contracts, real figures, published with the customer\u2019s written permission.',
     url: `${SITE.url}${PATH}/`,
     type: 'website',
   },

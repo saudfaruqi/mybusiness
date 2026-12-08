@@ -114,7 +114,7 @@ const steps = [
 
 const includeInComplaint = [
   'Your name, business name and the best number to reach you on',
-  'Which service the complaint relates to — energy, insurance, waste, or broadband',
+  'Which service the complaint relates to (energy, insurance, waste, or broadband)',
   'What happened, and roughly when',
   'Who you dealt with, if you know',
   'Any reference numbers, quotes or contract details you have',
@@ -249,7 +249,7 @@ export default function ComplaintsClient() {
               {ESCALATION.energy && (
                 <div className={sub}>
                   <h4 className={h4}>
-                    Business energy — {SITE.adrScheme}
+                    Business energy: {SITE.adrScheme}
                   </h4>
                   <p className={body}>Independent &amp; free.</p>
                   <a href={SITE.adrSchemeUrl} target="_blank" rel="noopener noreferrer" className={link}>
@@ -263,7 +263,7 @@ export default function ComplaintsClient() {
               {ESCALATION.financialServices ? (
                 <div className={sub}>
                   <h4 className={h4}>
-                    Insurance — Financial Ombudsman Service
+                    Insurance: Financial Ombudsman Service
                   </h4>
                   <p className={`mb-2 ${body}`}>
                     Most small businesses can use the Financial Ombudsman
@@ -285,7 +285,7 @@ export default function ComplaintsClient() {
                     We introduce you to insurers rather
                     than providing those products ourselves. If your complaint is
                     about the product, the policy or the lending decision, it
-                    should go to the provider you contracted with — their
+                    should go to the provider you contracted with. Their
                     complaints procedure will tell you how to escalate it,
                     usually to the Financial Ombudsman Service. If your complaint
                     is about <em>our</em> conduct in making the introduction,
@@ -298,7 +298,7 @@ export default function ComplaintsClient() {
               {ESCALATION.communications ? (
                 <div className={sub}>
                   <h4 className={h4}>
-                    Business broadband — communications ADR
+                    Business broadband: communications ADR
                   </h4>
                   <p className={body}>
                     {/* Dev note (not rendered): name your communications
@@ -347,7 +347,7 @@ export default function ComplaintsClient() {
                   If your complaint is about how we have handled your personal
                   data, please tell us first so we can put it right. You can also
                   complain to the Information Commissioner&apos;s Office at any
-                  time — you do not have to come to us first.
+                  time. You do not have to come to us first.
                 </p>
                 <div className="flex flex-wrap gap-x-6">
                   <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer" className={link}>
@@ -363,7 +363,7 @@ export default function ComplaintsClient() {
               to true locally if you want to see it while configuring ESCALATION. */}
           {SHOW_OWNER_NOTE && !anyEscalation && (
             <p className="mt-6 rounded-2xl bg-brass-soft p-5 leading-relaxed text-ink">
-              <strong>Note for the site owner —
+              <strong>Note for the site owner:
               remove this block before publishing.</strong> No independent
               escalation route is currently enabled. Set the flags at the top
               of this file once you have confirmed which schemes you actually

@@ -52,7 +52,11 @@ const CED_OPTIONS = [
   { label: "Not sure", value: 'Unknown' },
 ]
 
-const DISMISS_KEY = 'mbd_popup_dismissed'
+// Closed (or sent) once, the popup stays away for the rest of that calendar
+// day on this device, across tabs and visits (owner, 9 Dec 2026). The key
+// holds the visitor's local date, so it comes back the next day.
+const DISMISS_KEY = 'mbd_popup_dismissed_on'
+const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
 
 export default function ExitIntentPopup() {
   const [visible, setVisible] = useState(false)
@@ -66,12 +70,12 @@ export default function ExitIntentPopup() {
 
   const dismiss = useCallback(() => {
     setVisible(false)
-    try { sessionStorage.setItem(DISMISS_KEY, '1') } catch {}
+    try { localStorage.setItem(DISMISS_KEY, today()) } catch {}
   }, [])
 
   useEffect(() => {
     let dismissed = false
-    try { dismissed = sessionStorage.getItem(DISMISS_KEY) === '1' } catch {}
+    try { dismissed = localStorage.getItem(DISMISS_KEY) === today() } catch {}
     if (dismissed) return
 
     const mobile = window.matchMedia('(max-width: 768px)').matches
@@ -164,7 +168,7 @@ export default function ExitIntentPopup() {
     >
       <div className="absolute inset-0 bg-ink/80" onClick={dismiss} />
 
-      <div className="relative w-full max-w-md rounded-3xl bg-white p-8 sm:p-10">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[31rem] overflow-y-auto rounded-3xl bg-white p-6 sm:p-8 [&_.field]:py-2.5 [&_.field]:text-[15px]">
         <button
           type="button"
           onClick={dismiss}
@@ -174,11 +178,11 @@ export default function ExitIntentPopup() {
           <X size={20} aria-hidden="true" />
         </button>
 
-        <h2 id="popup-title" className="pr-8 text-display-md font-black text-ink">
+        <h2 id="popup-title" className="pr-10 text-[1.6rem] font-black leading-[1.1] tracking-[-0.02em] text-ink sm:text-[1.75rem]">
           Before you go, see what your rate should be
         </h2>
 
-        <p className="mt-3 mb-7 leading-relaxed text-ink">
+        <p className="mt-2 mb-5 text-[15px] leading-relaxed text-ink-muted">
           A free two-minute benchmark against the current market. No obligation
           to switch.
         </p>
@@ -191,7 +195,7 @@ export default function ExitIntentPopup() {
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
-            <div className="relative mb-5 space-y-3">
+            <div className="relative mb-4 space-y-3">
               {/* Honeypot */}
               <div aria-hidden="true" className="absolute w-px h-px overflow-hidden -left-[9999px]">
                 <label htmlFor="p-website">Website</label>
@@ -200,6 +204,7 @@ export default function ExitIntentPopup() {
                   onChange={e => setFormData({ ...formData, website: e.target.value })} />
               </div>
 
+              <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="p-name" className="field-label">Your name</label>
                 <input id="p-name" type="text" autoComplete="name"
@@ -215,8 +220,9 @@ export default function ExitIntentPopup() {
                   onChange={e => setFormData({ ...formData, phone: e.target.value })}
                   className="field" />
               </div>
+              </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 [&>div]:min-w-0">
                 <div>
                   <label htmlFor="p-service" className="field-label">Service</label>
                   <select id="p-service" value={formData.service}
@@ -246,7 +252,7 @@ export default function ExitIntentPopup() {
               </p>
             )}
 
-            <button type="submit" disabled={loading} className="btn-primary mb-2 w-full py-[18px] text-base">
+            <button type="submit" disabled={loading} className="btn-primary mb-1 w-full py-3.5 text-base">
               {loading ? 'Sending…' : 'Get my free benchmark'}
               {!loading && <ArrowRight size={16} aria-hidden="true" />}
             </button>
@@ -261,7 +267,7 @@ export default function ExitIntentPopup() {
           </form>
         )}
 
-        <p className="mt-4 flex items-center justify-center gap-2 text-[13px] text-ink-muted">
+        <p className="mt-2 flex items-center justify-center gap-2 text-[13px] text-ink-muted">
           <Lock size={12} aria-hidden="true" />
           We&apos;ll only contact you about your quote.
         </p>

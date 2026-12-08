@@ -188,7 +188,7 @@ export async function POST(req: NextRequest) {
     from: `mybusinessdeals <${FROM_EMAIL}>`,
     to: NOTIFY_EMAIL,
     replyTo: lead.email || FROM_EMAIL,
-    subject: `${prefix} ${subjectService} — ${subjectName}`,
+    subject: `${prefix} ${subjectService} | ${subjectName}`,
     html: buildEmailHtml(lead),
   })
 

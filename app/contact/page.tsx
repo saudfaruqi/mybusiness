@@ -17,7 +17,7 @@ const PATH = '/contact'
 export const metadata: Metadata = {
   title: 'Contact Us | Speak to an Advisor',
   description:
-    'Get in touch with mybusinessdeals for business energy, insurance, waste or broadband comparisons. Call, WhatsApp, or request a callback — same-day response.',
+    'Get in touch with mybusinessdeals for business energy, insurance, waste or broadband comparisons. Call, WhatsApp, or request a callback. Same-day response.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     images: [OG_IMAGE],

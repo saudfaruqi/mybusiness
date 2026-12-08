@@ -115,7 +115,7 @@ export default function RenewalPlanner() {
 
   return (
     <div className="rounded-2xl bg-white p-5 text-ink sm:p-7">
-      <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-brand">Renewal planner</p>
+      <p className="text-[15px] font-bold text-brand">Renewal planner</p>
       <h2 id="planner-heading" className="mt-2 text-[1.4rem] font-black leading-tight sm:text-[1.6rem]">
         When does your energy contract end?
       </h2>

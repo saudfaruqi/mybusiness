@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   // it has to match the form exactly. As of 12 Oct 2026: name, phone and
   // email required, CV optional. If the form changes, change this line too.
   description:
-    'Self-employed field sales and telesales roles across the UK. 50% of net commission, around £500 a deal. Apply in a minute — CV optional.',
+    'Self-employed field sales and telesales roles across the UK. 50% of net commission, around £500 a deal. Apply in a minute. CV optional.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
   openGraph: {
     images: [OG_IMAGE],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 const CAREERS_FAQS = [
   {
     q: 'What do I need to apply?',
-    a: 'Your name, phone number and email address. A CV helps if you have one, but it is optional and there is no cover letter — we call you back and the conversation does the rest.',
+    a: 'Your name, phone number and email address. A CV helps if you have one, but it is optional and there is no cover letter. We call you back and the conversation does the rest.',
   },
   {
     q: 'Is there a basic salary?',

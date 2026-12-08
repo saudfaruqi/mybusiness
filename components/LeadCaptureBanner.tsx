@@ -32,7 +32,7 @@ const SERVICE_OPTIONS = [
 // Bands, not a date picker: far higher completion, and precise enough to
 // tier the lead.
 const CED_OPTIONS = [
-  { label: 'When does your contract end?', value: '' },
+  { label: 'Choose a timeframe', value: '' },
   { label: 'Already out of contract', value: 'OutOfContract' },
   { label: 'Within 3 months', value: '0-3m' },
   { label: '3–6 months', value: '3-6m' },
@@ -118,24 +118,24 @@ export default function LeadCaptureBanner() {
   return (
     // Full width on every screen, one level of padding, no card inside a
     // card (the old version squeezed the form into a narrow column on phones).
-    <section id="quote-form" className="bg-ink px-5 py-12 sm:py-16 text-white sm:px-8 lg:py-28" aria-labelledby="quote-heading">
+    <section id="quote-form" className="bg-white px-5 py-12 text-ink sm:px-8 sm:py-16 lg:py-28" aria-labelledby="quote-heading">
       <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-[42%_1fr] lg:gap-0">
           {/* Left: promise + what happens next */}
           <div className="lg:pr-14">
-            <h2 id="quote-heading" className="text-display-lg font-black">
+            <h2 id="quote-heading" className="text-display-lg font-black text-ink">
               See what your rate should be
             </h2>
-            <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-white">
+            <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-ink-muted">
               No obligation. You&apos;ll know what the market is paying, whether or not you switch through us.
             </p>
 
-            <ol className="mt-8 hidden list-decimal space-y-3 pl-5 text-white marker:font-bold marker:text-brass lg:block">
+            <ol className="mt-8 hidden list-decimal space-y-3 pl-5 text-ink marker:font-bold marker:text-brand lg:block">
               {nextSteps.map(t => <li key={t} className="pl-1 leading-snug">{t}</li>)}
             </ol>
 
-            <p className="mt-8 text-white">
+            <p className="mt-8 text-ink">
               Rather talk now?{' '}
-              <a href={`tel:${SITE.phoneE164}`} className="inline-flex min-h-[44px] items-center font-bold underline decoration-brass decoration-2 underline-offset-4">
+              <a href={`tel:${SITE.phoneE164}`} className="inline-flex min-h-[44px] items-center font-bold text-brand-deep underline decoration-brand decoration-2 underline-offset-4">
                 {SITE.phone}
               </a>
             </p>
@@ -143,7 +143,7 @@ export default function LeadCaptureBanner() {
 
           {/* Right: form */}
           {submitted ? (
-            <div className="flex flex-col items-start justify-center bg-white p-8 text-ink sm:p-10" role="status">
+            <div className="flex flex-col items-start justify-center rounded-3xl bg-paper p-8 text-ink sm:p-10" role="status">
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-energy-soft text-energy">
                 <CircleCheckBig size={32} aria-hidden="true" />
               </span>
@@ -153,43 +153,43 @@ export default function LeadCaptureBanner() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="relative">
+            <form onSubmit={handleSubmit} className="relative rounded-3xl bg-paper p-6 text-ink sm:p-9">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="lc-businessName" className="field-label text-white">Business name</label>
+                  <label htmlFor="lc-businessName" className="field-label">Business name</label>
                   <input id="lc-businessName" type="text" autoComplete="organization" placeholder="Your business"
                     value={form.businessName} onChange={set('businessName')} className="field" />
                 </div>
                 <div>
-                  <label htmlFor="lc-name" className="field-label text-white">Your name</label>
+                  <label htmlFor="lc-name" className="field-label">Your name</label>
                   <input id="lc-name" type="text" autoComplete="name" placeholder="Full name"
                     value={form.name} onChange={set('name')} className="field" />
                 </div>
                 <div>
-                  <label htmlFor="lc-phone" className="field-label text-white">Phone</label>
+                  <label htmlFor="lc-phone" className="field-label">Phone</label>
                   <input id="lc-phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="Best number to reach you"
                     value={form.phone} onChange={set('phone')} className="field" />
                 </div>
                 <div>
-                  <label htmlFor="lc-email" className="field-label text-white">Email</label>
+                  <label htmlFor="lc-email" className="field-label">Email</label>
                   <input id="lc-email" type="email" autoComplete="email" placeholder="you@business.co.uk"
                     value={form.email} onChange={set('email')} className="field" />
                 </div>
                 <div>
-                  <label htmlFor="lc-service" className="field-label text-white">Service</label>
+                  <label htmlFor="lc-service" className="field-label">Service</label>
                   <select id="lc-service" value={form.service} onChange={set('service')} className="field">
                     {SERVICE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="lc-contractEnd" className="field-label text-white">Contract end date</label>
+                  <label htmlFor="lc-contractEnd" className="field-label">Contract end date</label>
                   <select id="lc-contractEnd" value={form.contractEndDate} onChange={set('contractEndDate')} className="field">
                     {CED_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="lc-currentSupplier" className="field-label text-white">
-                    Current supplier <span className="font-normal text-white/70">(optional)</span>
+                  <label htmlFor="lc-currentSupplier" className="field-label">
+                    Current supplier <span className="font-normal text-ink-subtle">(optional)</span>
                   </label>
                   <input id="lc-currentSupplier" type="text" placeholder="e.g. British Gas, EDF, Opus"
                     value={form.currentSupplier} onChange={set('currentSupplier')} className="field" />
@@ -212,7 +212,7 @@ export default function LeadCaptureBanner() {
                 {!loading && <ArrowRight size={18} aria-hidden="true" />}
               </button>
 
-              <p className="mt-4 text-[14px] text-white/75">
+              <p className="mt-4 text-[14px] text-ink-muted">
                 We never sell your details. We&apos;ll only contact you about your quote.
               </p>
             </form>

@@ -52,7 +52,7 @@ export const BINS: Bin[] = [
     name: '240 litre wheelie bin',
     title: '240 Litre Wheelie Bin: Size & Cost',
     description:
-      'Dimensions, capacity and typical cost of a 240 litre commercial wheelie bin — and which businesses it actually suits.',
+      'Dimensions, capacity and typical cost of a 240 litre commercial wheelie bin, and which businesses it actually suits.',
     cardBlurb: 'The smallest standard commercial bin. Same size as a large domestic bin.',
     dimensions: { height: 1080, width: 580, depth: 740 },
     bagEquivalent: 'around 3 to 4 standard refuse sacks',
@@ -61,7 +61,7 @@ export const BINS: Bin[] = [
       'Small offices and professional services with fewer than about ten staff',
       'Barbers and salons, where volume is genuinely low',
       'Small retail units taking infrequent deliveries',
-      'Any business using it as a segregated stream — food waste or glass — alongside a larger general bin',
+      'Any business using it as a segregated stream (food waste or glass) alongside a larger general bin',
     ],
     commonStreams: ['General waste', 'Mixed recycling', 'Food waste', 'Glass'],
     watchOut:
@@ -96,7 +96,7 @@ export const BINS: Bin[] = [
     name: '660 litre wheelie bin',
     title: '660 Litre Wheelie Bin: Size & Cost',
     description:
-      'Dimensions, capacity and typical cost of a 660 litre four-wheeled commercial bin — and the access issues to check first.',
+      'Dimensions, capacity and typical cost of a 660 litre four-wheeled commercial bin, and the access issues to check first.',
     cardBlurb: 'Four-wheeled, and the first size that needs a proper access check.',
     dimensions: { height: 1200, width: 1370, depth: 780 },
     bagEquivalent: 'around 8 to 10 standard refuse sacks',
@@ -119,7 +119,7 @@ export const BINS: Bin[] = [
     name: '1100 litre wheelie bin',
     title: '1100 Litre Wheelie Bin: Size & Cost',
     description:
-      'Dimensions, capacity and typical cost of an 1100 litre commercial bin — the largest standard wheeled container.',
+      'Dimensions, capacity and typical cost of an 1100 litre commercial bin: the largest standard wheeled container.',
     cardBlurb: 'The largest standard wheeled bin. Best cost per litre if you can fill it.',
     dimensions: { height: 1470, width: 1370, depth: 1070 },
     bagEquivalent: 'around 14 to 16 standard refuse sacks',

@@ -116,7 +116,7 @@ const BASE_POSTS: Post[] = [
     title: 'Business Energy Rates 2026: What UK Businesses Are Paying Per kWh',
     seoTitle: 'Business Energy Rates 2026: Prices per kWh',
     description:
-      'Indicative UK business energy rates for 2026 — electricity and gas per kWh, standing charges, rates by business size, and how to check if you are overpaying.',
+      'Indicative UK business energy rates for 2026: electricity and gas per kWh, standing charges, rates by business size, and how to check if you are overpaying.',
     category: 'energy-rates',
     author: TEAM,
     publishedAt: '2026-07-28',
@@ -128,12 +128,12 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'As of **July 2026**, most UK small businesses on a negotiated fixed contract are paying roughly **23–30p per kWh for electricity** and **7–9p per kWh for gas**, plus a daily standing charge. Businesses that have rolled off a fixed deal onto deemed or out-of-contract rates typically pay far more — around **33–45p for electricity** and **10–14p for gas**. Below is what those numbers mean, and how to tell where you sit.',
+          'As of **July 2026**, most UK small businesses on a negotiated fixed contract are paying roughly **23–30p per kWh for electricity** and **7–9p per kWh for gas**, plus a daily standing charge. Businesses that have rolled off a fixed deal onto deemed or out-of-contract rates typically pay far more, around **33–45p for electricity** and **10–14p for gas**. Below is what those numbers mean, and how to tell where you sit.',
       },
       {
         type: 'keyTakeaways',
         items: [
-          'Business energy has no Ofgem price cap — the domestic cap does not apply to commercial contracts.',
+          'Business energy has no Ofgem price cap. The domestic cap does not apply to commercial contracts.',
           'The single biggest overpayment is rolling onto deemed / out-of-contract rates when a fixed deal ends.',
           'Your exact rate depends on meter type, region, consumption, contract length and the wholesale price on the day you fix.',
           'On the same meter, the gap between the best and worst deal on the market is often 30–50%.',
@@ -148,11 +148,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'The table below shows **indicative** unit-rate ranges for UK business energy as of July 2026. These are market ranges to benchmark against — not a quote. Your actual rate is set when you fix a contract and depends on the factors listed further down.',
+          'The table below shows **indicative** unit-rate ranges for UK business energy as of July 2026. These are market ranges to benchmark against, not a quote. Your actual rate is set when you fix a contract and depends on the factors listed further down.',
       },
       {
         type: 'table',
-        caption: 'Indicative UK business energy unit rates, July 2026. Ranges only — not a quote.',
+        caption: 'Indicative UK business energy unit rates, July 2026. Ranges only, not a quote.',
         headers: ['', 'Negotiated fixed', 'Out-of-contract / deemed'],
         rows: [
           ['Electricity (per kWh)', '23–30p', '33–45p'],
@@ -166,7 +166,7 @@ const BASE_POSTS: Post[] = [
         variant: 'warning',
         title: 'The 60-second bill test',
         text:
-          'Pull your latest bill and look for the words **"deemed"**, **"variable"**, **"rollover"** or **"out of contract"**. If any of them appear, you are almost certainly on the most expensive rate your supplier offers — and a benchmark will very likely beat it.',
+          'Pull your latest bill and look for the words **"deemed"**, **"variable"**, **"rollover"** or **"out of contract"**. If any of them appear, you are almost certainly on the most expensive rate your supplier offers, and a benchmark will very likely beat it.',
       },
       {
         type: 'heading',
@@ -181,7 +181,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'The number that catches businesses out is the out-of-contract rate. When a fixed deal ends and nothing new is agreed, suppliers move you onto **deemed** rates that commonly sit at **33–45p per kWh** — often 40–80% above what the same business could fix today.',
+          'The number that catches businesses out is the out-of-contract rate. When a fixed deal ends and nothing new is agreed, suppliers move you onto **deemed** rates that commonly sit at **33–45p per kWh**: often 40–80% above what the same business could fix today.',
       },
       {
         type: 'heading',
@@ -201,7 +201,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'The standing charge is the part of the bill you pay even if you use nothing. It covers the cost of maintaining your connection to the network and varies by **region** (your local distribution network sets part of it) and **meter type**. A low headline unit rate paired with a high standing charge can work out more expensive overall than it first looks — always compare the two together, not the unit rate alone.',
+          'The standing charge is the part of the bill you pay even if you use nothing. It covers the cost of maintaining your connection to the network and varies by **region** (your local distribution network sets part of it) and **meter type**. A low headline unit rate paired with a high standing charge can work out more expensive overall than it first looks. Always compare the two together, not the unit rate alone.',
       },
       {
         type: 'heading',
@@ -231,7 +231,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          "Ofgem's energy price cap applies to **domestic** customers only. Business energy contracts are not capped — the rate you pay is whatever your contract says, or, if you have no contract, the deemed rate your supplier chooses. That is exactly why letting a fixed deal lapse is so costly for a business: there is no safety net catching the price on the way up.",
+          "Ofgem's energy price cap applies to **domestic** customers only. Business energy contracts are not capped. The rate you pay is whatever your contract says, or, if you have no contract, the deemed rate your supplier chooses. That is exactly why letting a fixed deal lapse is so costly for a business: there is no safety net catching the price on the way up.",
       },
       {
         type: 'heading',
@@ -246,15 +246,15 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Deemed rates** — the tariff you are placed on with no contract at all (for example after moving into new premises). Typically the most expensive rates a supplier offers.',
-          '**Out-of-contract / rollover rates** — where your old fixed deal expired and you were moved onto a default variable rate.',
-          '**Variable rates** — rates that move with the market, with no fixed price certainty.',
+          '**Deemed rates**: the tariff you are placed on with no contract at all (for example after moving into new premises). Typically the most expensive rates a supplier offers.',
+          '**Out-of-contract / rollover rates**: where your old fixed deal expired and you were moved onto a default variable rate.',
+          '**Variable rates**: rates that move with the market, with no fixed price certainty.',
         ],
       },
       {
         type: 'paragraph',
         text:
-          'All three usually cost more than a negotiated fix. Getting off them is the fastest saving available to most businesses — and it is often possible to renegotiate with your **existing** supplier rather than switching away.',
+          'All three usually cost more than a negotiated fix. Getting off them is the fastest saving available to most businesses, and it is often possible to renegotiate with your **existing** supplier rather than switching away.',
       },
       {
         type: 'heading',
@@ -264,11 +264,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Consumption** — higher, steadier usage generally earns lower unit rates.',
-          '**Contract length** — longer fixes can smooth out price spikes, shorter ones give flexibility.',
-          '**Region and meter type** — your distribution network and meter class affect both unit rate and standing charge.',
-          '**Wholesale price on the day you fix** — business rates track the market, so timing matters.',
-          '**Your credit profile and payment method** — these can affect the price a supplier offers.',
+          '**Consumption**: higher, steadier usage generally earns lower unit rates.',
+          '**Contract length**: longer fixes can smooth out price spikes, shorter ones give flexibility.',
+          '**Region and meter type**: your distribution network and meter class affect both unit rate and standing charge.',
+          '**Wholesale price on the day you fix**: business rates track the market, so timing matters.',
+          '**Your credit profile and payment method**: these can affect the price a supplier offers.',
         ],
       },
       {
@@ -280,7 +280,7 @@ const BASE_POSTS: Post[] = [
         type: 'list',
         ordered: true,
         items: [
-          'Find your **contract end date** — you can usually secure a new deal months in advance, before you drift onto deemed rates.',
+          'Find your **contract end date**: you can usually secure a new deal months in advance, before you drift onto deemed rates.',
           'Benchmark your current rate against the **whole market**, not a single supplier or one comparison site.',
           'Compare the **unit rate and standing charge together**, plus any contract terms.',
           'Renew early. The worst outcome is doing nothing and rolling onto out-of-contract rates.',
@@ -304,7 +304,7 @@ const BASE_POSTS: Post[] = [
     faqs: [
       {
         q: 'What is a good business electricity rate in 2026?',
-        a: 'As of July 2026, a competitive fixed business electricity rate is broadly in the 23–30p per kWh range for a small business, plus a daily standing charge. Larger consumers typically secure the lower end. If you are paying above this — or you are on a deemed or out-of-contract rate — you are likely overpaying.',
+        a: 'As of July 2026, a competitive fixed business electricity rate is broadly in the 23–30p per kWh range for a small business, plus a daily standing charge. Larger consumers typically secure the lower end. If you are paying above this, or you are on a deemed or out-of-contract rate, you are likely overpaying.',
       },
       {
         q: 'Why is my business energy so expensive?',
@@ -341,15 +341,15 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'You can usually start comparing and agree a new business energy contract **up to 12 months before your current one ends** (18 months with British Gas and BG Lite), without paying any early termination charge. Missing that window is what pushes most businesses onto deemed or out-of-contract rates — the most expensive tariffs a supplier offers. Here is how the timeline actually works.',
+          'You can usually start comparing and agree a new business energy contract **up to 12 months before your current one ends** (18 months with British Gas and BG Lite), without paying any early termination charge. Missing that window is what pushes most businesses onto deemed or out-of-contract rates, the most expensive tariffs a supplier offers. Here is how the timeline actually works.',
       },
       {
         type: 'keyTakeaways',
         items: [
           'Most suppliers will fix a new contract up to 12 months before your current one ends, and British Gas and BG Lite up to 18 months, with no early exit fee.',
-          'Most suppliers require 30–90 days notice if you plan to leave rather than renew — check your specific contract.',
+          'Most suppliers require 30–90 days notice if you plan to leave rather than renew. Check your specific contract.',
           'Missing your notice window usually means an automatic rollover onto a new fixed term, or a move to deemed rates.',
-          'Your contract end date is on your bill or renewal letter — if you cannot find it, your current supplier can confirm it.',
+          'Your contract end date is on your bill or renewal letter. If you cannot find it, your current supplier can confirm it.',
           'Agreeing a new deal in advance locks tomorrow\'s contract at today\'s terms, protecting you from a last-minute price spike.',
         ],
       },
@@ -366,7 +366,7 @@ const BASE_POSTS: Post[] = [
           ['18 months', 'Earliest point British Gas and BG Lite will fix a renewal'],
           ['12 months', 'Start comparing the market; earliest point most suppliers will quote'],
           ['3 months', 'Sensible point to lock a new deal if rates look favourable'],
-          ['30–90 days', 'Notice period deadline for most contracts — check yours specifically'],
+          ['30–90 days', 'Notice period deadline for most contracts. Check yours specifically'],
           ['0 days (contract ends)', 'Automatic rollover to deemed/out-of-contract rates if nothing is agreed'],
         ],
       },
@@ -378,14 +378,14 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Most business energy contracts include a notice period — a window, commonly 30 to 90 days before the contract ends, during which you must tell your current supplier if you intend to leave. Miss it, and many contracts automatically roll you onto a new fixed term at whatever rate the supplier sets, or onto a variable/deemed rate. Either way, you lose the leverage of comparing the market on your terms.',
+          'Most business energy contracts include a notice period: a window, commonly 30 to 90 days before the contract ends, during which you must tell your current supplier if you intend to leave. Miss it, and many contracts automatically roll you onto a new fixed term at whatever rate the supplier sets, or onto a variable/deemed rate. Either way, you lose the leverage of comparing the market on your terms.',
       },
       {
         type: 'callout',
         variant: 'warning',
         title: 'Check your contract, not just your bill',
         text:
-          'Your notice period is set out in your original contract terms, not necessarily on your bill. If you cannot locate it, your supplier is obliged to tell you when you ask — do this as soon as you start thinking about switching, not at the deadline.',
+          'Your notice period is set out in your original contract terms, not necessarily on your bill. If you cannot locate it, your supplier is obliged to tell you when you ask. Do this as soon as you start thinking about switching, not at the deadline.',
       },
       {
         type: 'heading',
@@ -395,15 +395,15 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Automatic rollover** — some suppliers roll you onto a new fixed contract at a rate set by them, not negotiated.',
-          '**Deemed rates** — if there is no rollover clause, you default to the supplier\'s deemed rate, typically the most expensive tariff they offer.',
-          '**Out-of-contract rates** — similar to deemed, applied when a fixed term simply lapses with no new agreement in place.',
+          '**Automatic rollover**: some suppliers roll you onto a new fixed contract at a rate set by them, not negotiated.',
+          '**Deemed rates**: if there is no rollover clause, you default to the supplier\'s deemed rate, typically the most expensive tariff they offer.',
+          '**Out-of-contract rates**: similar to deemed, applied when a fixed term simply lapses with no new agreement in place.',
         ],
       },
       {
         type: 'paragraph',
         text:
-          'None of these outcomes are illegal or unusual — they are standard contract mechanics. But they are almost always worse for you financially than agreeing a new deal in advance, which is why tracking your end date matters more in energy than in most other business costs.',
+          'None of these outcomes are illegal or unusual. They are standard contract mechanics. But they are almost always worse for you financially than agreeing a new deal in advance, which is why tracking your end date matters more in energy than in most other business costs.',
       },
       {
         type: 'heading',
@@ -414,9 +414,9 @@ const BASE_POSTS: Post[] = [
         type: 'list',
         ordered: true,
         items: [
-          'Check your most recent bill — many suppliers print the contract end date on it.',
+          'Check your most recent bill. Many suppliers print the contract end date on it.',
           'Check your original welcome letter or contract confirmation email from when you signed up.',
-          'Call your current supplier and ask directly — they are required to tell you.',
+          'Call your current supplier and ask directly. They are required to tell you.',
           'If you use a broker, ask them to confirm it and flag the date to you in advance.',
         ],
       },
@@ -439,11 +439,11 @@ const BASE_POSTS: Post[] = [
       },
       {
         q: 'Can I switch supplier if I am already out of contract?',
-        a: 'Yes. If you are already on deemed or out-of-contract rates with no fixed term in place, you can switch or agree a new deal at any time — there is no notice period to wait out.',
+        a: 'Yes. If you are already on deemed or out-of-contract rates with no fixed term in place, you can switch or agree a new deal at any time. There is no notice period to wait out.',
       },
       {
         q: 'Does switching supplier cause a supply interruption?',
-        a: 'No. Switching business energy supplier is a change of who bills you for the same gas or electricity through the same physical connection — your supply is not interrupted during the switch.',
+        a: 'No. Switching business energy supplier is a change of who bills you for the same gas or electricity through the same physical connection. Your supply is not interrupted during the switch.',
       },
     ],
   },
@@ -452,7 +452,7 @@ const BASE_POSTS: Post[] = [
     title: 'Business Insurance in the UK: Cover, Cost and Claims Explained',
     seoTitle: 'Business Insurance UK: Cover and Cost',
     description:
-      'A practical guide to UK business insurance — which covers are legally required, how premiums are priced, and what actually affects a claim.',
+      'A practical guide to UK business insurance: which covers are legally required, how premiums are priced, and what actually affects a claim.',
     category: 'insurance',
     author: TEAM,
     publishedAt: '2026-08-17',
@@ -464,14 +464,14 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Most UK businesses need at least one type of insurance by law, and most commercial contracts require more than the legal minimum. This guide covers the three covers that come up most often — **employers\' liability**, **public liability** and **professional indemnity** — what drives their cost, and what actually happens when you claim.',
+          'Most UK businesses need at least one type of insurance by law, and most commercial contracts require more than the legal minimum. This guide covers the three covers that come up most often: **employers\' liability**, **public liability** and **professional indemnity**. It covers what drives their cost, and what actually happens when you claim.',
       },
       {
         type: 'keyTakeaways',
         items: [
-          'Employers\' liability insurance is a legal requirement for almost any business with staff — you can be fined per day without it.',
+          'Employers\' liability insurance is a legal requirement for almost any business with staff. You can be fined per day without it.',
           'Public liability is not legally required but is expected by most landlords, clients and commercial contracts.',
-          'Premiums are driven by trade classification, claims history, turnover and headcount — not just cover limit.',
+          'Premiums are driven by trade classification, claims history, turnover and headcount, not just cover limit.',
           'Under-declaring your turnover or activities to lower your premium can result in a claim being reduced or refused.',
           'Renewal is the natural time to re-benchmark, but a mid-term review is worth it after any major change to the business.',
         ],
@@ -507,7 +507,7 @@ const BASE_POSTS: Post[] = [
         variant: 'warning',
         title: 'Accuracy beats a lower quoted number',
         text:
-          'Under-declaring your turnover or activities to get a cheaper quote is one of the most common reasons a claim is later reduced or refused. Insurers verify the details you gave at the point of a claim, not just at renewal — get the numbers right upfront.',
+          'Under-declaring your turnover or activities to get a cheaper quote is one of the most common reasons a claim is later reduced or refused. Insurers verify the details you gave at the point of a claim, not just at renewal. Get the numbers right upfront.',
       },
       {
         type: 'heading',
@@ -517,7 +517,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Liability policies are sold with a limit per claim — commonly £1 million, £2 million, £5 million or £10 million. Many commercial contracts specify a minimum limit before a client will engage you, so check your contracts before assuming a lower limit will do. Buying far more cover than your contracts require or your realistic risk justifies is one of the most common ways businesses overpay.',
+          'Liability policies are sold with a limit per claim, commonly £1 million, £2 million, £5 million or £10 million. Many commercial contracts specify a minimum limit before a client will engage you, so check your contracts before assuming a lower limit will do. Buying far more cover than your contracts require or your realistic risk justifies is one of the most common ways businesses overpay.',
       },
       {
         type: 'heading',
@@ -527,16 +527,16 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**At renewal** — the natural point to re-benchmark against the market.',
-          '**After a change in turnover or headcount** — your existing limits and premium may no longer reflect your actual risk.',
-          '**After moving premises or changing activities** — an outdated policy can leave gaps exactly where you need cover.',
-          '**After a claim** — worth checking whether your premium and terms still make sense once your claims history has changed.',
+          '**At renewal**: the natural point to re-benchmark against the market.',
+          '**After a change in turnover or headcount**: your existing limits and premium may no longer reflect your actual risk.',
+          '**After moving premises or changing activities**: an outdated policy can leave gaps exactly where you need cover.',
+          '**After a claim**: worth checking whether your premium and terms still make sense once your claims history has changed.',
         ],
       },
       {
         type: 'cta',
         heading: 'See if your business insurance is competitive',
-        text: 'Send us your renewal documents and we will benchmark your cover against the whole market — same cover, or better, for less.',
+        text: 'Send us your renewal documents and we will benchmark your cover against the whole market: same cover, or better, for less.',
         buttonLabel: 'Compare business insurance',
         href: '/insurance',
       },
@@ -556,7 +556,7 @@ const BASE_POSTS: Post[] = [
       },
       {
         q: 'Does a low premium mean worse cover?',
-        a: 'Not necessarily — but it is worth checking the cover limit, excess, and any exclusions alongside the price, not just the premium in isolation. The cheapest policy on paper can work out more expensive if a claim falls into a gap in cover.',
+        a: 'Not necessarily, but it is worth checking the cover limit, excess, and any exclusions alongside the price, not just the premium in isolation. The cheapest policy on paper can work out more expensive if a claim falls into a gap in cover.',
       },
     ],
   },
@@ -577,16 +577,16 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'If you have ever wondered why a broker\'s service is free to you as the business, the answer is simple: **brokers are paid by the supplier, not by you**, as a fee built into the rate you\'re quoted. That is standard across the industry — the part worth understanding is how it affects the number on your bill.',
+          'If you have ever wondered why a broker\'s service is free to you as the business, the answer is simple: **brokers are paid by the supplier, not by you**, as a fee built into the rate you\'re quoted. That is standard across the industry. The part worth understanding is how it affects the number on your bill.',
       },
       {
         type: 'keyTakeaways',
         items: [
-          'Brokers are paid commission by the supplier when you take out a contract — never a separate invoice from the broker to you.',
+          'Brokers are paid commission by the supplier when you take out a contract, never a separate invoice from the broker to you.',
           'Commission is typically built into your unit rate, added as a small amount per kWh or per unit over the contract term.',
           'From October 2024, Ofgem requires commission to be shown in the principal terms of new non-domestic energy contracts.',
           'A broker comparing more of the market, not just one or two suppliers, is more likely to find you a genuinely competitive rate.',
-          'It is reasonable to ask any broker directly how they are paid and by whom — a broker confident in their process will tell you.',
+          'It is reasonable to ask any broker directly how they are paid and by whom. A broker confident in their process will tell you.',
         ],
       },
       {
@@ -597,7 +597,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'When you sign a contract through a broker, the supplier pays the broker a commission — usually a small amount added to your unit rate (per kWh for energy, or a percentage for other services) and spread across the length of your contract. You do not receive a separate bill from the broker for this. It is baked into the price you already see.',
+          'When you sign a contract through a broker, the supplier pays the broker a commission, usually a small amount added to your unit rate (per kWh for energy, or a percentage for other services) and spread across the length of your contract. You do not receive a separate bill from the broker for this. It is baked into the price you already see.',
       },
       {
         type: 'heading',
@@ -619,7 +619,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Not necessarily. Suppliers often offer brokers rates that are not available directly to the public, because brokers bring them volume across many businesses. A broker comparing a wide panel of suppliers is frequently able to find a lower total cost than a business would get by approaching one or two suppliers itself — even after commission is accounted for. The exception is a broker with a narrow panel or an incentive to push one particular supplier, which is why panel breadth is worth asking about.',
+          'Not necessarily. Suppliers often offer brokers rates that are not available directly to the public, because brokers bring them volume across many businesses. A broker comparing a wide panel of suppliers is frequently able to find a lower total cost than a business would get by approaching one or two suppliers itself, even after commission is accounted for. The exception is a broker with a narrow panel or an incentive to push one particular supplier, which is why panel breadth is worth asking about.',
       },
       {
         type: 'heading',
@@ -631,16 +631,16 @@ const BASE_POSTS: Post[] = [
         ordered: true,
         items: [
           'How many suppliers do you compare, and is your panel limited to a handful?',
-          'How are you paid, and by whom — the supplier, or me?',
+          'How are you paid, and by whom: the supplier, or me?',
           'Will you tell me what you earn on my contract if I ask?',
           'Do you have a relationship with one supplier that could bias your recommendation?',
-          'What happens at my next renewal — do you proactively flag it, or do I need to remember?',
+          'What happens at my next renewal: do you proactively flag it, or do I need to remember?',
         ],
       },
       {
         type: 'cta',
         heading: 'See what a genuinely independent comparison looks like',
-        text: 'We compare across 30+ suppliers and are paid by the supplier when you switch — never by you. Ask us anything about how we work before you commit to anything.',
+        text: 'We compare across 30+ suppliers and are paid by the supplier when you switch, never by you. Ask us anything about how we work before you commit to anything.',
         buttonLabel: 'Compare the market, free',
         href: '/energy',
       },
@@ -669,7 +669,7 @@ const BASE_POSTS: Post[] = [
     title: 'How Much Does Commercial Waste Collection Cost in the UK? (2026)',
     seoTitle: 'Waste Collection Cost 2026: £5–£30 a Lift',
     description:
-      'What commercial waste collection costs in 2026 — per-bin and per-lift ranges by bin size, what a good rate looks like, and how to cut your bill.',
+      'What commercial waste collection costs in 2026: per-bin and per-lift ranges by bin size, what a good rate looks like, and how to cut your bill.',
     category: 'guides',
     author: TEAM,
     publishedAt: '2026-08-26',
@@ -688,8 +688,8 @@ const BASE_POSTS: Post[] = [
         items: [
           'Cost is driven by four things: bin size, collection frequency, waste type, and location/access.',
           'General waste is the most expensive stream; segregated recycling is usually cheaper per lift.',
-          'A UK business has a legal Duty of Care to use a registered waste carrier — a domestic collection cannot legally cover business waste.',
-          'A good rate is not the lowest headline price — it is the right bin size and frequency for what you actually throw away.',
+          'A UK business has a legal Duty of Care to use a registered waste carrier. A domestic collection cannot legally cover business waste.',
+          'A good rate is not the lowest headline price. It is the right bin size and frequency for what you actually throw away.',
           'The most common overpayment is a collection schedule set when you moved in and never reviewed since.',
         ],
       },
@@ -705,7 +705,7 @@ const BASE_POSTS: Post[] = [
       },
       {
         type: 'table',
-        caption: 'Indicative UK commercial waste collection cost per lift by bin size, 2026. Ranges only — not a quote.',
+        caption: 'Indicative UK commercial waste collection cost per lift by bin size, 2026. Ranges only, not a quote.',
         headers: ['Bin size', 'Typical use', 'Indicative cost per lift'],
         rows: [
           ['240 litre', 'Small shop, office, café', '£5–£12'],
@@ -729,7 +729,7 @@ const BASE_POSTS: Post[] = [
         variant: 'warning',
         title: 'You cannot legally skip a contract',
         text:
-          'Under the Environmental Protection Act 1990, UK businesses have a **Duty of Care** for their waste and must use a registered carrier, with waste transfer notes kept as evidence. A cheap "rate" that skips this is not a saving — it is a compliance risk that can result in a fine.',
+          'Under the Environmental Protection Act 1990, UK businesses have a **Duty of Care** for their waste and must use a registered carrier, with waste transfer notes kept as evidence. A cheap "rate" that skips this is not a saving. It is a compliance risk that can result in a fine.',
       },
       {
         type: 'heading',
@@ -739,11 +739,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Bin size** — larger bins cost more per lift but less per litre of capacity.',
-          '**Collection frequency** — the single easiest lever to adjust once volumes are known.',
-          '**Waste type** — general waste is dearest; recycling is usually cheaper; hazardous and clinical waste cost more and need specialist handling.',
-          '**Landfill tax** — pushes up the cost of general waste that could have been recycled, which is why segregation saves money.',
-          '**Location and access** — rural sites, restricted access or timed collections can carry a premium.',
+          '**Bin size**: larger bins cost more per lift but less per litre of capacity.',
+          '**Collection frequency**: the single easiest lever to adjust once volumes are known.',
+          '**Waste type**: general waste is dearest; recycling is usually cheaper; hazardous and clinical waste cost more and need specialist handling.',
+          '**Landfill tax**: pushes up the cost of general waste that could have been recycled, which is why segregation saves money.',
+          '**Location and access**: rural sites, restricted access or timed collections can carry a premium.',
         ],
       },
       {
@@ -755,7 +755,7 @@ const BASE_POSTS: Post[] = [
         type: 'list',
         ordered: true,
         items: [
-          'Check how full each bin actually is on collection day — if it is half-empty, reduce frequency or bin size.',
+          'Check how full each bin actually is on collection day. If it is half-empty, reduce frequency or bin size.',
           'Separate recycling out of your general bin; mixed dry recycling is usually cheaper per lift and avoids landfill tax.',
           'Match frequency to real volumes, and build in seasonal flexibility if your trade varies through the year.',
           'Benchmark your per-lift rate against the market at renewal, the same way you would for energy.',
@@ -771,7 +771,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'cta',
         heading: 'See if your waste bill is competitive',
-        text: 'Send us a recent waste invoice and we will benchmark your bin size, frequency and per-lift rate against the market — and tell you if your current deal is already fair.',
+        text: 'Send us a recent waste invoice and we will benchmark your bin size, frequency and per-lift rate against the market, and tell you if your current deal is already fair.',
         buttonLabel: 'Benchmark my waste bill',
         href: '/waste',
       },
@@ -783,7 +783,7 @@ const BASE_POSTS: Post[] = [
       },
       {
         q: 'What is a good rate for commercial waste management?',
-        a: 'A good rate is one matched to your real volumes — a bin that is close to full on collection day, at the lowest frequency that avoids overflow, with recycling separated out. The lowest headline price is not a good rate if you are paying for capacity or lifts you do not use.',
+        a: 'A good rate is one matched to your real volumes: a bin that is close to full on collection day, at the lowest frequency that avoids overflow, with recycling separated out. The lowest headline price is not a good rate if you are paying for capacity or lifts you do not use.',
       },
       {
         q: 'Do I legally need a commercial waste contract?',
@@ -800,7 +800,7 @@ const BASE_POSTS: Post[] = [
     title: 'Commercial Bin Sizes, Dimensions & Prices: The UK Guide (2026)',
     seoTitle: 'Commercial Bin Sizes: 240L–1,100L (2026)',
     description:
-      'UK commercial wheelie bin sizes, dimensions and prices in 2026 — 240L, 360L, 660L and 1,100L bins compared on capacity, footprint and cost per lift.',
+      'UK commercial wheelie bin sizes, dimensions and prices in 2026: 240L, 360L, 660L and 1,100L bins compared on capacity, footprint and cost per lift.',
     category: 'guides',
     author: TEAM,
     publishedAt: '2026-09-18',
@@ -812,15 +812,15 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'UK commercial waste comes in four common wheelie-bin sizes — **240, 360, 660 and 1,100 litres** — and picking the right one is the single biggest lever on your waste bill. This guide covers each bin’s **capacity, dimensions and typical price per lift**, so you can match the bin to what your business actually throws away instead of paying for empty space.',
+          'UK commercial waste comes in four common wheelie-bin sizes (**240, 360, 660 and 1,100 litres**), and picking the right one is the single biggest lever on your waste bill. This guide covers each bin’s **capacity, dimensions and typical price per lift**, so you can match the bin to what your business actually throws away instead of paying for empty space.',
       },
       {
         type: 'keyTakeaways',
         items: [
           'The four standard commercial sizes are 240L, 360L, 660L and 1,100L.',
           '240L and 360L are two-wheel bins; 660L and 1,100L are larger four-wheel containers.',
-          'Right-sizing matters more than the headline rate — a half-empty bin is wasted money every lift.',
-          'Dimensions decide whether a bin fits your storage area and access route — check before you order.',
+          'Right-sizing matters more than the headline rate. A half-empty bin is wasted money every lift.',
+          'Dimensions decide whether a bin fits your storage area and access route. Check before you order.',
           'Larger bins cost more per lift but less per litre of capacity, so fewer collections of a bigger bin can be cheaper.',
         ],
       },
@@ -853,7 +853,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Price is driven by bin size, how often it is emptied and the waste type. The ranges below are **indicative** general-waste rates for 2026 — a benchmark, not a quote. Recycling streams usually cost less per lift.',
+          'Price is driven by bin size, how often it is emptied and the waste type. The ranges below are **indicative** general-waste rates for 2026: a benchmark, not a quote. Recycling streams usually cost less per lift.',
       },
       {
         type: 'table',
@@ -871,7 +871,7 @@ const BASE_POSTS: Post[] = [
         variant: 'tip',
         title: 'Which bin size do you actually need?',
         text:
-          'A rough rule: if your bin is overflowing before collection, size up or add a lift; if it is half-empty, size down or reduce frequency. The goal is a bin close to full on collection day — that is where cost per litre is lowest.',
+          'A rough rule: if your bin is overflowing before collection, size up or add a lift; if it is half-empty, size down or reduce frequency. The goal is a bin close to full on collection day. That is where cost per litre is lowest.',
       },
       {
         type: 'heading',
@@ -881,7 +881,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'The 240L and 360L are two-wheel bins that suit tight storage areas and lower volumes. The 660L and 1,100L are four-wheel containers that need more space and a flat access route for the collection crew, but cost far less per litre of capacity — which is why higher-volume sites move to them as they grow.',
+          'The 240L and 360L are two-wheel bins that suit tight storage areas and lower volumes. The 660L and 1,100L are four-wheel containers that need more space and a flat access route for the collection crew, but cost far less per litre of capacity, which is why higher-volume sites move to them as they grow.',
       },
       {
         type: 'callout',
@@ -893,7 +893,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'cta',
         heading: 'Not sure which bin size is costing you money?',
-        text: 'Send us your current waste invoice and we will check whether your bin size and frequency match your real volumes — and benchmark the rate against the market.',
+        text: 'Send us your current waste invoice and we will check whether your bin size and frequency match your real volumes, and benchmark the rate against the market.',
         buttonLabel: 'Right-size my waste bin',
         href: '/waste',
       },
@@ -994,7 +994,7 @@ const BASE_POSTS: Post[] = [
         caption: 'Indicative UK public liability premiums by cover level, 2026. Higher-risk trades start higher. Sources: SimplyQuote (October 2026; insurer panel data, April 2026).',
         headers: ['Cover limit', 'Typical annual premium', 'Higher-risk trades start from'],
         rows: [
-          ['£1 million', 'about £106 (≈ £9 a month)', '—'],
+          ['£1 million', 'about £106 (≈ £9 a month)', 'n/a'],
           ['£2 million', 'about £118 (≈ £10 a month)', '£180+ (builders, roofers)'],
           ['£5 million', 'about £140 (≈ £12 a month)', '£300 builders · £450 roofers and scaffolders'],
           ['£10 million', '£175–£200+ (≈ £15–£17 a month)', '£400 builders · £700 roofers and scaffolders'],
@@ -1042,12 +1042,12 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Your trade** — what you do, where you work and how much physical risk to the public it carries. This is the biggest single factor.',
-          '**Cover limit** — £1m, £2m, £5m or £10m. Choose what your contracts and clients actually require.',
-          '**Turnover** — more work means more exposure. One insurer example shows a painter’s premium falling by over 20% when turnover was corrected from £100,000 to £65,000.',
-          '**Number of staff** — more people on site means more chances of an incident.',
-          '**Claims history** — previous claims raise the price; a clean record lowers it.',
-          '**Excess** — agreeing to pay more towards any claim yourself lowers the premium.',
+          '**Your trade**: what you do, where you work and how much physical risk to the public it carries. This is the biggest single factor.',
+          '**Cover limit**: £1m, £2m, £5m or £10m. Choose what your contracts and clients actually require.',
+          '**Turnover**: more work means more exposure. One insurer example shows a painter’s premium falling by over 20% when turnover was corrected from £100,000 to £65,000.',
+          '**Number of staff**: more people on site means more chances of an incident.',
+          '**Claims history**: previous claims raise the price; a clean record lowers it.',
+          '**Excess**: agreeing to pay more towards any claim yourself lowers the premium.',
         ],
       },
       {
@@ -1065,9 +1065,9 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**£1 million** — enough for many low-risk businesses. It is the most common choice: one broker reports 85% of its customers have this limit.',
-          '**£2 million** — common for tradespeople and businesses working in customers’ homes or premises.',
-          '**£5 million or £10 million** — usually required by councils, public-sector bodies, large contractors and some commercial landlords.',
+          '**£1 million**: enough for many low-risk businesses. It is the most common choice: one broker reports 85% of its customers have this limit.',
+          '**£2 million**: common for tradespeople and businesses working in customers’ homes or premises.',
+          '**£5 million or £10 million**: usually required by councils, public-sector bodies, large contractors and some commercial landlords.',
         ],
       },
       {
@@ -1150,7 +1150,7 @@ const BASE_POSTS: Post[] = [
     slug: 'how-to-switch-business-energy-supplier',
     title: 'How to Switch Business Energy Supplier',
     description:
-      'A step-by-step guide to switching business gas and electricity supplier in the UK — what you need, timings, notice periods, objections and what it costs.',
+      'A step-by-step guide to switching business gas and electricity supplier in the UK: what you need, timings, notice periods, objections and what it costs.',
     category: 'energy-contracts',
     author: TEAM,
     publishedAt: '2026-10-22',
@@ -1172,16 +1172,16 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Switching business energy supplier takes **five steps**: find your contract end date and notice period, gather your meter details, compare quotes like for like, agree the new contract, and let the new supplier handle the transfer. **Your supply is not interrupted** — the same gas and electricity reaches your premises through the same pipes and cables. The only thing that changes is who bills you, and at what rate.',
+          'Switching business energy supplier takes **five steps**: find your contract end date and notice period, gather your meter details, compare quotes like for like, agree the new contract, and let the new supplier handle the transfer. **Your supply is not interrupted**: the same gas and electricity reaches your premises through the same pipes and cables. The only thing that changes is who bills you, and at what rate.',
       },
       {
         type: 'keyTakeaways',
         items: [
           'You can usually agree a new contract up to 12 months before your current one ends, without an exit fee.',
-          'Your notice period (commonly 30–90 days) is in your contract terms — miss it and you may be rolled over automatically.',
+          'Your notice period (commonly 30–90 days) is in your contract terms. Miss it and you may be rolled over automatically.',
           'Have your MPAN (electricity), MPRN (gas) and annual kWh usage to hand; a recent bill shows all three.',
           'Since 1 October 2024 suppliers must show any broker fee in the principal terms of every business contract.',
-          'If you are out of contract or on deemed rates, you can switch at any time — there is no notice period to wait out.',
+          'If you are out of contract or on deemed rates, you can switch at any time. There is no notice period to wait out.',
         ],
       },
       {
@@ -1192,7 +1192,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Everything else hangs off this date. It is usually printed on your bill or renewal letter; if not, your current supplier must tell you when you ask. Check your contract for a **notice period** too — many business contracts require you to give written notice 30 to 90 days before the end date if you intend to leave. Miss that window and some contracts roll you onto a new fixed term at the supplier\'s chosen rate. Our guide on [when you can switch](/blog/when-can-you-switch-business-energy-supplier) explains the timeline in detail.',
+          'Everything else hangs off this date. It is usually printed on your bill or renewal letter; if not, your current supplier must tell you when you ask. Check your contract for a **notice period** too. Many business contracts require you to give written notice 30 to 90 days before the end date if you intend to leave. Miss that window and some contracts roll you onto a new fixed term at the supplier\'s chosen rate. Our guide on [when you can switch](/blog/when-can-you-switch-business-energy-supplier) explains the timeline in detail.',
       },
       {
         type: 'heading',
@@ -1202,11 +1202,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**MPAN** — the 21-digit electricity supply number, shown in a box starting with "S" on your electricity bill.',
-          '**MPRN** — the gas meter point reference number, usually 6–10 digits, on your gas bill.',
-          '**Annual usage in kWh** — on your bill or annual statement. Quotes are only accurate if the usage is.',
-          '**Business details** — legal name, registered address and, for limited companies, your company number.',
-          '**Current rates** — your unit rate (p/kWh) and standing charge (p/day), so you can see what any quote is really worth.',
+          '**MPAN**: the 21-digit electricity supply number, shown in a box starting with "S" on your electricity bill.',
+          '**MPRN**: the gas meter point reference number, usually 6–10 digits, on your gas bill.',
+          '**Annual usage in kWh**: on your bill or annual statement. Quotes are only accurate if the usage is.',
+          '**Business details**: legal name, registered address and, for limited companies, your company number.',
+          '**Current rates**: your unit rate (p/kWh) and standing charge (p/day), so you can see what any quote is really worth.',
         ],
       },
       {
@@ -1224,9 +1224,9 @@ const BASE_POSTS: Post[] = [
         caption: 'What to compare on every business energy quote',
         headers: ['Item', 'Why it matters'],
         rows: [
-          ['Unit rate (p/kWh)', 'Multiplied by every kWh you use — the biggest part of most bills'],
+          ['Unit rate (p/kWh)', 'Multiplied by every kWh you use: the biggest part of most bills'],
           ['Standing charge (p/day)', 'Paid every day regardless of use; matters most for low-usage sites'],
-          ['Contract length', 'One, two or three years — longer fixes give certainty but less flexibility'],
+          ['Contract length', 'One, two or three years: longer fixes give certainty but less flexibility'],
           ['Start date', 'Should match your current end date so you never drop onto out-of-contract rates'],
           ['Broker fee', 'Must appear in the contract\'s principal terms; ask for it in writing either way'],
           ['Green or renewable tariff', 'Some businesses need it for tenders or ESG reporting; price it separately'],
@@ -1237,7 +1237,7 @@ const BASE_POSTS: Post[] = [
         variant: 'info',
         title: 'Broker fees are visible by law',
         text:
-          'Under Ofgem rules, for contracts signed from 1 October 2024 suppliers must clearly display any broker fee in the principal terms of the contract — for every business customer, not just microbusinesses. A good broker will tell you before you sign. See [how brokers get paid](/blog/how-business-utility-brokers-get-paid).',
+          'Under Ofgem rules, for contracts signed from 1 October 2024 suppliers must clearly display any broker fee in the principal terms of the contract, for every business customer, not just microbusinesses. A good broker will tell you before you sign. See [how brokers get paid](/blog/how-business-utility-brokers-get-paid).',
       },
       {
         type: 'heading',
@@ -1247,7 +1247,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Once you accept a quote, the new contract is agreed — by signature or a recorded verbal agreement. If your current contract requires notice, send it in writing and keep a copy. Most suppliers will quote **up to 12 months ahead** (British Gas and BG Lite up to 18), so you can lock a rate now that starts the day your current contract ends.',
+          'Once you accept a quote, the new contract is agreed, by signature or a recorded verbal agreement. If your current contract requires notice, send it in writing and keep a copy. Most suppliers will quote **up to 12 months ahead** (British Gas and BG Lite up to 18), so you can lock a rate now that starts the day your current contract ends.',
       },
       {
         type: 'heading',
@@ -1257,7 +1257,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Your new supplier requests the transfer. Your current supplier then has a short window to object — around **6 working days for electricity and 7 for gas**. If there is no objection, the switch goes through on the agreed start date. Take a **meter reading on the switch day** and send it to both suppliers so your final and first bills are accurate.',
+          'Your new supplier requests the transfer. Your current supplier then has a short window to object, around **6 working days for electricity and 7 for gas**. If there is no objection, the switch goes through on the agreed start date. Take a **meter reading on the switch day** and send it to both suppliers so your final and first bills are accurate.',
       },
       {
         type: 'heading',
@@ -1267,9 +1267,9 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Unpaid bills** — your current supplier can object if you owe them money. Clear or agree the balance first.',
-          '**A contract still running** — if you are mid-term and not in your switching window, expect an objection or an exit fee.',
-          '**Linked meters** — if a site has related meters that must move together and one is missing from the request.',
+          '**Unpaid bills**: your current supplier can object if you owe them money. Clear or agree the balance first.',
+          '**A contract still running**: if you are mid-term and not in your switching window, expect an objection or an exit fee.',
+          '**Linked meters**: if a site has related meters that must move together and one is missing from the request.',
         ],
       },
       {
@@ -1277,7 +1277,7 @@ const BASE_POSTS: Post[] = [
         variant: 'warning',
         title: 'Do not let the end date pass',
         text:
-          'If your contract ends with nothing agreed, you usually move onto out-of-contract or deemed rates — typically the most expensive tariffs a supplier offers. Agreeing your next contract a few months early is the simplest protection there is.',
+          'If your contract ends with nothing agreed, you usually move onto out-of-contract or deemed rates, typically the most expensive tariffs a supplier offers. Agreeing your next contract a few months early is the simplest protection there is.',
       },
       {
         type: 'heading',
@@ -1287,7 +1287,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Complain to the supplier first, in writing. If it is not resolved, microbusinesses can take the complaint to the **Energy Ombudsman**, which is free to use, and Citizens Advice can help along the way. Keep copies of your contract, quotes and meter readings — they settle most disputes quickly.',
+          'Complain to the supplier first, in writing. If it is not resolved, microbusinesses can take the complaint to the **Energy Ombudsman**, which is free to use, and Citizens Advice can help along the way. Keep copies of your contract, quotes and meter readings. They settle most disputes quickly.',
       },
       {
         type: 'cta',
@@ -1300,7 +1300,7 @@ const BASE_POSTS: Post[] = [
     faqs: [
       {
         q: 'How long does it take to switch business energy supplier?',
-        a: 'Agreeing the contract can take a day. The transfer itself completes on the start date you agree — often the day your current contract ends. Your current supplier has around 6 working days (electricity) or 7 (gas) to object before the switch proceeds.',
+        a: 'Agreeing the contract can take a day. The transfer itself completes on the start date you agree, often the day your current contract ends. Your current supplier has around 6 working days (electricity) or 7 (gas) to object before the switch proceeds.',
       },
       {
         q: 'Will my power or gas be cut off when I switch?',
@@ -1312,7 +1312,7 @@ const BASE_POSTS: Post[] = [
       },
       {
         q: 'Do I need to tell my current supplier I am leaving?',
-        a: 'If your contract has a notice period, yes — in writing, within that window. If you are out of contract or on deemed rates, the new supplier\'s transfer request is enough.',
+        a: 'If your contract has a notice period, yes, in writing, within that window. If you are out of contract or on deemed rates, the new supplier\'s transfer request is enough.',
       },
       {
         q: 'Is there a fee to switch?',
@@ -1324,7 +1324,7 @@ const BASE_POSTS: Post[] = [
     slug: 'business-broadband-vs-leased-line',
     title: 'Business Broadband vs Leased Line (2026)',
     description:
-      'Business broadband or a leased line? 2026 UK costs, speeds, fix times and install lead times compared — and how to tell which one your business needs.',
+      'Business broadband or a leased line? 2026 UK costs, speeds, fix times and install lead times compared, and how to tell which one your business needs.',
     category: 'guides',
     author: TEAM,
     publishedAt: '2026-10-22',
@@ -1336,7 +1336,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Business fibre broadband costs roughly **£30–£70 a month** and suits most small businesses. A leased line costs roughly **£250–£600 a month** for 100Mbps–1Gbps and gives you a private, uncontended connection with **equal upload and download speeds**, a written availability guarantee and fix times measured in hours. The question is not which is faster on paper — it is what an hour offline costs your business.',
+          'Business fibre broadband costs roughly **£30–£70 a month** and suits most small businesses. A leased line costs roughly **£250–£600 a month** for 100Mbps–1Gbps and gives you a private, uncontended connection with **equal upload and download speeds**, a written availability guarantee and fix times measured in hours. The question is not which is faster on paper. It is what an hour offline costs your business.',
       },
       {
         type: 'keyTakeaways',
@@ -1345,7 +1345,7 @@ const BASE_POSTS: Post[] = [
           'A leased line is dedicated to you: same speed both ways, no peak-time slowdown, and a contractual fix time.',
           'Leased lines typically take 30–90 working days to install and may carry excess construction charges.',
           'If you rely on cloud systems, VoIP calls, video or large uploads all day, a leased line usually pays for itself.',
-          'Analogue phone lines are switched off on 31 January 2027 — plan your connection and phones together.',
+          'Analogue phone lines are switched off on 31 January 2027. Plan your connection and phones together.',
         ],
       },
       {
@@ -1355,7 +1355,7 @@ const BASE_POSTS: Post[] = [
       },
       {
         type: 'table',
-        caption: 'Business broadband vs leased line — indicative UK figures, 2026, ex VAT',
+        caption: 'Business broadband vs leased line: indicative UK figures, 2026, ex VAT',
         headers: ['', 'Business fibre broadband (FTTP)', 'Leased line'],
         rows: [
           ['Monthly cost', '£30–£70', '£250–£600 for 100Mbps–1Gbps'],
@@ -1385,7 +1385,7 @@ const BASE_POSTS: Post[] = [
         items: [
           'A small team doing email, web browsing and occasional video calls.',
           'Card payments and a till system that can tolerate a rare short outage, ideally with a 4G/5G backup.',
-          'No heavy uploading — you rarely send large files, back up to the cloud, or host anything.',
+          'No heavy uploading. You rarely send large files, back up to the cloud, or host anything.',
           'A day offline would be inconvenient rather than costly.',
         ],
       },
@@ -1397,11 +1397,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Everything runs in the cloud** — CRM, accounts, file storage and phones all stop when the internet does.',
-          '**Many staff on VoIP and video at once** — call quality suffers on contended connections at busy times.',
-          '**You upload a lot** — design files, video, CCTV, backups. Upload is where broadband falls furthest behind.',
-          '**Downtime has a price** — if an hour offline costs more than a month\'s line rental, the guarantee is worth paying for.',
-          '**Contracts or insurers require it** — some clients and tenders specify guaranteed connectivity.',
+          '**Everything runs in the cloud**: CRM, accounts, file storage and phones all stop when the internet does.',
+          '**Many staff on VoIP and video at once**: call quality suffers on contended connections at busy times.',
+          '**You upload a lot**: design files, video, CCTV, backups. Upload is where broadband falls furthest behind.',
+          '**Downtime has a price**: if an hour offline costs more than a month\'s line rental, the guarantee is worth paying for.',
+          '**Contracts or insurers require it**: some clients and tenders specify guaranteed connectivity.',
         ],
       },
       {
@@ -1412,11 +1412,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Distance to the fibre network** — the further the cable has to run, the higher the price.',
-          '**Excess construction charges (ECCs)** — extra groundwork found at survey, from a few hundred pounds to five figures on difficult routes. Get them confirmed in writing before you commit.',
-          '**Bandwidth** — 100Mbps, 500Mbps or 1Gbps, with the option to increase later on the same fibre.',
-          '**Contract length** — 36-month terms often include installation; shorter terms usually add an install fee.',
-          '**Backup** — a broadband or 4G/5G failover line adds a little to the monthly cost and protects against a cable cut.',
+          '**Distance to the fibre network**: the further the cable has to run, the higher the price.',
+          '**Excess construction charges (ECCs)**: extra groundwork found at survey, from a few hundred pounds to five figures on difficult routes. Get them confirmed in writing before you commit.',
+          '**Bandwidth**: 100Mbps, 500Mbps or 1Gbps, with the option to increase later on the same fibre.',
+          '**Contract length**: 36-month terms often include installation; shorter terms usually add an install fee.',
+          '**Backup**: a broadband or 4G/5G failover line adds a little to the monthly cost and protects against a cable cut.',
         ],
       },
       {
@@ -1434,7 +1434,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Openreach retires the old analogue telephone network (PSTN) on **31 January 2027**. Business lines still on it at that point risk losing service, and anything that uses one — phones, alarms, lift lines, some card terminals — needs to move to a digital alternative. If you are reviewing your internet connection, review your phone lines at the same time.',
+          'Openreach retires the old analogue telephone network (PSTN) on **31 January 2027**. Business lines still on it at that point risk losing service, and anything that uses one (phones, alarms, lift lines, some card terminals) needs to move to a digital alternative. If you are reviewing your internet connection, review your phone lines at the same time.',
       },
       {
         type: 'paragraph',
@@ -1489,7 +1489,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'keyTakeaways',
         items: [
-          'Contents cover protects what is inside your premises — not the building itself, which is usually the owner\'s responsibility.',
+          'Contents cover protects what is inside your premises, not the building itself, which is usually the owner\'s responsibility.',
           'Stock, cash and equipment taken off-site are often not included as standard; add them if you need them.',
           'Your sum insured should be the cost of replacing everything new today, not what you paid for it.',
           'Underinsuring to cut the premium can reduce any claim payout in proportion.',
@@ -1503,7 +1503,7 @@ const BASE_POSTS: Post[] = [
       },
       {
         type: 'table',
-        caption: 'Indicative UK business contents premiums per year, 2026. Ranges only — not a quote.',
+        caption: 'Indicative UK business contents premiums per year, 2026. Ranges only, not a quote.',
         headers: ['Contents value', 'Example business', 'Indicative annual premium'],
         rows: [
           ['Up to £10,000', 'Small office, therapist, studio', '£100–£150'],
@@ -1527,11 +1527,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Furniture and fittings** — desks, chairs, shelving, counters, display units.',
-          '**Equipment** — computers, tills and card terminals, phones, printers, tools and machinery.',
-          '**Tenant improvements** — non-structural work you have paid for, such as partitions or a fitted kitchen area.',
-          '**Business documents** — the cost of reproducing physical records.',
-          '**Typical insured events** — theft, fire, flood, escape of water, storm and vandalism. Accidental damage is usually an optional add-on.',
+          '**Furniture and fittings**: desks, chairs, shelving, counters, display units.',
+          '**Equipment**: computers, tills and card terminals, phones, printers, tools and machinery.',
+          '**Tenant improvements**: non-structural work you have paid for, such as partitions or a fitted kitchen area.',
+          '**Business documents**: the cost of reproducing physical records.',
+          '**Typical insured events**: theft, fire, flood, escape of water, storm and vandalism. Accidental damage is usually an optional add-on.',
         ],
       },
       {
@@ -1542,11 +1542,11 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**The building** — walls, roof and permanent structure belong under buildings insurance, normally arranged by the owner.',
-          '**Stock** — often a separate section, sometimes with a seasonal increase for busy periods.',
-          '**Cash** — needs money cover.',
-          '**Items away from the premises** — laptops and tools taken off-site need a portable or "all risks" extension.',
-          '**Wear and tear** — and, under many policies, losses while the premises are left unoccupied for long periods.',
+          '**The building**: walls, roof and permanent structure belong under buildings insurance, normally arranged by the owner.',
+          '**Stock**: often a separate section, sometimes with a seasonal increase for busy periods.',
+          '**Cash**: needs money cover.',
+          '**Items away from the premises**: laptops and tools taken off-site need a portable or "all risks" extension.',
+          '**Wear and tear**: along with, under many policies, losses while the premises are left unoccupied for long periods.',
         ],
       },
       {
@@ -1557,12 +1557,12 @@ const BASE_POSTS: Post[] = [
       {
         type: 'list',
         items: [
-          '**Sum insured** — the total replacement value of everything you cover.',
-          '**Location** — local theft and flood risk are priced in by postcode.',
-          '**Security** — monitored alarms, shutters and approved locks can lower the price; some insurers require them.',
-          '**Type of business** — a jeweller and an accountant with the same sum insured will not pay the same.',
-          '**Claims history** — previous claims raise the premium.',
-          '**Excess and add-ons** — a higher excess lowers the premium; accidental damage and off-site cover raise it.',
+          '**Sum insured**: the total replacement value of everything you cover.',
+          '**Location**: local theft and flood risk are priced in by postcode.',
+          '**Security**: monitored alarms, shutters and approved locks can lower the price; some insurers require them.',
+          '**Type of business**: a jeweller and an accountant with the same sum insured will not pay the same.',
+          '**Claims history**: previous claims raise the premium.',
+          '**Excess and add-ons**: a higher excess lowers the premium; accidental damage and off-site cover raise it.',
         ],
       },
       {
@@ -1585,7 +1585,7 @@ const BASE_POSTS: Post[] = [
           'Price each item at what it would cost to buy new today, not what you originally paid.',
           'Add fitting-out costs you paid for as a tenant.',
           'Decide whether stock, cash and portable equipment need their own cover.',
-          'Review the figure every year at renewal — prices and equipment change.',
+          'Review the figure every year at renewal. Prices and equipment change.',
         ],
       },
       {

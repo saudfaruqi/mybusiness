@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
     title: 'Leased Line Cost Calculator | mybusinessdeals',
     description:
-      'Work out whether a leased line is worth it for your business — 36-month total cost including install and downtime.',
+      'Work out whether a leased line is worth it for your business. 36-month total cost including install and downtime.',
     url: `${SITE.url}${PATH}/`,
     type: 'website',
   },

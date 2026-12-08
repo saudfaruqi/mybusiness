@@ -32,7 +32,7 @@ const TRAIL: Crumb[] = [
 export const metadata: Metadata = {
   title: 'UK Business Energy Suppliers Compared',
   description:
-    'How the main UK business energy suppliers handle contracts, renewals and deemed rates — and which type of business each one actually suits.',
+    'How the main UK business energy suppliers handle contracts, renewals and deemed rates, and which type of business each one actually suits.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
 }
 

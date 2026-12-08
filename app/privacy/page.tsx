@@ -42,7 +42,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       updated={UPDATED}
-      intro="How we collect, use and protect your information — and the rights you have over it."
+      intro="How we collect, use and protect your information, and the rights you have over it."
     >
       <h2>1. Who we are</h2>
       <p>
@@ -80,26 +80,26 @@ export default function PrivacyPage() {
       <h3>Information you give us</h3>
       <ul>
         <li>
-          <strong>Contact details</strong> — your name, business name, phone
+          <strong>Contact details</strong>: your name, business name, phone
           number, email address and business postcode.
         </li>
         <li>
-          <strong>Business details</strong> — business type, number of
+          <strong>Business details</strong>: business type, number of
           employees, approximate turnover, and the services you are interested
           in.
         </li>
         <li>
-          <strong>Supply and contract details</strong> — your current supplier,
+          <strong>Supply and contract details</strong>: your current supplier,
           contract end date, unit rates, consumption, monthly spend, cover
           type, waste streams and collection frequency, connection type and
           speed, depending on the service.
         </li>
         <li>
-          <strong>Uploaded documents</strong> — where you choose to upload a
+          <strong>Uploaded documents</strong>: where you choose to upload a
           bill or invoice. See section 4.
         </li>
         <li>
-          <strong>Anything else you tell us</strong> — in a message, on a call,
+          <strong>Anything else you tell us</strong>: in a message, on a call,
           or by email.
         </li>
       </ul>
@@ -120,13 +120,13 @@ export default function PrivacyPage() {
       <h3>Information from other sources</h3>
       <ul>
         <li>
-          <strong>Publicly available business information</strong> — for
+          <strong>Publicly available business information</strong>: for
           example Companies House records, publicly listed business contact
           details, and business directories, which we use to identify and
           contact businesses that may benefit from our service.
         </li>
         <li>
-          <strong>Suppliers and industry data</strong> — where you authorise us
+          <strong>Suppliers and industry data</strong>: where you authorise us
           to act on your behalf, suppliers and industry databases may provide
           us with information about your existing supply, meter details and
           contract dates.
@@ -137,7 +137,7 @@ export default function PrivacyPage() {
       <p>
         Uploading a bill is optional. It is genuinely useful to us because it
         contains the information needed to benchmark your rates accurately
-        rather than estimate them — your supplier, unit rates, consumption,
+        rather than estimate them: your supplier, unit rates, consumption,
         meter numbers and contract dates.
       </p>
       <p>
@@ -207,14 +207,14 @@ export default function PrivacyPage() {
       <p>
         Where we rely on legitimate interests, we have considered whether that
         interest is overridden by your rights. You can object to any processing
-        based on legitimate interests — see section 9.
+        based on legitimate interests (see section 9).
       </p>
 
       <h2>6. Marketing and your choices</h2>
       <p>
         If you ask us for a quote, we will contact you about that quote. That
         is service communication, not marketing, and you cannot opt out of it
-        while your enquiry is open — though you can ask us to close it at any
+        while your enquiry is open, though you can ask us to close it at any
         time.
       </p>
       <p>
@@ -247,23 +247,23 @@ export default function PrivacyPage() {
       <p>We share personal data only where we need to:</p>
       <ul>
         <li>
-          <strong>Suppliers and providers</strong> — energy suppliers,
+          <strong>Suppliers and providers</strong>: energy suppliers,
           insurers, waste carriers, connectivity providers so they can quote for your business. We tell you who has
           been approached.
         </li>
         <li>
-          <strong>Service providers acting on our instructions</strong> —
+          <strong>Service providers acting on our instructions</strong>:
           including our website host, email delivery provider, and the
           spreadsheet and CRM tools we use to manage enquiries. These act as
           processors under contract and may not use your data for their own
           purposes.
         </li>
         <li>
-          <strong>Professional advisors</strong> — accountants, auditors and
+          <strong>Professional advisors</strong>: accountants, auditors and
           lawyers, where necessary.
         </li>
         <li>
-          <strong>Regulators and authorities</strong> — where we are required
+          <strong>Regulators and authorities</strong>: where we are required
           to by law, or to establish or defend legal claims.
         </li>
       </ul>
@@ -320,13 +320,13 @@ export default function PrivacyPage() {
       <h2>9. Your rights</h2>
       <p>Under UK data protection law you have the right to:</p>
       <ul>
-        <li><strong>Access</strong> — ask for a copy of the personal data we hold about you.</li>
-        <li><strong>Rectification</strong> — ask us to correct information that is wrong or incomplete.</li>
-        <li><strong>Erasure</strong> — ask us to delete your data, where there is no overriding reason to keep it.</li>
-        <li><strong>Restriction</strong> — ask us to pause processing while a concern is resolved.</li>
-        <li><strong>Object</strong> — object to processing based on legitimate interests, and to direct marketing at any time.</li>
-        <li><strong>Portability</strong> — receive certain data in a portable format.</li>
-        <li><strong>Withdraw consent</strong> — where we rely on consent, withdraw it at any time.</li>
+        <li><strong>Access</strong>: ask for a copy of the personal data we hold about you.</li>
+        <li><strong>Rectification</strong>: ask us to correct information that is wrong or incomplete.</li>
+        <li><strong>Erasure</strong>: ask us to delete your data, where there is no overriding reason to keep it.</li>
+        <li><strong>Restriction</strong>: ask us to pause processing while a concern is resolved.</li>
+        <li><strong>Object</strong>: object to processing based on legitimate interests, and to direct marketing at any time.</li>
+        <li><strong>Portability</strong>: receive certain data in a portable format.</li>
+        <li><strong>Withdraw consent</strong>: where we rely on consent, withdraw it at any time.</li>
       </ul>
       <p>
         To exercise any of these, email{' '}
@@ -341,12 +341,12 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Essential cookies</strong> — needed for the site to work, for
+          <strong>Essential cookies</strong>: needed for the site to work, for
           example remembering that you have dismissed a message. These do not
           require consent.
         </li>
         <li>
-          <strong>Analytics cookies</strong> — we use Google Analytics 4
+          <strong>Analytics cookies</strong>: we use Google Analytics 4
           (provided by Google) solely to collect statistics about how the site
           is used, such as which pages are most helpful and which forms are
           submitted, so we can improve it. Its cookies are named{' '}
@@ -374,7 +374,7 @@ export default function PrivacyPage() {
       <p>
         Some of our service providers are based outside the UK, including in
         the United States. Where personal data is transferred outside the UK we
-        make sure appropriate safeguards are in place — such as the UK
+        make sure appropriate safeguards are in place, such as the UK
         International Data Transfer Agreement or Addendum, or transfers to
         countries the UK government has decided provide adequate protection.
       </p>

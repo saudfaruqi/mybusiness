@@ -19,7 +19,7 @@ const PATH = '/waste/bins'
 export const metadata: Metadata = {
   title: 'Commercial Bin Sizes & Costs 2026',
   description:
-    'Commercial wheelie bin sizes compared — dimensions, capacity in bags and typical cost per lift for 240, 360, 660 and 1100 litre bins.',
+    'Commercial wheelie bin sizes compared: dimensions, capacity in bags and typical cost per lift for 240, 360, 660 and 1100 litre bins.',
   alternates: { canonical: `${SITE.url}${PATH}/` },
 }
 

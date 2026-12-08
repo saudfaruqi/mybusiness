@@ -44,21 +44,24 @@ export default function FilmSection() {
     })
   }
 
+  // Layout (9 Dec 2026): white band, words on the left and the film in a
+  // rounded frame on the right. The play control is a pill in the top-left
+  // corner so it never sits on top of the poster's own words.
   return (
-    <section aria-labelledby="film-heading" className="bg-ink px-5 py-14 sm:py-20 text-white sm:px-8 lg:py-32">
-      <div className="mx-auto max-w-site">
-        <div className="grid gap-6 lg:grid-cols-[42%_1fr] lg:gap-0">
-          <h2 id="film-heading" className="text-display-lg font-black lg:pr-12">
-            The thirty-second version
+    <section aria-labelledby="film-heading" className="bg-white px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
+      <div className="mx-auto grid max-w-site items-center gap-10 lg:grid-cols-[38%_1fr] lg:gap-14">
+        <div>
+          <h2 id="film-heading" className="text-display-lg font-black leading-[1.02] text-ink">
+            Everything we do, in 30 seconds.
           </h2>
-          <p className="max-w-[46ch] self-end text-lg leading-relaxed text-white">
+          <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-ink-muted">
             Energy, insurance, waste and broadband, benchmarked in one comparison instead of twelve phone calls.
           </p>
         </div>
 
         {/* Fixed aspect ratio box: the poster and the video occupy identical
             space, so swapping them causes no layout shift. */}
-        <Reveal className="relative mt-12 aspect-video w-full overflow-hidden bg-brand-dark">
+        <Reveal className="relative aspect-video w-full overflow-hidden rounded-3xl bg-brand-dark">
           {!started && (
             <button
               type="button"
@@ -72,7 +75,7 @@ export default function FilmSection() {
               <img
                 src="/mbd-film-poster-1280.webp"
                 srcSet="/mbd-film-poster-800.webp 800w, /mbd-film-poster-1280.webp 1280w"
-                sizes="(max-width: 1240px) 100vw, 1200px"
+                sizes="(min-width: 1024px) 60vw, 100vw"
                 width={1280}
                 height={720}
                 alt=""
@@ -80,14 +83,12 @@ export default function FilmSection() {
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              <span className="absolute inset-0 bg-brand-deep/25 transition-colors duration-300 group-hover:bg-brand-deep/10" />
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-brass text-brand-dark transition-transform duration-300 group-hover:scale-110">
-                  <Play size={30} strokeWidth={2.4} className="relative ml-1" aria-hidden="true" />
+              <span className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-brand-deep/50 to-transparent" />
+              <span className="absolute left-4 top-4 flex items-center gap-3 rounded-full bg-cream py-2 pl-2 pr-5 text-[15px] font-bold text-brand-deep transition-transform duration-300 group-hover:scale-105 sm:left-6 sm:top-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-deep text-cream">
+                  <Play size={18} strokeWidth={2.4} className="ml-0.5" aria-hidden="true" />
                 </span>
-              </span>
-              <span className="absolute bottom-0 right-0 bg-ink px-3 py-1.5 text-[13px] font-bold text-white">
-                0:30
+                Watch the film · 0:30
               </span>
             </button>
           )}

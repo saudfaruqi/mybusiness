@@ -139,11 +139,11 @@ export function Navbar() {
         className={`fixed inset-x-0 top-0 z-50 bg-brand`}
       >
         <div
-          className={`mx-auto flex max-w-site items-center justify-between gap-6 px-5 sm:px-8 transition-[height] duration-300 ${
+          className={`mx-auto flex max-w-site items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8 transition-[height] duration-300 ${
             scrolled ? 'h-[64px] lg:h-[70px]' : 'h-[68px] lg:h-[80px]'
           }`}
         >
-          <Link href="/" className="shrink-0" aria-label="mybusinessdeals home">
+          <Link href="/" className="min-w-0 shrink" aria-label="mybusinessdeals home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo1-436.webp"
@@ -154,7 +154,7 @@ export function Navbar() {
               height={80}
               fetchPriority="high"
               decoding="async"
-              className="h-8 w-auto lg:h-9"
+              className="h-auto w-full max-w-[175px] lg:h-9 lg:w-auto lg:max-w-none"
             />
           </Link>
 
@@ -229,14 +229,14 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <a
               href={`tel:${SITE.phoneE164}`}
               className="hidden items-center gap-2 rounded-full px-3 py-2 text-[15px] font-semibold text-white/90 hover:text-white xl:flex"
             >
               <Phone size={16} aria-hidden="true" /> {SITE.phone}
             </a>
-            <Link href="/contact/" className="btn-primary whitespace-nowrap px-4 py-2.5 text-sm lg:px-5 lg:py-3">
+            <Link href="/contact/" className="btn-primary hidden whitespace-nowrap px-4 py-2.5 text-sm min-[360px]:inline-flex lg:px-5 lg:py-3">
               Get a quote
             </Link>
             <button

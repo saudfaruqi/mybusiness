@@ -19,6 +19,7 @@ import { ArrowRight, Phone } from 'lucide-react'
 import { SITE, SUPPLIER_COUNT } from '../app/lib/site'
 import { PHOTOS } from '../app/lib/photos'
 import RenewalPanel from './home/RenewalPlanner'
+import RotatingWord from './ui/RotatingWord'
 
 gsap.registerPlugin(useGSAP)
 
@@ -55,7 +56,12 @@ export default function Hero() {
             id="hero-heading"
             className="hero-rise text-[clamp(2rem,3.9vw,3.85rem)] font-black leading-[1.02] tracking-[-0.035em]"
           >
-            Compare business energy, insurance, waste &amp; broadband
+            Compare business{' '}
+            <RotatingWord
+              words={['energy.', 'insurance.', 'waste.', 'broadband.']}
+              label="energy, insurance, waste and broadband"
+              className="text-cream"
+            />
           </h1>
           <p className="hero-rise mt-4 max-w-[42ch] text-[17px] leading-relaxed sm:mt-6 sm:text-xl">
             An independent UK broker. One named advisor checks your bills against {SUPPLIER_COUNT}+ suppliers
@@ -74,9 +80,9 @@ export default function Hero() {
             </a>
           </div>
 
-          <ul className="hero-rise mt-8 grid sm:mt-11 max-w-[32rem] grid-cols-3 border-t border-white/25 pt-6">
-            {facts.map((f, i) => (
-              <li key={f.label} className={i === 0 ? 'pr-4' : 'border-l border-white/25 px-4 sm:px-6'}>
+          <ul className="hero-rise mt-8 grid sm:mt-11 max-w-[32rem] grid-cols-3 gap-4 sm:gap-6">
+            {facts.map(f => (
+              <li key={f.label}>
                 <span className="block text-[1.65rem] font-black leading-none tracking-[-0.02em] text-cream sm:text-[1.9rem]">
                   {f.figure}
                 </span>

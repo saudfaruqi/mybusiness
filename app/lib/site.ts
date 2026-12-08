@@ -153,7 +153,7 @@ export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "mybusinessdeals — compare business energy, insurance, waste and broadband",
+  alt: "mybusinessdeals: compare business energy, insurance, waste and broadband",
   type: "image/png",
 } as const;
 

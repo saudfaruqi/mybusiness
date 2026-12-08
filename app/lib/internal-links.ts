@@ -140,7 +140,7 @@ export function locationLink(slug: string): InternalLink | null {
   return {
     href: `/locations/${l.slug}/`,
     label: `Business costs in ${l.name}`,
-    context: `${l.county} — local comparison`,
+    context: `${l.county}: local comparison`,
     kind: 'location',
   }
 }
