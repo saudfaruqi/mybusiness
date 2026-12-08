@@ -32,17 +32,18 @@ export const metadata: Metadata = {
   // `absolute` bypasses the layout's "%s | mybusinessdeals" template — the
   // brand is already in this title. Keep it under ~55 characters: Google cut
   // the previous 64-character title off at "Insurance ...".
-  // The description gives a reason to click (live prices in 3 minutes) and
-  // where we are; at ~140 characters it shows in full.
+  // The description gives a reason to click (live prices in 3 minutes); at
+  // ~140 characters it shows in full. It never names the town (owner, 8 Dec
+  // 2026: Farnworth/Bolton is not to be mentioned in descriptions or social).
   title: {
     absolute: 'mybusinessdeals | Business Energy & Insurance Broker',
   },
   description:
-    'Compare business energy from 30+ UK suppliers and see live prices in 3 minutes. Insurance, waste and broadband too. Independent broker, Bolton.',
+    'Compare business energy from 30+ UK suppliers and see live prices in 3 minutes. Insurance, waste and broadband too. Independent UK broker.',
   alternates: { canonical: SITE.url },
   openGraph: {
     title: 'mybusinessdeals | Business Energy & Insurance Broker',
-    description: 'Compare business energy from 30+ UK suppliers and see live prices in 3 minutes. Insurance, waste and broadband too. Independent broker, Bolton.',
+    description: 'Compare business energy from 30+ UK suppliers and see live prices in 3 minutes. Insurance, waste and broadband too. Independent UK broker.',
     url: SITE.url,
     siteName: SITE.name,
     locale: 'en_GB',

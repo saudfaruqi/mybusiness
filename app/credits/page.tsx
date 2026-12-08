@@ -11,7 +11,7 @@ import { SITE } from '../lib/site'
 
 export const metadata: Metadata = {
   title: 'Photo credits',
-  description: 'Credits and licences for the photographs of Bolton used on this site.',
+  description: 'Credits and licences for the photographs used on this site.',
   alternates: { canonical: `${SITE.url}/credits/` },
   robots: { index: false, follow: true },
 }
