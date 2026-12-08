@@ -62,7 +62,7 @@ const guide = [
   },
   {
     h: 'When to start comparing',
-    p: 'Most suppliers will fix a new business energy contract up to 12 months before your current one ends, and British Gas and BG Lite up to 18 months, with no early termination charge because the new contract starts on your end date. Leaving it later than that limits your options, since some suppliers will not quote on a contract with less than a few weeks left to run. We track your renewal date and flag it in good time so you are comparing from a position of choice, not urgency.',
+    p: 'Most suppliers will fix a new business energy contract up to 12 months before your current one ends, and some up to 18 months, with no early termination charge because the new contract starts on your end date. Leaving it later than that limits your options, since some suppliers will not quote on a contract with less than a few weeks left to run. We track your renewal date and flag it in good time so you are comparing from a position of choice, not urgency.',
   },
 ]
 

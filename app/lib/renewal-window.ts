@@ -5,8 +5,9 @@
 // never disagree.
 //
 // Most suppliers will fix a new contract up to 12 months before the current
-// one ends. British Gas and British Gas Lite go further, up to 18 months
-// (owner, 7 Dec 2026).
+// one ends. Some (British Gas and BG Lite) go further, up to 18 months
+// (owner, 7 Dec 2026). Site copy never names those suppliers: it says "some
+// suppliers" (owner, 9 Dec 2026).
 
 export const RENEWAL_MONTHS = 12
 export const BG_RENEWAL_MONTHS = 18

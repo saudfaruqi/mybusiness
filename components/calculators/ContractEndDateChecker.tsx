@@ -48,8 +48,9 @@ export default function ContractEndDateChecker() {
     today.setHours(0, 0, 0, 0)
 
     const daysToEnd = Math.round((end.getTime() - today.getTime()) / DAY)
-    // Most suppliers fix a renewal up to 12 months ahead; British Gas and
-    // BG Lite up to 18 (app/lib/renewal-window.ts).
+    // Most suppliers fix a renewal up to 12 months ahead; some go to 18
+    // (app/lib/renewal-window.ts). No supplier is named on the site (owner,
+    // 9 Dec 2026).
     const windowOpens = renewalOpens(end, RENEWAL_MONTHS)
     const bgOpens = renewalOpens(end, BG_RENEWAL_MONTHS)
     const noticeDeadline = new Date(end.getTime() - noticeDays * DAY)
@@ -105,7 +106,7 @@ export default function ContractEndDateChecker() {
       cls: 'bg-energy-soft',
       tile: 'bg-energy text-white',
       icon: <Check size={18} aria-hidden="true" />,
-      title: 'British Gas can fix your renewal now',
+      title: 'Some suppliers can fix your renewal now',
     },
     early: {
       cls: 'bg-white',
@@ -202,7 +203,7 @@ export default function ContractEndDateChecker() {
                   )}
                   {r.status === 'bg' && (
                     <>
-                      Your contract ends on {fmt(r.end)}, in {r.daysToEnd} days. British Gas and BG Lite
+                      Your contract ends on {fmt(r.end)}, in {r.daysToEnd} days. Some suppliers
                       fix renewals up to 18 months ahead, so you can lock a rate with them now, starting
                       on your existing end date. Most other suppliers will price it from{' '}
                       {fmt(r.windowOpens)}. Your notice deadline is {fmt(r.noticeDeadline)}.
@@ -210,8 +211,8 @@ export default function ContractEndDateChecker() {
                   )}
                   {r.status === 'early' && (
                     <>
-                      Your contract ends on {fmt(r.end)}, in {r.daysToEnd} days. British Gas and BG Lite
-                      can fix a renewal from {fmt(r.bgOpens)}, 18 months ahead, and most other suppliers
+                      Your contract ends on {fmt(r.end)}, in {r.daysToEnd} days. Some suppliers
+                      can fix a renewal from {fmt(r.bgOpens)}, 18 months ahead, and most others
                       from {fmt(r.windowOpens)}, 12 months ahead. Put those dates and your notice deadline of{' '}
                       {fmt(r.noticeDeadline)} in the diary now. Missing them is how businesses end up
                       on deemed rates.
@@ -223,7 +224,7 @@ export default function ContractEndDateChecker() {
               {/* Key dates */}
               <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {[
-                  { k: 'British Gas / BG Lite from', v: fmt(r.bgOpens) },
+                  { k: 'Some suppliers from', v: fmt(r.bgOpens) },
                   { k: 'Most suppliers from', v: fmt(r.windowOpens) },
                   { k: 'Notice due', v: fmt(r.noticeDeadline) },
                   { k: 'Contract ends', v: fmt(r.end) },

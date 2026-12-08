@@ -15,7 +15,6 @@
 import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Services from '../components/Services'
-import FilmSection from '../components/FilmSection'
 import InfoSections from '../components/InfoSections'
 import LatestGuides from '../components/LatestGuides'
 import Testimonials from '../components/Testimonials'
@@ -69,7 +68,6 @@ export default function Home() {
         <Hero />
         <Services />
         <InfoSections />
-        <FilmSection />
         <Testimonials />
         <LatestGuides />
         <LeadCaptureBanner />

@@ -341,12 +341,12 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'You can usually start comparing and agree a new business energy contract **up to 12 months before your current one ends** (18 months with British Gas and BG Lite), without paying any early termination charge. Missing that window is what pushes most businesses onto deemed or out-of-contract rates, the most expensive tariffs a supplier offers. Here is how the timeline actually works.',
+          'You can usually start comparing and agree a new business energy contract **up to 12 months before your current one ends** (18 months with some suppliers), without paying any early termination charge. Missing that window is what pushes most businesses onto deemed or out-of-contract rates, the most expensive tariffs a supplier offers. Here is how the timeline actually works.',
       },
       {
         type: 'keyTakeaways',
         items: [
-          'Most suppliers will fix a new contract up to 12 months before your current one ends, and British Gas and BG Lite up to 18 months, with no early exit fee.',
+          'Most suppliers will fix a new contract up to 12 months before your current one ends, and some up to 18 months, with no early exit fee.',
           'Most suppliers require 30–90 days notice if you plan to leave rather than renew. Check your specific contract.',
           'Missing your notice window usually means an automatic rollover onto a new fixed term, or a move to deemed rates.',
           'Your contract end date is on your bill or renewal letter. If you cannot find it, your current supplier can confirm it.',
@@ -363,7 +363,7 @@ const BASE_POSTS: Post[] = [
         caption: 'Typical business energy switching timeline',
         headers: ['Time before contract ends', 'What you can do'],
         rows: [
-          ['18 months', 'Earliest point British Gas and BG Lite will fix a renewal'],
+          ['18 months', 'Earliest point some suppliers will fix a renewal'],
           ['12 months', 'Start comparing the market; earliest point most suppliers will quote'],
           ['3 months', 'Sensible point to lock a new deal if rates look favourable'],
           ['30–90 days', 'Notice period deadline for most contracts. Check yours specifically'],
@@ -431,7 +431,7 @@ const BASE_POSTS: Post[] = [
     faqs: [
       {
         q: 'How far in advance can I switch business energy supplier?',
-        a: 'Most suppliers will fix a new contract up to 12 months before your current one ends, without an early termination charge. British Gas and BG Lite go further, up to 18 months ahead.',
+        a: 'Most suppliers will fix a new contract up to 12 months before your current one ends, without an early termination charge. Some go further, up to 18 months ahead.',
       },
       {
         q: 'What happens if I miss my notice period?',
@@ -1164,7 +1164,7 @@ const BASE_POSTS: Post[] = [
         { name: 'Find your contract end date and notice period', text: 'Check your latest bill, renewal letter or original contract, or ask your current supplier. Note any notice period, commonly 30–90 days before the end date.' },
         { name: 'Gather your supply details', text: 'Have a recent bill for each site with the MPAN (electricity) and MPRN (gas), your annual usage in kWh, and your business details.' },
         { name: 'Compare quotes like for like', text: 'Compare unit rates and standing charges for the same contract length and start date, and ask for any broker fee to be shown in writing.' },
-        { name: 'Agree the new contract', text: 'Sign the new contract and give notice to your current supplier if your contract requires it. Most suppliers will quote up to 12 months before your end date, and British Gas and BG Lite up to 18.' },
+        { name: 'Agree the new contract', text: 'Sign the new contract and give notice to your current supplier if your contract requires it. Most suppliers will quote up to 12 months before your end date, and some up to 18.' },
         { name: 'Let the switch complete', text: 'The new supplier handles the transfer. Your supply is not interrupted. Give a meter reading on the switch date so your final bill is accurate.' },
       ],
     },
@@ -1247,7 +1247,7 @@ const BASE_POSTS: Post[] = [
       {
         type: 'paragraph',
         text:
-          'Once you accept a quote, the new contract is agreed, by signature or a recorded verbal agreement. If your current contract requires notice, send it in writing and keep a copy. Most suppliers will quote **up to 12 months ahead** (British Gas and BG Lite up to 18), so you can lock a rate now that starts the day your current contract ends.',
+          'Once you accept a quote, the new contract is agreed, by signature or a recorded verbal agreement. If your current contract requires notice, send it in writing and keep a copy. Most suppliers will quote **up to 12 months ahead** (some up to 18), so you can lock a rate now that starts the day your current contract ends.',
       },
       {
         type: 'heading',
